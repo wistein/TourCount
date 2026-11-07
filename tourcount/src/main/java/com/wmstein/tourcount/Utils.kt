@@ -18,8 +18,7 @@ package com.wmstein.tourcount
  *
  * Utils has string functions
  *
- * - fromHtml() cares for Android versions compatibility
- *   in Toasts and text dialogs with HTML formatting
+ * - fromHtml() cares for HTML formatting in Toasts and text dialogs
  *
  * - nameSpecG sets the system language name title for the data language
  *

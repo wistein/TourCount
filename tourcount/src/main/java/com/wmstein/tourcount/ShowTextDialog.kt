@@ -19,7 +19,7 @@ package com.wmstein.tourcount
  * ShowTextDialog.kt
  * displays the html Help and License Dialogs
  *
- * Created by wmstein for TourCount and TransektCount on 2025-07-08,
+ * Created by wmstein on 2025-07-08,
  * last edited on 2026-10-21.
  **************************************************************************************************/
 

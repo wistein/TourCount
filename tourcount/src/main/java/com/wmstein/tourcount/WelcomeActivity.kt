@@ -30,7 +30,7 @@ package com.wmstein.tourcount
  * Changes and additions for TourCount by wmstein since 2016-04-18,
  * last edited in Java on 2026-07-18,
  * converted to Kotlin on 2026-07-19,
- * last edited on 2026-10-19.
+ * last edited on 2026-11-03.
  **************************************************************************************************/
 
 import android.Manifest
@@ -182,6 +182,10 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
 
     // Other stuff
     private var mesg = ""
+    private var denyMsg = ""
+    private var denyMsgExIm = ""
+    private var denyMsgEx = ""
+    private var denyMsgIm = ""
     private lateinit var alert: AlertDialog
     private var doubleBackToExitPressedTwice = false
 
@@ -190,7 +194,7 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
         super.onCreate(savedInstanceState)
 
         if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
-            Log.i(TAG, "193, onCreate")
+            Log.i(TAG, "197, onCreate")
 
         tourCount = application as TourCountApplication
 
@@ -258,6 +262,10 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
         // Show changelog for new version
         if (cl!!.firstRun())
             Objects.requireNonNull<AlertDialog>(cl!!.logDialog).show()
+
+        denyMsgExIm = getString(R.string.storage_deny_ExIm)
+        denyMsgEx = getString(R.string.storage_deny_Ex)
+        denyMsgIm = getString(R.string.storage_deny_Im)
 
         // Check initial storage permission state and if not granted provide dialog
         if (!isStoragePermGranted())  // in self permission
@@ -352,10 +360,22 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
     // Request All-Files-Access Permission
     fun requestAllFilesAccessPermission(m: Int) {
         if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
-            Log.i(TAG,"355, requestAllFilesAccessPermission")
+            Log.i(TAG,"363, requestAllFilesAccessPermission")
 
-        if (m == 1) mesg = getString(R.string.dialog_storage_message1)
-        else if (m == 2) mesg = getString(R.string.dialog_storage_message2)
+        when (m) {
+            1 -> { // Messages for denying export and import
+                mesg = getString(R.string.dialog_storage_message1)
+                denyMsg = getString(R.string.storage_perm_denied, denyMsgExIm)
+            }
+            2 -> { // Messages for denying export
+                mesg = getString(R.string.dialog_storage_message2)
+                denyMsg = getString(R.string.storage_perm_denied, denyMsgEx)
+            }
+            3 -> { // Messages for denying import
+                mesg = getString(R.string.dialog_storage_message2)
+                denyMsg = getString(R.string.storage_perm_denied, denyMsgIm)
+            }
+        }
 
         // Provide dialog for storage permission request
         AlertDialog.Builder(this)
@@ -374,7 +394,7 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
             .setNegativeButton(
                 getString(R.string.cancelButton)
             ) { _: DialogInterface?, _: Int ->
-                showSnackbarRed(getString(R.string.storage_perm_denied))
+                showSnackbarRed(denyMsg)
             }
             .create().show()
     }
@@ -437,7 +457,7 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
         super.onResume()
 
         if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
-            Log.i(TAG, "440, onResume")
+            Log.i(TAG, "460, onResume")
 
         prefs = getPrefs()
         prefs.registerOnSharedPreferenceChangeListener(this)
@@ -531,7 +551,7 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
                     // Get location data
                     if (locationService == null) {
                         if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
-                            Log.i(TAG,"534, locationDispatcher 1")
+                            Log.i(TAG,"554, locationDispatcher 1")
 
                         locationService = LocationService(applicationContext)
                         locIntent = Intent(applicationContext, LocationService::class.java)
@@ -545,7 +565,7 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
                     // Stop location service
                     if (locationService != null) {
                         if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
-                            Log.i(TAG,"548, locationDispatcher 2")
+                            Log.i(TAG,"568, locationDispatcher 2")
 
                         locationService!!.stopListener()
                         locIntent = Intent(applicationContext, LocationService::class.java)
@@ -569,7 +589,7 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
                 }
             } else {
                 if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
-                    Log.i(TAG,"572, locationService = null")
+                    Log.i(TAG,"592, locationService = null")
             }
         }
 
@@ -585,7 +605,7 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
                     addrServiceOn = true
                     addrRequestService!!.stopTimerTask()
                     if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
-                        Log.i(TAG, "588, nach start services, locServOn: $locationService, addrRequestService: $addrRequestService")
+                        Log.i(TAG, "608, nach start services, locServOn: $locationService, addrRequestService: $addrRequestService")
                 }
             }
 
@@ -600,7 +620,7 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
                     addrRequestService = null
 
                     if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
-                        Log.i(TAG, "603, nach stop services, locServOn: $locationService, addrRequestService: $addrRequestService")
+                        Log.i(TAG, "623, nach stop services, locServOn: $locationService, addrRequestService: $addrRequestService")
                 }
             }
         }
@@ -675,7 +695,7 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
                 if (storagePermGranted) {
                     importBasisDb()
                 } else {
-                    requestAllFilesAccessPermission(2)
+                    requestAllFilesAccessPermission(3)
                 }
                 return true
             }
@@ -684,7 +704,7 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
                 if (storagePermGranted) {
                     importDBFile()
                 } else {
-                    requestAllFilesAccessPermission(2)
+                    requestAllFilesAccessPermission(3)
                 }
                 return true
             }
@@ -693,7 +713,7 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
                 if (storagePermGranted) {
                     importSpeciesList()
                 } else {
-                    requestAllFilesAccessPermission(2)
+                    requestAllFilesAccessPermission(3)
                 }
                 return true
             }
@@ -787,7 +807,7 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
         super.onPause()
 
         if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
-            Log.i(TAG, "790, onPause")
+            Log.i(TAG, "810, onPause")
 
         countDataSource!!.close()
         sectionDataSource!!.close()
@@ -799,7 +819,7 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
         super.onStop()
 
         if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
-            Log.i(TAG, "802, onStop")
+            Log.i(TAG, "822, onStop")
 
         baseLayout!!.invalidate()
 
@@ -829,7 +849,7 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
             }
 
             if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
-                Log.i(TAG, ("832, onStop, app not visible, running services Loc, Snd, Adr: "
+                Log.i(TAG, ("852, onStop, app not visible, running services Loc, Snd, Adr: "
                         + locationService + ", " + sndServiceOn + ", " + addrRequestService))
 
             finishAndRemoveTask()
@@ -840,7 +860,7 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
         super.onDestroy()
 
         if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
-            Log.i(TAG, "843, onDestroy")
+            Log.i(TAG, "863, onDestroy")
 
         exitProcess(0) // Terminates the running process
     }
@@ -848,7 +868,7 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
     // Handle button click "Counting" here
     fun startCounting(view: View?) {
         if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
-            Log.i(TAG, "851, startCounting, View: $view")
+            Log.i(TAG, "871, startCounting, View: $view")
 
         val intent = Intent(this@WelcomeActivity, CountingActivity::class.java)
         startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP))
@@ -857,7 +877,7 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
     // Handle button click "Prepare Inspection" here
     fun editMeta(view: View?) {
         if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
-            Log.i(TAG, "860, editMeta, View: $view")
+            Log.i(TAG, "880, editMeta, View: $view")
 
         val intent = Intent(this@WelcomeActivity, EditMetaActivity::class.java)
         // Wait for 500 msec to get results from AddrRequestService
@@ -869,7 +889,7 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
     // Start ShowResultsActivity (by button)
     fun showResults(view: View?) {
         if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
-            Log.i(TAG, "872, showResults, View: $view")
+            Log.i(TAG, "892, showResults, View: $view")
 
         mesg = getString(R.string.wait)
         Toast.makeText(this,
@@ -906,7 +926,7 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
     // Choose a tourcount db-file to load and set it to tourcount.db
     private fun importDBFile() {
         if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
-            Log.i(TAG, "909, importDBFile")
+            Log.i(TAG, "929, importDBFile")
 
         val fileExtension = ".db"
         val fileNameStart = "tourcount_"
@@ -1027,7 +1047,7 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
     // Select and import a species list (also from TransektCount file species_YYYY-MM-DD_hhmmss.csv)
     private fun importSpeciesList() {
         if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
-            Log.i(TAG, "1030, importSpeciesList")
+            Log.i(TAG, "1050, importSpeciesList")
 
         val fileExtension = ".csv"
         val fileNameStart = "species_"
@@ -1114,7 +1134,7 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
     // Clear DB for import of external species list
     private fun clearDBforImport() {
         if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
-            Log.i(TAG, "1117, clearDBforImport")
+            Log.i(TAG, "1137, clearDBforImport")
 
         dbHelper = DbHelper(this)
         database = dbHelper!!.writableDatabase
@@ -3027,7 +3047,7 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
     // Clear all relevant DB values, reset to basic DB
     private fun resetToBasisDb() {
         if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
-            Log.i(TAG, "3030, resetToBasisDb")
+            Log.i(TAG, "3050, resetToBasisDb")
 
         // Confirm dialogue before anything else takes place
         val builder = AlertDialog.Builder(this)
@@ -3057,7 +3077,7 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
     // Clear DB and location values for basic DB
     private fun clearDBValues(): Boolean {
         if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
-            Log.i(TAG, "3060, clearDBValues")
+            Log.i(TAG, "3080, clearDBValues")
 
         dbHelper = DbHelper(this)
         database = dbHelper!!.writableDatabase

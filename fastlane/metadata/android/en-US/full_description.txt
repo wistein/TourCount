@@ -7,6 +7,7 @@ New in Version 3.8.5:
 - Fixed: On the Settings page, the “Data Language” option activated for imported old files (DB and Species) now displays the selected data language along with the corresponding icon immediately.
 - Some dialogs supplemented with headlines and icons
 - Location permission handling was redesigned and respective dialogs were improved
+- Storage permission handling dialogs were improved
 - License information supplemented
 - "Help" text updated
 - Docs updated

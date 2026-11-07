@@ -18,7 +18,7 @@ package com.wmstein.tourcount
  *
  * This class builds a new android Widget named AutoFitText which can be used instead of a TextView
  * to have the text font size in it automatically fit to match the screen width. Credits go largely
- * to Dunni, gjpc, gregm and speedplane from Stackoverflow, method has been (style-) optimized and
+ * to Dunni, gjpc, gregm and speedplane from Stack Overflow, method has been (style-) optimized and
  * rewritten to match android coding standards and our MBC.
  *
  * This version upgrades the original "AutoFitTextView" to now also be adaptable to height and to

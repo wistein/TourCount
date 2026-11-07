@@ -27,8 +27,6 @@
      # numbered list item
      * bullet list item
      . empty line
-
-     Last edited 2026-10-23
 ************************************************************************************************ -->
 
   <head>
@@ -95,13 +93,14 @@
 
 $ 3.8.5
   % Version 3.8.5
-  _ 23.10.2026
+  _ 07.11.2026
   * Code-Überarbeitung
   * Standort-(GPS)-Dienst und Nominatim Adress-Dienst wurden in einer Einstellungsoption kombiniert
   * Fix: Änderung der Einstellungsoption "GPS mit Ortsdaten" wirkt nun sofort, es ist kein Neustart der App mehr erforderlich
   * Fix: Für importierte DB- oder Spezies-Dateien im alten Format zeigt nun unter "Einstellungen" die Option "Datensprache" die dort gewählte Datensprache sofort mit passendem Icon an
   * Einige Dialoge mit Überschrift und Icon ergänzt
-  * Die Standort-Berechtigungserteilung und ihre Dialoge überarbeitet
+  * Die Erteilung der Standortberechtigung überarbeitet und deren Dialoge verbessert
+  * Die Dialoge zu Erteilung der Speicherberechtigung verbessert
   * Lizenzinformationen vervollständigt
   * "Hilfe"-Text aktualisiert
   * Doku aktualisiert
@@ -336,7 +335,7 @@ $ 3.6.4
 $ 3.6.3
   % Version 3.6.3
   _ 17.03.2025
-  * Abbildungen von Yponameuta melinellus, Agriphila geniculea, Phigalia pilosaria, Idaea rusticata, Xanthorhoe fluctuata, Eupithecia vulgata, Eileme caniola hinzugefügt
+  * Abbildungen von Yponomeuta malinellus, Agriphila geniculea, Phigalia pilosaria, Idaea rusticata, Xanthorhoe fluctuata, Eupithecia vulgata, Eileme caniola hinzugefügt
   * Neu: Export der aktuellen Speziesliste für Import in TransektCount
   * Neu: Import der TransektCount Speziesliste
   * Doku angepasst
@@ -639,7 +638,7 @@ $ 1.0.0
   * Text- und Struktur-Anpassung für Tagfalterregistrierung unterwegs
   _
   & Andere Quellen:
-  * Angepasste AutoFitText.java, Autor: pheuschk (Open source code from stackoverflow)
+  * Angepasste AutoFitText.java, Autor: pheuschk (Open source code from Stack Overflow)
   * Angepasste ChangeLog.java, Autor: Karsten Priegnitz (Open source code from code.google.com)
   * Angepasste CSVWriter.java, Bytecode Pty Ltd. (Apache License 2.0)
   * Angepasster File Chooser Dialog, Google Code Archive, GNU GPL v3

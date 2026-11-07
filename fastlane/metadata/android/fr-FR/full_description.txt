@@ -7,6 +7,7 @@ Nouveautés de la version 3.8.5 :
 - Correction : désormais, sur la page des paramètres, l'option « Langue des données » pour les fichiers importés dans l'ancien format (DB et Species) affiche immédiatement la langue des données sélectionnée ainsi que l'icône correspondante.
 - Certaines boîtes de dialogue sont accompagnées de titres et d'icônes
 - Refonte de la gestion des autorisations de localisation et amélioration des boîtes de dialogue correspondantes
+- Les boîtes de dialogue relatives à la gestion des autorisations de stockage ont été améliorées
 - Informations sur la licence complétées
 - Mise à jour du texte « Aide »
 - Documents mis à jour

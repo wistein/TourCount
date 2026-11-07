@@ -2,13 +2,14 @@
 
 #### TourCount Copyright © 2016-2026, Wilhelm Stein, Bonn, Germany
 
-#### Version 3.8.5 (2026-10-23)
+#### Version 3.8.5 (2026-11-07)
 - Code improvements
 - Location (GPS) service and Nominatim address service were combined into one settings option 
 - Fixed: Changing the settings option "GPS with Locality Data" to take effect needs not restarting the app anymore
 - Fixed: On the Settings page, the “Data Language” option activated for imported old files (DB and Species) now displays the selected data language along with the corresponding icon immediately.
 - Some dialogs supplemented with headlines and icons
 - Location permission handling was redesigned and respective dialogs were improved
+- Storage permission handling dialogs were improved
 - License information supplemented 
 - "Help" text updated
 - Docs updated
@@ -129,7 +130,7 @@
 - Bugfixes
 
 #### Version 3.7.1 (2026-01-30)
-- Html formatting for app messages improved for different Android versions
+- HTML formatting for app messages improved for different Android versions
 - Messages colors: Error red, warning orange, attention blue, info green
 - Code and text improvements
 - Docs updated
@@ -199,7 +200,7 @@
 - Docs updated
 
 #### Version 3.6.3 (2025-03-17)
-- Added pictures of Yponameuta melinellus, Agriphila geniculea, Phigalia pilosaria, Idaea rusticata, Xanthorhoe fluctuata, Eupithecia vulgata, Eileme caniola
+- Added pictures of Yponomeuta malinellus, Agriphila geniculea, Phigalia pilosaria, Idaea rusticata, Xanthorhoe fluctuata, Eupithecia vulgata, Eileme caniola
 - Added export of current species list for import in TransektCount
 - Added import of an exported TransektCount species list
 - Update Gradle -> 8.11.1
@@ -494,28 +495,28 @@
 - Prepared for GPS recording
     
 #### Version 1.0.0 (2016-04-18)
-##### 1. Release.
-TourCount derived from TransektCount 1.2.0 whose basic program structure and counting functionality originally derived partly from BeeCount by knirirr
-(https://github.com/knirirr/BeeCount.git)
-- Text and structure adaptation for butterfly registration in the field
+TourCount derived from TransektCount 1.2.0 whose basic program structure and counting functionality was partly derived from BeeCount by knirirr, published on  
+ https://github.com/knirirr/BeeCount.git  
 
-Other sources:
-- Modified AutoFitText.java, author: pheuschk (open source code from stackoverflow)
+Initial features comprise:
+- Text and structure adaptation for butterfly registration in the field.
+- __Main features__ are:
+  - Input page for metadata
+  - Counting page
+  - Page to edit counting options
+  - Results page with metadata
+  - Settings page
+  - Detailed Help page
+  - In German and English language
+  - "Reset Data" function
+  - Base-DB-Import/Export: Raw Database 'tourcount0.db'
+  - DB-Export: Database 'tourcount_yyyymmdd-hhmmss.db'
+  - DB-Results export as table in csv-format: 'tourcount_yyyymmdd-hhmmss.csv'
+  - App runs always in portrait mode
+
+#### Other sources:
+- Modified AutoFitText.java, author: pheuschk (open source code from Stack Overflow)
 - Modified ChangeLog.java, author: Karsten Priegnitz (open source code from code.google.com)
-- Modified CSVWriter.java, Bytecode Pty Ltd. (Apache License 2.0)
-- Modified File Chooser dialog, Google Code Archive, GNU GPL v3
-
-Main features:
-- Input page for metadata
-- Counting page
-- Page to edit counting options
-- Results page with metadata
-- Settings page
-- Detailed Help page
-- In German and English language
-- "Reset Data" function
-- Base-DB-Import/Export: Raw Database 'tourcount0.db'
-- DB-Export: Database 'tourcount_yyyymmdd-hhmmss.db'
-- DB-Results export as table in csv-format: 'tourcount_yyyymmdd-hhmmss.csv'
-- App runs always in portrait mode
+- Modified CSVWriter.java, 2015, Bytecode Pty Ltd. (Apache License 2.0)
+- Modified File Chooser dialog, 2011, Google Code Archive, GNU GPLv3
 

@@ -16,7 +16,7 @@ package com.wmstein.tourcount
  * limitations under the License.
  ***************************************************************************************************
  *
- * TCLifecycleHandler controls the state of all activities and checks if your application
+ * TCLifecycleHandler controls the state of all activities and checks if the application
  * is in foreground or background.
  * Needed to stop AddrRequestService when app is finished but not yet destroyed and
  * takes care of the special activity handling of the permit dialog of MANAGE_EXTERNAL_STORAGE.

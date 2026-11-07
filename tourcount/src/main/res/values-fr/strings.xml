@@ -18,7 +18,7 @@
 
      French strings
 
-     Last edited 2026-10-20
+     Last edited 2026-11-03
 ************************************************************************************************ -->
 
 <resources>
@@ -292,9 +292,13 @@
     <string name="dialog_location_dropped_title">Autorisation de localisation révoquée</string>
     <string name="dialog_location_message">Pour utiliser les informations de localisation par GPS dans le cadre d\'un circuit et pour chaque papillon, vous devez autoriser l\'accès à votre position.\n\nVeuillez sélectionner les options « Autoriser uniquement pendant l\'utilisation de l\'application » et « Utiliser la localisation précise ».</string>
     <string name="dialog_location_title">Autoriser l\'accès à la localisation</string>
+
     <string name="dialog_storage_message1">Veuillez attribuer l\'autorisation « Accès à tous les fichiers » à TourCount\n\nafin de permettre l\'importation et l\'exportation des fichiers TourCount.\n\nSinon, ni les bases de données, ni les listes, ni les résultats ne pourront être importés ou exportés.</string>
     <string name="dialog_storage_message2">Veuillez accorder l\'autorisation « Accès à tous les fichiers » à TourCount\n\nafin de pouvoir importer et exporter des fichiers TourCount.\n\nRéessayez ensuite.</string>
     <string name="dialog_storage_title">Accès à tous les fichiers</string>
-    <string name="storage_perm_denied">L\'autorisation de stockage nécessaire pour TourCount fait défaut, l\'enregistrement n\'est pas possible.</string>
+    <string name="storage_perm_denied">L\'autorisation d\'accès au stockage a été refusée. %1$s de données ne sont pas possibles.</string>
+    <string name="storage_deny_ExIm">L\'exportation et l\'importation</string>
+    <string name="storage_deny_Ex">L\'exportation</string>
+    <string name="storage_deny_Im">L\'importation</string>
 
 </resources>

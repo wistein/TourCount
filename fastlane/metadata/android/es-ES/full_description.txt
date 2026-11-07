@@ -7,6 +7,7 @@ Novedades de la versión 3.8.5:
 - Corregido: ahora, en la página de configuración, la opción «Idioma de los datos» para los archivos importados en el formato antiguo (DB y Especies) muestra inmediatamente el idioma de los datos seleccionado junto con el icono correspondiente.
 - Algunos cuadros de diálogo complementados con títulos e iconos.
 - Se ha rediseñado la gestión de los permisos de ubicación y se han mejorado los cuadros de diálogo correspondientes
+- Se han mejorado los cuadros de diálogo de gestión de permisos de almacenamiento
 - Se ha completado la información sobre la licencia
 - Se ha actualizado el texto de «Ayuda».
 - Documentación actualizada

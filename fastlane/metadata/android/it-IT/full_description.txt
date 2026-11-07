@@ -7,6 +7,7 @@ Novità della versione 3.8.5:
 - Risolto: ora, nella pagina delle impostazioni, l'opzione “Lingua dei dati” per i file importati nel vecchio formato (DB e Specie) mostra immediatamente la lingua dei dati selezionata insieme all'icona corrispondente.
 - Alcune finestre di dialogo corredate da titoli e icone
 - Riorganizzazione della gestione delle autorizzazioni relative alla posizione e miglioramento delle relative finestre di dialogo
+- Sono state migliorate le finestre di dialogo relative alla gestione delle autorizzazioni di archiviazione
 - Informazioni sulla licenza completate
 - Testo “Aiuto” aggiornato
 - Documenti aggiornati

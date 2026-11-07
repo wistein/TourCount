@@ -27,8 +27,6 @@
      # numbered list item
      * bullet list item
      . empty line
-
-     Last edited 2026-10-23
 ************************************************************************************************ -->
 
   <head>
@@ -95,13 +93,14 @@
 
 $ 3.8.5
   % Version 3.8.5
-  _ 2026-10-23
+  _ 2026-11-07
   * Code improvements
   * Location (GPS) service and Nominatim address service were combined into one settings option
   * Fixed: Changing the settings option "GPS with Locality Data" to take effect needs not restarting the app anymore
   * Fixed: On the Settings page, the “Data Language” option activated for imported old files (DB and Species) now displays the selected data language along with the corresponding icon immediately.
   * Some dialogs supplemented with headlines and icons
   * Location permission handling was redesigned and respective dialogs were improved
+  * Storage permission handling dialogs were improved
   * License information supplemented
   * "Help" text updated
   * Docs updated
@@ -336,7 +335,7 @@ $ 3.6.4
 $ 3.6.3
   % Version 3.6.3
   _ 2025-03-17
-  * Added pictures of Yponameuta melinellus, Agriphila geniculea, Phigalia pilosaria, Idaea rusticata, Xanthorhoe fluctuata, Eupithecia vulgata, Eileme caniola
+  * Added pictures of Yponomeuta malinellus, Agriphila geniculea, Phigalia pilosaria, Idaea rusticata, Xanthorhoe fluctuata, Eupithecia vulgata, Eileme caniola
   * Added export of current species list for import in TransektCount
   * Added import of TransektCount species list
   * Docs updated
@@ -640,7 +639,7 @@ $ 1.0.0
   * Text and structure adaptation for butterfly registration in the field
   _
   & Other sources:
-  * Modified AutoFitText.java, author: pheuschk (open source code from stackoverflow)
+  * Modified AutoFitText.java, author: pheuschk (open source code from Stack Overflow)
   * Modified ChangeLog.java, author: Karsten Priegnitz (open source code from code.google.com)
   * Modified CSVWriter.java, Bytecode Pty Ltd. (Apache License 2.0)
   * Modified File Chooser Dialog, Google Code Archive, GNU GPL v3
