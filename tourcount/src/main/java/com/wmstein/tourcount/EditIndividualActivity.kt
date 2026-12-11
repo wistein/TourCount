@@ -22,7 +22,7 @@ package com.wmstein.tourcount
  * Created by wmstein on 2016-05-15,
  * last modification in Java an 2023-07-09,
  * converted to Kotlin on 2023-07-11,
- * last edited on 2026-10-19
+ * last edited on 2026-11-21
  **************************************************************************************************/
 
 import android.annotation.SuppressLint
@@ -62,7 +62,7 @@ class EditIndividualActivity : AppCompatActivity() {
     private var indivArea: LinearLayout? = null
     private var eiw: EditIndividualWidget? = null
 
-    // The actual data
+    // Data sources
     private var individualsDataSource: IndividualsDataSource? = null
     private var countDataSource: CountDataSource? = null
 
@@ -87,7 +87,7 @@ class EditIndividualActivity : AppCompatActivity() {
     private var indivAttr = 0 // 1 = ♂|♀, 2 = ♂, 3 = ♀, 4 = pupa, 5 = caterpillar, 6 = egg
     private var specName = ""
 
-    // phase123 is true for butterfly (♂|♀, ♂ or ♀), false for pupa, caterpillar or egg
+    // phase123 is true for state imago (♂|♀, ♂ or ♀), false for pupa, caterpillar or egg
     private var phase123 = false
     private var dateStamp = ""
     private var timeStamp = ""
@@ -168,7 +168,11 @@ class EditIndividualActivity : AppCompatActivity() {
             indivAttr = extras.getInt("indivAtt")
         }
 
-        uncert = String.format("%f", uncertainty)
+        uncert = if (lat != 0.0) {
+            String.format("%f", uncertainty)
+        } else {
+            "-"
+        }
     }
     // End of onCreate()
 
@@ -176,7 +180,7 @@ class EditIndividualActivity : AppCompatActivity() {
         super.onResume()
 
         if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
-            Log.i(TAG, "179, onResume")
+            Log.i(TAG, "183, onResume")
 
         // Clear any existing views
         indivArea!!.removeAllViews()
@@ -197,40 +201,58 @@ class EditIndividualActivity : AppCompatActivity() {
     }
     // End of onResume()
 
+    override fun onPause() {
+        super.onPause()
+
+        if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
+            Log.i(TAG, "208, onPause")
+
+        // Close the data sources
+        individualsDataSource!!.close()
+        countDataSource!!.close()
+    }
+
+    override fun onStop() {
+        super.onStop()
+
+        if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
+            Log.i(TAG, "219, onStop")
+
+        if (buttonSoundPref)
+            soundService!!.releaseSoundP()
+
+        if (awakePref) {
+            window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        }
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+
+        if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
+            Log.i(TAG, "233, onDestroy")
+    }
+
     // Display the editable data
     @SuppressLint("DefaultLocale")
-    fun displayData() {
+    private fun displayData() {
         if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG) {
-            Log.i(TAG, "204, displayData: $tLocality")
+            Log.i(TAG, "240, displayData: $tLocality")
         }
 
         eiw = EditIndividualWidget(this, null)
-        eiw!!.setWidgetZCoord1(getString(R.string.zcoord))
 
-        // Height value from GPS_PROVIDER
-        if (heightNN != 0.0) {
-            // Set string with value from double for heightNN
-            eiw!!.setWidgetZCoord2(
-                String.format(
-                    "%.0f",
-                    heightNN
-                )
-            )
-        } else { // No height value from NETWORK_PROVIDER
-            // Set "-" as there is no height value
-            eiw!!.setWidgetZCoord2("-")
-        }
-
+        // Title for state
         eiw!!.setWidgetStadium1(getString(R.string.stadium) + ":")
         when (indivAttr) {
             1, 2, 3 -> {
                 eiw!!.widgetStadium2 = getString(R.string.stadium_1)
-                phase123 = true
+                phase123 = true // stadium is imago
             }
 
             4 -> { // Pupa
                 eiw!!.widgetStadium2 = getString(R.string.stadium_2)
-                phase123 = false
+                phase123 = false // is other stadium than imago
             }
 
             5 -> { // Larva
@@ -255,65 +277,69 @@ class EditIndividualActivity : AppCompatActivity() {
             eiw!!.widgetState2(false)
         }
 
-        eiw!!.setWidgetCount1(getString(R.string.count1) + ":") // icount
+        var latStr = "-"
+        if (lat != 0.0)
+            latStr = String.format("%.6f", lat)
+
+        var lonStr = "-"
+        if (lon != 0.0)
+            lonStr = String.format("%.6f", lon)
+
+        // Title and value for individual counts
+        eiw!!.setWidgetCount1(getString(R.string.count1) + ":")
         eiw!!.widgetCount2 = 1
+
+        // Title and value for individual notes
         eiw!!.setWidgetIndivNote1(getString(R.string.note) + ":")
         eiw!!.widgetIndivNote2 = ""
+
+        // Title and value for latitude
         eiw!!.setWidgetXCoord1(getString(R.string.xcoord))
-        eiw!!.setWidgetXCoord2(String.format("%.6f", lat))
+        eiw!!.setWidgetXCoord2(latStr)
+
+        // Title and value for longitude
         eiw!!.setWidgetYCoord1(getString(R.string.ycoord))
-        eiw!!.setWidgetYCoord2(String.format("%.6f", lon))
+        eiw!!.setWidgetYCoord2(lonStr)
+
+        // Title for height
+        eiw!!.setWidgetZCoord1(getString(R.string.zcoord))
+
+        // Title for locality
         eiw!!.setWidgetLocality1(getString(R.string.locality) + ":")
 
-        if (gpsPref)
+        // Values for locality and height
+        if (gpsPref) {
             eiw!!.widgetLocality2 = tLocality
-        else
-            eiw!!.widgetLocality2 = "-"
+
+            if (heightNN != 0.0) {
+                // Set widget string from the double value of heightNN
+                eiw!!.setWidgetZCoord2(String.format("%.0f", heightNN))
+            }
+        } else {
+            eiw!!.widgetLocality2 = ""
+        }
+
         indivArea!!.addView(eiw)
     }
     // End of displayData()
 
-    override fun onPause() {
-        super.onPause()
-
-        if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
-            Log.i(TAG, "280, onPause")
-
-        // Close the data sources
-        individualsDataSource!!.close()
-        countDataSource!!.close()
-    }
-
-    override fun onStop() {
-        super.onStop()
-
-        if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
-            Log.i(TAG, "291, onStop")
-
-        if (buttonSoundPref)
-            soundService!!.releaseSoundP()
-
-        if (awakePref) {
-            window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
-        }
-    }
-
-    override fun onDestroy() {
-        super.onDestroy()
-
-        if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
-            Log.i(TAG, "305, onDestroy")
-    }
-
+    // Save individual data
+    @SuppressLint("DefaultLocale")
     private fun saveData(): Boolean {
-        // Save individual data
+        var hgt = 0.0
+
+        // Get manual height input if to correct GPS height or to edit height without GPS
+        val ht = eiw!!.getWidgetZCoord2()
+        if (ht.isNotEmpty() && ht != "" && ht != "-")
+            hgt = ht.toDouble()
+
         indivId = individualsDataSource!!.saveIndividual(
             individualsDataSource!!.createIndividuals(
                 countId,
                 specName,
                 lat,
                 lon,
-                heightNN,
+                hgt,
                 uncert,
                 dateStamp,
                 timeStamp,
@@ -323,14 +349,14 @@ class EditIndividualActivity : AppCompatActivity() {
         )
         individuals = individualsDataSource!!.getIndividual(indivId)
 
-        // Locality (from reverse geocoding in CountingActivity or manual input)
+        // Locality from reverse geocoding in CountingActivity (or manual input)
         individuals!!.locality = eiw!!.widgetLocality2
 
         // Uncertainty
         if (lat != 0.0) {
             individuals!!.uncert = uncert
         } else {
-            individuals!!.uncert = "0"
+            individuals!!.uncert = "-"
         }
 
         // Stadium
@@ -420,9 +446,10 @@ class EditIndividualActivity : AppCompatActivity() {
             if (newNotes != "") {
                 individuals!!.notes = newNotes
             }
+
             individualsDataSource!!.saveIndividual(individuals)
-        } else  // newCount is <= 0
-        {
+        } else {
+            // newCount <= 0
             mesg = getString(R.string.warnCount)
             Toast.makeText( // orange
                 this,
@@ -456,7 +483,7 @@ class EditIndividualActivity : AppCompatActivity() {
         return super.onOptionsItemSelected(item)
     }
 
-    private fun buttonVib() {
+    fun buttonVib() {
         if (Build.VERSION.SDK_INT >= 31) {
             vibrator?.vibrate(VibrationEffect.createPredefined(VibrationEffect.EFFECT_CLICK))
         } else {

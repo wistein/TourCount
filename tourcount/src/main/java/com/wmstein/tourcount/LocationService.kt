@@ -44,7 +44,7 @@ package com.wmstein.tourcount
  * Partly taken from anupamchugh's code and adopted for TourCount by wmstein on 2018-07-26.
  * Last edited in Java on 2023-05-30,
  * converted to Kotlin on 2023-05-26,
- * last edited on 2026-10-21
+ * last edited on 2026-11-19
  **************************************************************************************************/
 
 import android.Manifest
@@ -91,7 +91,7 @@ open class LocationService : Service, LocationListener {
     constructor(context: Context) {
         this.mContext = context
         if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
-            Log.i(TAG, "93, getLocation")
+            Log.i(TAG, "94, getLocation")
 
         locationAttributionContext =
             mContext!!.createAttributionContext("locationCheck")
@@ -156,7 +156,7 @@ open class LocationService : Service, LocationListener {
             }
         } catch (e: Exception) {
             if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
-                Log.e(TAG, "158, Error in getLocation: $e")
+                Log.e(TAG, "159, Error in getLocation: $e")
         }
     }
 
@@ -223,12 +223,17 @@ open class LocationService : Service, LocationListener {
                 locationManager = null
 
                 if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
-                    Log.i(TAG, "225, StopListener: Stop GPS service.")
+                    Log.i(TAG, "226, StopListener: Stop GPS service.")
             }
         } catch (e: Exception) {
             if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
-                Log.e(TAG, "229, Error in StopListener: $e")
+                Log.e(TAG, "230, Error in StopListener: $e")
         }
+
+        lat = 0.0
+        lon = 0.0
+        heightNN = 0.0
+        uncertainty = 0.0
     }
 
     fun canGetLocation(): Boolean {
@@ -275,7 +280,7 @@ open class LocationService : Service, LocationListener {
 
     override fun onDestroy() {
         if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
-            Log.i(TAG, "277, onDestroy")
+            Log.i(TAG, "281, onDestroy")
 
         super.onDestroy()
     }

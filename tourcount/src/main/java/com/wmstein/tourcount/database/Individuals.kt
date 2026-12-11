@@ -21,22 +21,22 @@ package com.wmstein.tourcount.database
  * Created by wmstein for TourCount on 2016-04-20
  * Last edited in Java on 2022-03-25,
  * converted to Kotlin on 2023-07-05,
- * last edited on 2026-10-19
+ * last edited on 2026-11-17
  **************************************************************************************************/
 
 class Individuals {
     @JvmField
-    var id = 0
+    var id = 0 // Integer
     @JvmField
-    var count_id = 0 // deprecated -> code (String)
+    var count_id = 0 // Integer, count_id is deprecated -> function done by code (String)
     @JvmField
     var name = ""
     @JvmField
-    var coord_x = 0.0 // latitude
+    var coord_x = 0.0 // latitude Double
     @JvmField
-    var coord_y = 0.0 // longitude
+    var coord_y = 0.0 // longitude Double
     @JvmField
-    var coord_z = 0.0 // height
+    var coord_z = 0.0 // height Double
     @JvmField
     var uncert = ""
     @JvmField
@@ -50,13 +50,13 @@ class Individuals {
     @JvmField
     var stadium = ""
     @JvmField
-    var state_1_6 = 0 // takes numbers 0-6 with 0 translated to "-"
+    var state_1_6 = 0 // Integer, takes numbers 0-6 with 0 translated to String "-"
     @JvmField
     var notes = ""
     @JvmField
-    var icount = 0
+    var icount = 0 // Integer
     @JvmField
-    var icategory = 0 // 1=♂|♀, 2=♂, 3=♀, 4=pupa, 5=larva, 6=egg
+    var icategory = 0 // Integer, 1 = ♂|♀, 2 = ♂, 3 = ♀, 4 = pupa, 5 = larva, 6 = ovo
     @JvmField
     var code = ""
 }

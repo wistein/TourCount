@@ -22,11 +22,12 @@ package com.wmstein.tourcount.widgets
  * Created for TourCount by wmstein on 15.03.2016
  * Last edited in Java on 2020-10-18,
  * converted to Kotlin on 2023-07-05,
- * last edited on 2026-10-19
+ * last edited on 2026-11-23
  **************************************************************************************************/
 
 import android.annotation.SuppressLint
 import android.content.Context
+import android.graphics.Color
 import android.util.AttributeSet
 import android.view.LayoutInflater
 import android.widget.ImageView
@@ -72,6 +73,10 @@ class ResultsSpeciesWidget(context: Context, attrs: AttributeSet?) : RelativeLay
         picSpecies = findViewById(R.id.picSpecies)
     }
 
+    // Set the species counts widget with
+    //   species names (scientific and local), picture,
+    //   species note (if available) and
+    //   counts for all species categories
     @SuppressLint("DiscouragedApi", "SetTextI18n")
     fun setCount(spec: Count) {
         val rName = "p" + spec.code // species picture resource name
@@ -89,19 +94,25 @@ class ResultsSpeciesWidget(context: Context, attrs: AttributeSet?) : RelativeLay
             txtSpecNameG.text = ""
         }
 
+        val sNote = spec.notes
+        // check species notes for "0" to set the count red
+        if (sNote == "0")
+            specCount.setTextColor(Color.RED)
         specCount.text = spCount.toString()
+
+        if (sNote.isNotEmpty()) {
+            txtSpecRem.text = sNote
+            txtSpecRem.visibility = VISIBLE
+            txtSpecRemT.visibility = VISIBLE
+            specNotes = sNote
+        }
+
         if (spec.count_f1i > 0) specCountf1i.text = spec.count_f1i.toString()
         if (spec.count_f2i > 0) specCountf2i.text = spec.count_f2i.toString()
         if (spec.count_f3i > 0) specCountf3i.text = spec.count_f3i.toString()
         if (spec.count_pi > 0) specCountpi.text = spec.count_pi.toString()
         if (spec.count_li > 0) specCountli.text = spec.count_li.toString()
         if (spec.count_ei > 0) specCountei.text = spec.count_ei.toString()
-        if (spec.notes.isNotEmpty()) {
-            txtSpecRem.text = spec.notes
-            txtSpecRem.visibility = VISIBLE
-            txtSpecRemT.visibility = VISIBLE
-            specNotes = spec.notes
-        }
     }
 
     // Parameter spec.* for use in ShowResultsActivity

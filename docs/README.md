@@ -15,26 +15,26 @@ For more background on this and how to overcome the restriction you may visit
 https://keepandroidopen.org/.
 
 ### Features
-- Data recording is organized for a tour in nature with its expected butterfly species.
-  That means, you will use a fresh database instance per tour by clearing the current database or 
-  importing a prepared regional basic database.
+- Data recording is organized for a walk in nature with its expected butterfly species.
+  That means, you will use a fresh database instance per walk by clearing the current database or 
+  importing a prepared regional basic database and edit the metadata describing the tour.
 - The app contains a prepared basic database with the most common species in Europe as a starting 
   point.
 - Databases can be individually created and adapted within the app regarding metadata and expected 
   butterfly species.
 - You may use an individual species list per region.
 - There are editors 
-  - to setup or adapt the current species list with add, delete and edit species functions,
+  - to setup or adapt the current species list by adding, deleting or editing species,
   - to prepare the metadata for a tour and
   - for individual species data of a count (e.g. status, remark or bulk count entry).
 - The counting page has a scroll-list to select a species by picture and name.
 - Separate counters for ♂|♀, ♂, ♀, pupa, larva or egg.
-- The app automatically inserts date, time, coordinates and height as well as
-  location data by reverse OSM-geocoding from OpenStreetMap when GPS and internet access are granted.
-- Results are prepared for easy readout to transfer them to the science4you entry mask for butterfly 
-  registration.
+- If GPS and internet access are granted the app automatically inserts date, time, coordinates
+  and height as well as locality data by reverse OSM-geocoding from OpenStreetMap.
+- Results are prepared for easy readout to transfer them e.g. to the science4you entry mask for
+  butterfly registration.
 - Results are shown with metadata, totals, remarks, species results and individual data.
-- The results can be exported in formatted XLSX or CSV format, as well as in an SQLite database file
+- The results can be exported to formatted XLSX or CSV tables, as well as an SQLite database file
   (e.g. to transfer them to a PC, for easier reading, or for further processing).
 - The current butterfly list can be exported for later re-import or imported by the complementary 
   app TransektCount.
@@ -42,6 +42,8 @@ https://keepandroidopen.org/.
 - TourCount uses the codes of the European coding scheme for butterflies from Karsholt/Razowski.
 - TourCount supports counting in German, English, French, Italian and Spanish language and provides 
   locale species names in these languages.
+- TourCount does not make use of Google Play Services, has no tracking functions and does not 
+  contact other sites than optionally that of the reverse OSM-geocoding from OpenStreetMap.
 
 ### Prerequisites
 The app requires permissions for 
@@ -60,12 +62,13 @@ The app is usable with Android version 11 or newer.
 Documentation is provided under  
 https://github.com/wistein/TourCount/tree/master/docs.
 
-Please read the user guide (provided in German and English) or consult its contents in the app's 
+Please read the user guide (provided there in German and English) or consult its contents in the app's 
 help before using the app.
 There are further documents e.g. for setting up and using the app as well as sample species lists 
 for different regions and in different languages (German, English, French and Italian) provided. 
 
-The complete development history is listed in History.md in https://github.com/wistein/TourCount/tree/master/docs/History.md.
+The complete development history is listed in History.md in 
+https://github.com/wistein/TourCount/tree/master/docs/History.md.
 
 The source files structure is for compilation by Android Studio.
 

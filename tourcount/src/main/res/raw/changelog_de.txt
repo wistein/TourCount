@@ -93,11 +93,14 @@
 
 $ 3.8.5
   % Version 3.8.5
-  _ 07.11.2026
+  _ 11.12.2026
   * Code-Überarbeitung
-  * Standort-(GPS)-Dienst und Nominatim Adress-Dienst wurden in einer Einstellungsoption kombiniert
+  * Standort-(GPS)-Dienst und Nominatim-(Adress)-Dienst wurden in einer Einstellungsoption kombiniert
   * Fix: Änderung der Einstellungsoption "GPS mit Ortsdaten" wirkt nun sofort, es ist kein Neustart der App mehr erforderlich
-  * Fix: Für importierte DB- oder Spezies-Dateien im alten Format zeigt nun unter "Einstellungen" die Option "Datensprache" die dort gewählte Datensprache sofort mit passendem Icon an
+  * Fix: Bei Änderung der Einstellungsoption "Datensprache" wird nun für importierte Dateien im alten Format das passende Icon sofort angezeigt
+  * Fix: Exportierte CSV- und XLSX-Ergebnisse
+  * Verbesserung der XLSX-Ergebnisse: Spezies- und Individuen-Tabellen auf 2 Arbeitsblätter getrennt
+  * Geändert: Die Höhenangabe kann auf der Individuen-Editierseite manuell eingegeben werden
   * Einige Dialoge mit Überschrift und Icon ergänzt
   * Die Erteilung der Standortberechtigung überarbeitet und deren Dialoge verbessert
   * Die Dialoge zu Erteilung der Speicherberechtigung verbessert

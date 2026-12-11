@@ -24,36 +24,44 @@
      Solution: application attribute android:resizeableActivity="false"
      prohibits multi-window-mode.
 
-     Last edited 2026-10-19
+     Last edited 2026-11-30
 ************************************************************************************************ -->
 
 <manifest
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- Permission used for exporting files to the public directory Documents/TourCount
-         which are then readable by an external app (since Android SDK-version >=30) -->
+    <!-- Permission used for exporting files to the public directories
+         Documents/TourCount and possibly Documents/TransektCount
+         which can also be read by an external app or the user (since Android SDK-version 30) -->
     <uses-permission
         android:name="android.permission.MANAGE_EXTERNAL_STORAGE"
         tools:ignore="AllFilesAccessPolicy,ScopedStorage" />
 
     <!-- Permissions needed for location providers -->
-    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
-    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
-    <uses-feature android:name="android.hardware.location.gps"
+    <uses-permission
+        android:name="android.permission.ACCESS_COARSE_LOCATION"/>
+    <uses-permission
+        android:name="android.permission.ACCESS_FINE_LOCATION"/>
+    <uses-feature
+        android:name="android.hardware.location.gps"
         android:required="false" />
 
     <!-- Permission needed for screen set on/off -->
-    <uses-permission android:name="android.permission.WAKE_LOCK"/>
+    <uses-permission
+        android:name="android.permission.WAKE_LOCK"/>
 
     <!-- Permission needed for Nominatim OSM reverse geocoding -->
-    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
-    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission
+        android:name="android.permission.ACCESS_NETWORK_STATE"/>
+    <uses-permission
+        android:name="android.permission.INTERNET"/>
 
     <!-- VIBRATE permission -->
-    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission
+        android:name="android.permission.VIBRATE" />
 
-    <!-- Attribution tags needed for events (ringtone, location) since sdk >= 30 -->
+    <!-- Attribution tags needed for events (ringtone, location) since sdk 30 -->
     <attribution
         android:label="@string/ringSound_attr_label"
         android:tag="ringSound" />
@@ -64,9 +72,9 @@
 
     <application
         android:name=".TourCountApplication"
+        android:label="TourCount"
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher_round"
-        android:label="TourCount"
         android:appCategory="productivity"
         android:allowBackup="false"
         android:fullBackupContent="false"
@@ -76,20 +84,6 @@
         android:supportsRtl="false"
         android:theme="@style/AppTheme"
         tools:ignore="DataExtractionRules,DiscouragedApi,GoogleAppIndexingWarning,UnusedAttribute">
-
-        <activity
-            android:name="com.wmstein.tourcount.WelcomeActivity"
-            android:label="@string/app_name"
-            android:configChanges="uiMode"
-            android:launchMode="singleTask"
-            android:persistableMode="persistNever"
-            android:theme="@style/Theme.AppCompat"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN"/>
-                <category android:name="android.intent.category.LAUNCHER"/>
-            </intent-filter>
-        </activity>
 
         <activity
             android:name="com.wmstein.filechooser.AdvFileChooser"
@@ -103,40 +97,15 @@
         </activity>
 
         <activity
-            android:name="com.wmstein.tourcount.SettingsActivity"
-            android:label="@string/action_settings"
-            android:screenOrientation="portrait"
-            tools:ignore="LockedOrientationActivity"
-            android:parentActivityName="com.wmstein.tourcount.WelcomeActivity">
-            <meta-data
-                android:name="android.support.PARENT_ACTIVITY"
-                android:value="WelcomeActivity"/>
-        </activity>
-
-        <activity
-            android:name="com.wmstein.tourcount.EditMetaActivity"
-            android:label="@string/title_activity_meta"
-            android:launchMode="singleTop"
-            android:screenOrientation="portrait"
-            tools:ignore="LockedOrientationActivity"
-            android:parentActivityName="com.wmstein.tourcount.WelcomeActivity"
-            android:theme="@style/Theme.AppCompat">
-            <meta-data
-                android:name="android.support.PARENT_ACTIVITY"
-                android:value="WelcomeActivity"/>
-        </activity>
-
-        <activity
-            android:name="com.wmstein.tourcount.ShowResultsActivity"
-            android:label="@string/title_activity_show_results"
-            android:launchMode="singleTop"
-            android:parentActivityName="com.wmstein.tourcount.WelcomeActivity"
+            android:name="com.wmstein.tourcount.AddSpeciesActivity"
+            android:label="@string/title_activity_add_species"
+            android:parentActivityName="com.wmstein.tourcount.CountingActivity"
             android:screenOrientation="portrait"
             tools:ignore="LockedOrientationActivity"
             android:theme="@style/Theme.AppCompat">
             <meta-data
                 android:name="android.support.PARENT_ACTIVITY"
-                android:value="WelcomeActivity"/>
+                android:value="CountingActivity"/>
         </activity>
 
         <activity
@@ -155,6 +124,55 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.createChooser" />
             </intent-filter>
+        </activity>
+
+        <activity
+            android:name="com.wmstein.tourcount.DelSpeciesActivity"
+            android:label="@string/title_activity_del_species"
+            android:parentActivityName="com.wmstein.tourcount.CountingActivity"
+            android:screenOrientation="portrait"
+            tools:ignore="LockedOrientationActivity"
+            android:theme="@style/Theme.AppCompat">
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value="CountingActivity"/>
+        </activity>
+
+        <activity
+            android:name="com.wmstein.tourcount.EditIndividualActivity"
+            android:label="@string/title_activity_edit_individual"
+            android:parentActivityName="com.wmstein.tourcount.CountingActivity"
+            android:screenOrientation="portrait"
+            tools:ignore="LockedOrientationActivity"
+            android:theme="@style/Theme.AppCompat">
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value="CountingActivity"/>
+        </activity>
+
+        <activity
+            android:name="com.wmstein.tourcount.EditMetaActivity"
+            android:label="@string/title_activity_meta"
+            android:launchMode="singleTop"
+            android:screenOrientation="portrait"
+            tools:ignore="LockedOrientationActivity"
+            android:parentActivityName="com.wmstein.tourcount.WelcomeActivity"
+            android:theme="@style/Theme.AppCompat">
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value="WelcomeActivity"/>
+        </activity>
+
+        <activity
+            android:name="com.wmstein.tourcount.EditSpeciesListActivity"
+            android:label="@string/title_activity_edit_section"
+            android:parentActivityName="com.wmstein.tourcount.CountingActivity"
+            android:screenOrientation="portrait"
+            tools:ignore="LockedOrientationActivity"
+            android:theme="@style/Theme.AppCompat">
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value="CountingActivity"/>
         </activity>
 
         <activity
@@ -182,64 +200,54 @@
         </activity>
 
         <activity
-            android:name="com.wmstein.tourcount.EditIndividualActivity"
-            android:label="@string/title_activity_edit_individual"
-            android:parentActivityName="com.wmstein.tourcount.CountingActivity"
+            android:name="com.wmstein.tourcount.SettingsActivity"
+            android:label="@string/action_settings"
             android:screenOrientation="portrait"
             tools:ignore="LockedOrientationActivity"
-            android:theme="@style/Theme.AppCompat">
+            android:parentActivityName="com.wmstein.tourcount.WelcomeActivity">
             <meta-data
                 android:name="android.support.PARENT_ACTIVITY"
-                android:value="CountingActivity"/>
+                android:value="WelcomeActivity"/>
         </activity>
 
         <activity
-            android:name="com.wmstein.tourcount.EditSpeciesListActivity"
-            android:label="@string/title_activity_edit_section"
-            android:parentActivityName="com.wmstein.tourcount.CountingActivity"
+            android:name="com.wmstein.tourcount.ShowResultsActivity"
+            android:label="@string/title_activity_show_results"
+            android:launchMode="singleTop"
+            android:parentActivityName="com.wmstein.tourcount.WelcomeActivity"
             android:screenOrientation="portrait"
             tools:ignore="LockedOrientationActivity"
             android:theme="@style/Theme.AppCompat">
             <meta-data
                 android:name="android.support.PARENT_ACTIVITY"
-                android:value="CountingActivity"/>
-        </activity>
-
-        <activity
-            android:name="com.wmstein.tourcount.DelSpeciesActivity"
-            android:label="@string/title_activity_del_species"
-            android:parentActivityName="com.wmstein.tourcount.CountingActivity"
-            android:screenOrientation="portrait"
-            tools:ignore="LockedOrientationActivity"
-            android:theme="@style/Theme.AppCompat">
-            <meta-data
-                android:name="android.support.PARENT_ACTIVITY"
-                android:value="CountingActivity"/>
-        </activity>
-
-        <activity
-            android:name="com.wmstein.tourcount.AddSpeciesActivity"
-            android:label="@string/title_activity_add_species"
-            android:parentActivityName="com.wmstein.tourcount.CountingActivity"
-            android:screenOrientation="portrait"
-            tools:ignore="LockedOrientationActivity"
-            android:theme="@style/Theme.AppCompat">
-            <meta-data
-                android:name="android.support.PARENT_ACTIVITY"
-                android:value="CountingActivity"/>
+                android:value="WelcomeActivity"/>
         </activity>
 
         <activity
             android:name="com.wmstein.tourcount.ShowTextDialog">
         </activity>
 
-        <service android:name="com.wmstein.tourcount.LocationService"
-            android:foregroundServiceType="location"
+        <activity
+            android:name="com.wmstein.tourcount.WelcomeActivity"
+            android:label="@string/app_name"
+            android:configChanges="uiMode"
+            android:launchMode="singleTask"
+            android:persistableMode="persistNever"
+            android:theme="@style/Theme.AppCompat"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+
+        <service android:name="com.wmstein.tourcount.AddrRequestService"
             android:exported="false"
             android:stopWithTask="true">
         </service>
 
-        <service android:name="com.wmstein.tourcount.AddrRequestService"
+        <service android:name="com.wmstein.tourcount.LocationService"
+            android:foregroundServiceType="location"
             android:exported="false"
             android:stopWithTask="true">
         </service>

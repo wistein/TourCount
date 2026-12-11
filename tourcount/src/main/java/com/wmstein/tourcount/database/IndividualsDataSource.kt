@@ -21,7 +21,7 @@ package com.wmstein.tourcount.database
  * Created by wmstein for TourCount on 2016-04-20,
  * last edited in Java on 2022-03-24,
  * converted to Kotlin on 2023-07-05,
- * last edited on 2026-10-19
+ * last edited on 2026-11-15
  **************************************************************************************************/
 
 import android.annotation.SuppressLint
@@ -39,22 +39,22 @@ class IndividualsDataSource(context: Context) {
     private val dbHelper: DbHelper = DbHelper(context)
     private val allColumns = arrayOf(
         DbHelper.I_ID,
-        DbHelper.I_COUNT_ID,  // ID of table count
-        DbHelper.I_NAME,      // species name
-        DbHelper.I_COORD_X,   // latitude
-        DbHelper.I_COORD_Y,   // longitude
-        DbHelper.I_COORD_Z,   // height
-        DbHelper.I_UNCERT,    // uncertainty
-        DbHelper.I_DATE_STAMP,  // date
-        DbHelper.I_TIME_STAMP,  // time
-        DbHelper.I_LOCALITY,  // locality
-        DbHelper.I_SEX,       // sexus
-        DbHelper.I_STADIUM,   // stadium
-        DbHelper.I_STATE_1_6, // state_1_6
-        DbHelper.I_NOTES,     // notes
-        DbHelper.I_ICOUNT,    // individual count
-        DbHelper.I_CATEGORY,  // category (1-6)
-        DbHelper.I_CODE       // code
+        DbHelper.I_COUNT_ID,   // ID of table count
+        DbHelper.I_NAME,       // species name
+        DbHelper.I_COORD_X,    // latitude
+        DbHelper.I_COORD_Y,    // longitude
+        DbHelper.I_COORD_Z,    // height
+        DbHelper.I_UNCERT,     // uncertainty
+        DbHelper.I_DATE_STAMP, // date
+        DbHelper.I_TIME_STAMP, // time
+        DbHelper.I_LOCALITY,   // locality
+        DbHelper.I_SEX,        // sexus
+        DbHelper.I_STADIUM,    // stadium
+        DbHelper.I_STATE_1_6,  // state_1_6
+        DbHelper.I_NOTES,      // notes
+        DbHelper.I_ICOUNT,     // individual count
+        DbHelper.I_CATEGORY,   // category (1-6)
+        DbHelper.I_CODE        // code
     )
 
     @Throws(SQLException::class)

@@ -221,10 +221,7 @@ class AddSpeciesActivity : AppCompatActivity() {
 
     // Get 2 or more characters of species to select by search button
     // Parameter view is necessary for error-free function call
-    fun getAddSearchChars(view: View) {
-        if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
-            Log.i(TAG, "226, View: $view")
-
+    fun getAddSearchChars(view: View) { // view is necessary but unused here
         // Read EditText searchAdd from widget_add_hint.xml
         val searchAdd: EditText = findViewById(R.id.searchA)
         searchAdd.findFocus()

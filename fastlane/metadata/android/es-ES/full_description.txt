@@ -4,7 +4,10 @@ Novedades de la versión 3.8.5:
 - Mejoras en el código
 - El servicio de localización (GPS) y el servicio de direcciones Nominatim se han combinado en una única opción de configuración.
 - Corregido: ya no es necesario reiniciar la aplicación para que surta efecto el cambio en la opción de configuración «GPS con datos de localidad».
-- Corregido: ahora, en la página de configuración, la opción «Idioma de los datos» para los archivos importados en el formato antiguo (DB y Especies) muestra inmediatamente el idioma de los datos seleccionado junto con el icono correspondiente.
+- Corregido: Al modificar la opción de configuración «Idioma de los datos» en archivos antiguos importados, ahora se muestra inmediatamente el icono correspondiente.
+- Corregido: resultados exportados en formato CSV y XLSX
+- Resultados en formato XLSX mejorados: las tablas de especies y de individuos se han separado en dos hojas de cálculo
+- Modificado: En la página de edición de datos individuales, el campo de altitud de la localidad se puede modificar manualmente.
 - Algunos cuadros de diálogo complementados con títulos e iconos.
 - Se ha rediseñado la gestión de los permisos de ubicación y se han mejorado los cuadros de diálogo correspondientes
 - Se han mejorado los cuadros de diálogo de gestión de permisos de almacenamiento

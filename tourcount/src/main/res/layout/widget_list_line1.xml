@@ -17,9 +17,9 @@
 ****************************************************************************************************
 
      Used by ShowResultsActivity.kt.
-     Shows a white line.
+     Shows a thin white line.
 
-     Last edited 2026-10-19
+     Last edited 2026-11-21
 ************************************************************************************************ -->
 
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"

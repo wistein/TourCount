@@ -16,21 +16,22 @@ package com.wmstein.tourcount
  * limitations under the License.
  ***************************************************************************************************
  *
- * WelcomeActivity provides the starting page with menu and buttons for
- * import/export/help/info methods and lets you call
- * EditMetaActivity, CountingActivity and ShowResultsActivity.
- * It uses further LocationService and PermissionLocationDialogFragment.
+ * WelcomeActivity provides the starting page with the main menu and buttons for
+ * settings, import/export, info, help and the counting methods.
+ * Therefore it calls SettingsActivity, AdvFileChooser, CSVWrietr, EditMetaActivity,
+ * CountingActivity, ChangeLog, ShowTextDialog and ShowResultsActivity.
+ * It further uses LocationService, SoundService and provides the PermissionHandling.
  *
  * Database handling is mainly controlled in WelcomeActivity as e.g. upgrade
  * to current DB version when importing an older DB file by importDBFile().
  *
- * Parts based on BeeCount's WelcomeActivity.java of BeeCount created by Milo Thurston (knirirr) on 2014-05-05,
- * licensed under the Apache License, Version 2.0.
+ * Parts of the code are based on WelcomeActivity.java of BeeCount created by Milo Thurston (knirirr)
+ * on 2014-05-05, licensed under the Apache License, Version 2.0.
  *
  * Changes and additions for TourCount by wmstein since 2016-04-18,
  * last edited in Java on 2026-07-18,
  * converted to Kotlin on 2026-07-19,
- * last edited on 2026-11-03.
+ * last edited on 2026-12-11.
  **************************************************************************************************/
 
 import android.Manifest
@@ -140,7 +141,7 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
     var locationService: LocationService? = null
     private lateinit var locIntent: Intent
     var addrRequestService: AddrRequestService? = null
-    var addrIntent: Intent? = null
+    private lateinit var addrIntent: Intent
     var soundService: SoundService? = null
     private var sndServiceOn = false // Initial sound service state (WelcomeActivity only)
     var sndIntent: Intent? = null
@@ -169,7 +170,7 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
 
     // Permissions
     private var storagePermGranted = false // Storage permission state
-    var stoIntent: Intent? = null
+    private var stoIntent: Intent? = null
     private var locationPermGranted = false // Location permission state
 
     // DB handling, data sources
@@ -194,7 +195,7 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
         super.onCreate(savedInstanceState)
 
         if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
-            Log.i(TAG, "197, onCreate")
+            Log.i(TAG, "198, onCreate")
 
         tourCount = application as TourCountApplication
 
@@ -360,7 +361,7 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
     // Request All-Files-Access Permission
     fun requestAllFilesAccessPermission(m: Int) {
         if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
-            Log.i(TAG,"363, requestAllFilesAccessPermission")
+            Log.i(TAG,"364, requestAllFilesAccessPermission")
 
         when (m) {
             1 -> { // Messages for denying export and import
@@ -457,7 +458,7 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
         super.onResume()
 
         if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
-            Log.i(TAG, "460, onResume")
+            Log.i(TAG, "461, onResume")
 
         prefs = getPrefs()
         prefs.registerOnSharedPreferenceChangeListener(this)
@@ -551,11 +552,14 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
                     // Get location data
                     if (locationService == null) {
                         if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
-                            Log.i(TAG,"554, locationDispatcher 1")
+                            Log.i(TAG,"555, locationDispatcher 1")
 
                         locationService = LocationService(applicationContext)
                         locIntent = Intent(applicationContext, LocationService::class.java)
                         startService(locIntent)
+
+                        if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
+                            Log.i(TAG, "562, nach start locService, locServOn: $locationService, addrRequestService: $addrRequestService")
                     }
 
                     this.loc // Get position
@@ -565,12 +569,15 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
                     // Stop location service
                     if (locationService != null) {
                         if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
-                            Log.i(TAG,"568, locationDispatcher 2")
+                            Log.i(TAG,"572, locationDispatcher 2")
 
                         locationService!!.stopListener()
                         locIntent = Intent(applicationContext, LocationService::class.java)
                         stopService(locIntent)
                         locationService = null
+
+                        if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
+                            Log.i(TAG, "580, nach stop locService, locServOn: $locationService, addrRequestService: $addrRequestService")
                     }
                 }
             }
@@ -589,7 +596,7 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
                 }
             } else {
                 if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
-                    Log.i(TAG,"592, locationService = null")
+                    Log.i(TAG,"599, locationService = null")
             }
         }
 
@@ -605,7 +612,7 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
                     addrServiceOn = true
                     addrRequestService!!.stopTimerTask()
                     if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
-                        Log.i(TAG, "608, nach start services, locServOn: $locationService, addrRequestService: $addrRequestService")
+                        Log.i(TAG, "615, nach start AddService, locServOn: $locationService, addrRequestService: $addrRequestService")
                 }
             }
 
@@ -620,7 +627,7 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
                     addrRequestService = null
 
                     if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
-                        Log.i(TAG, "623, nach stop services, locServOn: $locationService, addrRequestService: $addrRequestService")
+                        Log.i(TAG, "630, nach stop AddService, locServOn: $locationService, addrRequestService: $addrRequestService")
                 }
             }
         }
@@ -666,7 +673,9 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
             R.id.exportXLSXMenu -> {
                 // Call exportDb2XLSX()
                 if (storagePermGranted) {
+                    headDataSource!!.open()
                     exportDb2XLSX()
+                    headDataSource!!.close()
                 } else {
                     requestAllFilesAccessPermission(2)
                 }
@@ -675,7 +684,9 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
             R.id.exportCSVMenu -> {
                 // Call exportDb2CSV()
                 if (storagePermGranted) {
+                    headDataSource!!.open()
                     exportDb2CSV()
+                    headDataSource!!.close()
                 } else {
                     requestAllFilesAccessPermission(2)
                 }
@@ -807,7 +818,7 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
         super.onPause()
 
         if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
-            Log.i(TAG, "810, onPause")
+            Log.i(TAG, "821, onPause")
 
         countDataSource!!.close()
         sectionDataSource!!.close()
@@ -819,7 +830,7 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
         super.onStop()
 
         if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
-            Log.i(TAG, "822, onStop")
+            Log.i(TAG, "833, onStop")
 
         baseLayout!!.invalidate()
 
@@ -849,8 +860,8 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
             }
 
             if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
-                Log.i(TAG, ("852, onStop, app not visible, running services Loc, Snd, Adr: "
-                        + locationService + ", " + sndServiceOn + ", " + addrRequestService))
+                Log.i(TAG, ("863, onStop, app not visible, running services: (Loc, Snd, Adr: "
+                        + locationService + ", " + sndServiceOn + ", " + addrRequestService + ")"))
 
             finishAndRemoveTask()
         }
@@ -860,25 +871,19 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
         super.onDestroy()
 
         if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
-            Log.i(TAG, "863, onDestroy")
+            Log.i(TAG, "874, onDestroy")
 
         exitProcess(0) // Terminates the running process
     }
 
     // Handle button click "Counting" here
-    fun startCounting(view: View?) {
-        if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
-            Log.i(TAG, "871, startCounting, View: $view")
-
+    fun startCounting(view: View?) { // view is necessary but unused here
         val intent = Intent(this@WelcomeActivity, CountingActivity::class.java)
         startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP))
     }
 
     // Handle button click "Prepare Inspection" here
-    fun editMeta(view: View?) {
-        if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
-            Log.i(TAG, "880, editMeta, View: $view")
-
+    fun editMeta(view: View?) { // view is necessary but unused here
         val intent = Intent(this@WelcomeActivity, EditMetaActivity::class.java)
         // Wait for 500 msec to get results from AddrRequestService
         mHandler.postDelayed(
@@ -887,10 +892,7 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
     }
 
     // Start ShowResultsActivity (by button)
-    fun showResults(view: View?) {
-        if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
-            Log.i(TAG, "892, showResults, View: $view")
-
+    fun showResults(view: View?) { // view is necessary but unused here
         mesg = getString(R.string.wait)
         Toast.makeText(this,
             fromHtml("<font color='blue'>$mesg</font>"),
@@ -926,7 +928,7 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
     // Choose a tourcount db-file to load and set it to tourcount.db
     private fun importDBFile() {
         if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
-            Log.i(TAG, "929, importDBFile")
+            Log.i(TAG, "931, importDBFile")
 
         val fileExtension = ".db"
         val fileNameStart = "tourcount_"
@@ -1047,7 +1049,7 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
     // Select and import a species list (also from TransektCount file species_YYYY-MM-DD_hhmmss.csv)
     private fun importSpeciesList() {
         if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
-            Log.i(TAG, "1050, importSpeciesList")
+            Log.i(TAG, "1052, importSpeciesList")
 
         val fileExtension = ".csv"
         val fileNameStart = "species_"
@@ -1134,7 +1136,7 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
     // Clear DB for import of external species list
     private fun clearDBforImport() {
         if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
-            Log.i(TAG, "1137, clearDBforImport")
+            Log.i(TAG, "1139, clearDBforImport")
 
         dbHelper = DbHelper(this)
         database = dbHelper!!.writableDatabase
@@ -1374,14 +1376,14 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
 
         // outFile -> /storage/emulated/0/Documents/TourCount/tourcount_yyyyMMdd_HHmm.db
         outFile = if (tourNameForDir == "" && dbDate == "")
-            File(path, "/tourcount_" + dataLanguage + "_" + getcurDate() + ".db")
+            File(path, "/tourcount_$dataLanguage" + "_" + getcurDate() + ".db")
         else if (tourNameForDir == "")
-            File(path, "/tourcount_" + dataLanguage + "_" + dbDate + ".db")
+            File(path, "/tourcount_$dataLanguage" + "_$dbDate.db")
         else if (dbDate == "")
             File(path,
-            "/tourcount_" + dataLanguage + "_" + getcurDate() + "_" + tourNameForDir + ".db")
+            "/tourcount_$dataLanguage" + "_" + getcurDate() + "_$tourNameForDir.db")
         else File(path,
-            "/tourcount_" + dataLanguage + "_" + dbDate + "_" + tourNameForDir + ".db")
+            "/tourcount_$dataLanguage" + "_$dbDate" + "_$tourNameForDir.db")
 
         // inFile <- /data/data/com.wmstein.tourcount/databases/tourcount.db
         var inPath = applicationContext.filesDir.path
@@ -1492,15 +1494,15 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
 
         outFile = if (tourNameForDir == "" && csvDate == "")
             File(path,
-            "/Tour_" + dataLanguage + "_" + getcurDate() + "_" + sortIdent + ".csv")
+            "/Tour_$dataLanguage" + "_" + getcurDate() + "_$sortIdent.csv")
         else if (tourNameForDir == "")
             File(path,
-            "/Tour_" + dataLanguage + "_" + csvDate + "_" + sortIdent + ".csv")
+            "/Tour_$dataLanguage" + "_$csvDate" + "_$sortIdent.csv")
         else if (csvDate == "")
             File(path,
-            "/Tour_" + dataLanguage + "_" + getcurDate() + "_" + tourNameForDir + "_" + sortIdent + ".csv")
+            "/Tour_$dataLanguage" + "_" + getcurDate() + "_$tourNameForDir" + "_$sortIdent.csv")
         else File(path,
-            "/Tour_" + dataLanguage + "_" + csvDate + "_" + tourNameForDir + "_" + sortIdent + ".csv")
+            "/Tour_$dataLanguage" + "_$csvDate" + "_$tourNameForDir" + "_$sortIdent.csv")
 
         val sectName: String
         val sectNotes: String
@@ -1509,12 +1511,12 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
 
         // Prepare metadata
         val inspecName: String // Inspector's name
-        val country: String
-        val bState: String
-        val plz: String
-        val city: String
-        val place: String
-        val locality: String
+        var country: String
+        var bState: String
+        var plz: String
+        var city: String
+        var place: String
+        var locality: String
         var spstate: Int
         var spstate0: String
         var longi: Double
@@ -1574,27 +1576,28 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
 
                 sectName = "\"" + section!!.name + "\""
                 sectNotes = "\"" + section!!.notes + "\""
+                country = section!!.country
+                bState = section!!.b_state
+                plz = section!!.plz
+                city = section!!.city
+                place = section!!.place
+                locality = section!!.st_locality
 
-                if (gpsPref) {
-                    country = "\"" + section!!.country + "\""
-                    bState = "\"" + section!!.b_state + "\""
-                    plz = "\"" + section!!.plz + "\""
-                    city = "\"" + section!!.city + "\""
-                    place = "\"" + section!!.place + "\""
-                    locality = "\"" + section!!.st_locality + "\""
-                } else {
+                if (country == "")
                     country = getString(R.string.not_available)
+                if (bState == "")
                     bState = getString(R.string.not_available)
+                if (plz == "")
                     plz = getString(R.string.not_available)
+                if (city == "")
                     city = getString(R.string.not_available)
+                if (place == "")
                     place = getString(R.string.not_available)
+                if (locality == "")
                     locality = getString(R.string.not_available)
-                }
 
-                headDataSource!!.open()
                 head = headDataSource!!.head
                 inspecName = "\"" + head.observer + "\""
-                headDataSource!!.close()
 
                 val arrHead =
                     arrayOf<String?>(
@@ -1659,7 +1662,7 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
                 csvWrite.writeNext(arrEnvHead)
 
 
-                // Write environment data
+                // Write 1. line of environment data
                 val arrEnvironment =
                     arrayOf<String?>(
                         "\"" + date + "\"",
@@ -1671,7 +1674,7 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
                     )
                 csvWrite.writeNext(arrEnvironment)
 
-                // Write environment data
+                // Write 2. line of environment data
                 val arrEnvironment2 =
                     arrayOf<String?>(
                         "",
@@ -1763,6 +1766,8 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
                 while (curCSVCnt.moveToNext()) {
                     spname = curCSVCnt.getString(7) // species name from count table
                     spcode = "\"" + curCSVCnt.getString(8) + "\"" // species code from count table
+
+                    // Get all counted imagos
                     val slct = ("SELECT * FROM " + DbHelper.INDIVIDUALS_TABLE + " WHERE "
                             + DbHelper.I_NAME + " = ? AND "
                             + DbHelper.I_SEX + " = ? AND "
@@ -1784,6 +1789,7 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
                     }
                     curCSVInd.close()
 
+                    // Get all counted pupas, caterpillars and eggs
                     val slct1 = ("SELECT * FROM " + DbHelper.INDIVIDUALS_TABLE
                             + " WHERE " + DbHelper.I_NAME + " = ? AND " + DbHelper.I_STADIUM + " = ?")
 
@@ -1936,8 +1942,11 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
                     null, null
                 )
 
-                var lngi: String
+                var lngit: String
                 var latit: String
+                var heightStr: String
+                var uncerStr: String
+
                 frst = 0
                 while (curCSVInd.moveToNext()) {
                     longi = curCSVInd.getDouble(4)
@@ -1951,17 +1960,35 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
                     strcnts = if (cnts > 0) cnts.toString()
                     else ""
 
-                    lngi = try {
-                        longi.toString().substring(0, 8) // longitude
-                    } catch (_: StringIndexOutOfBoundsException) {
-                        longi.toString()
+                    if (longi != 0.0) {
+                        lngit = try {
+                            longi.toString().substring(0, 8) // longitude
+                        } catch (_: StringIndexOutOfBoundsException) {
+                            longi.toString()
+                        }
+                        uncerStr = (uncer + 20).roundToInt().toString() // uncertainty + 20 m extra
+                    }
+                    else {
+                        lngit = "-"
+                        uncerStr = "-"
                     }
 
-                    latit = try {
-                        lati.toString().substring(0, 8) // latitude
-                    } catch (_: StringIndexOutOfBoundsException) {
-                        lati.toString()
+                    if (lati != 0.0) {
+                        latit = try {
+                            lati.toString().substring(0, 8) // latitude
+                        } catch (_: StringIndexOutOfBoundsException) {
+                            lati.toString()
+                        }
                     }
+                    else
+                        latit = "-"
+
+                    if (heigh != 0.0) {
+                        heightStr =  heigh.roundToInt().toString() // height
+                    } else {
+                        heightStr = ""
+                    }
+
 
                     var iNotes = curCSVInd.getString(13)
                     if (iNotes == null) iNotes = ""
@@ -1972,10 +1999,10 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
                             curCSVInd.getString(2),  // species name
                             strcnts,  // indiv. counts
                             "\"" + curCSVInd.getString(9) + "\"",  // locality
-                            lngi,  // longitude
+                            lngit,  // longitude
                             latit,  // latitude
-                            (uncer + 20).roundToInt().toString(),  // uncertainty + 20 m extra
-                            heigh.roundToInt().toString(),  // height
+                            uncerStr, // uncertainty
+                            heightStr, // height
                             "\"" + curCSVInd.getString(7) + "\"",  // date
                             curCSVInd.getString(8),  // time
                             curCSVInd.getString(10),  // sexus
@@ -2030,24 +2057,31 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
                 uc = round(uc / 2) + 20 // average uncertainty radius + default gps uncertainty
                 if (uc <= uncer1) uc = uncer1
 
-                lngi = try {
-                    lo.toString().substring(0, 8) //longitude
-                } catch (_: StringIndexOutOfBoundsException) {
-                    lo.toString()
-                }
+                if (lo != 0.0) {
+                    lngit = try {
+                        lo.toString().substring(0, 8) // longitude
+                    } catch (_: StringIndexOutOfBoundsException) {
+                        lo.toString()
+                    }
+                } else
+                    lngit = "-"
 
-                latit = try {
-                    la.toString().substring(0, 8) // latitude
-                } catch (_: StringIndexOutOfBoundsException) {
-                    la.toString()
+                if (la != 0.0) {
+                    latit = try {
+                        la.toString().substring(0, 8) // latitude
+                    } catch (_: StringIndexOutOfBoundsException) {
+                        la.toString()
+                    }
                 }
+                else
+                    latit = "-"
 
                 val arrAvCoords =
                     arrayOf<String?>(
                         "",
                         "",
                         getString(R.string.avCoords),
-                        lngi,  // average longitude
+                        lngit,  // average longitude
                         latit,  // average latitude
                         uc.roundToInt().toString() // average uncertainty radius
                     )
@@ -2073,9 +2107,9 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
     // End of exportDb2CSV()
 
     /***********************************************************************************************
-     * Exports DB contents as Tour_dL_tourname_yyyyMMdd_HHmm_si.xlsx to
-     * Documents/TourCount/ with purged data set.
-     * Spreadsheet programs can directly load this .xlsx file
+     * Exports DB contents as Tour_dL_tourname_yyyyMMdd_HHmm_sc.xlsx
+     * to Documents/TourCount/ with purged data set.
+     * Spreadsheet programs can directly load this formatted xlsx file
      */
     private fun exportDb2XLSX() {
         mesg = getString(R.string.saveXLSX)
@@ -2085,6 +2119,7 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
             Toast.LENGTH_SHORT
         ).show()
 
+        // Get metadata from DB
         section = sectionDataSource!!.section
         val temps: Int = section!!.tmp
         val tempe: Int = section!!.tmp_end
@@ -2092,8 +2127,6 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
         val winde: Int = section!!.wind_end
         val clouds: Int = section!!.clouds
         val cloude: Int = section!!.clouds_end
-
-        // Get environment data from DB
         val date: String = section!!.date
         val startTM: String = section!!.start_tm
         val endTM: String = section!!.end_tm
@@ -2118,11 +2151,8 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
             xslxDateEU = ""
         }
 
-        xslxDate = if (engl) {
-            xslxDateEN
-        } else {
-            xslxDateEU
-        }
+        xslxDate = if (engl) xslxDateEN
+        else xslxDateEU
 
         if (startTM != "") {
             // has only a value when both date and start time are given
@@ -2136,13 +2166,10 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
         var path = Environment.getExternalStorageDirectory()
         path = File("$path/Documents/TourCount")
 
-        path.mkdirs()
-        // Just verify path, result ignored
-        val sortIdent = if (outPref == "names") {
-            "n" // species name
-        } else {
-            "c" // species code
-        }
+        path.mkdirs() // Just verify path, result ignored
+
+        val sortIdent = if (outPref == "names") "n" // species name
+        else "c" // species code
 
         dataLanguage = prefs.getString("pref_sel_data_lang", "")!!
         if (dataLanguage.isEmpty()) dataLanguage = "--"
@@ -2150,35 +2177,35 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
         // Create xlsx-filename
         outFile = if (tourNameForDir == "" && xslxDate == "")
             File(path,
-            "/Tour_" + dataLanguage + "_" + getcurDate() + "_" + sortIdent + ".xlsx")
+            "/Tour_$dataLanguage" + "_" + getcurDate() + "_$sortIdent.xlsx")
         else if (tourNameForDir == "")
             File(path,
-            "/Tour_" + dataLanguage + "_" + xslxDate + "_" + sortIdent + ".xlsx")
+            "/Tour_$dataLanguage" + "_$xslxDate" + "_$sortIdent.xlsx")
         else if (xslxDate == "")
             File(path,
-            "/Tour_" + dataLanguage + "_" + getcurDate() + "_" + tourNameForDir + "_" + sortIdent + ".xlsx")
+            "/Tour_$dataLanguage" + "_" + getcurDate() + "_$tourNameForDir" + "_$sortIdent.xlsx")
         else File(path,
-            "/Tour_" + dataLanguage + "_" + xslxDate + "_" + tourNameForDir + "_" + sortIdent + ".xlsx")
+            "/Tour_$dataLanguage" + "_$xslxDate" + "_$tourNameForDir" + "_$sortIdent.xlsx")
 
-        val outputStream: FileOutputStream?
+        val outputStream: FileOutputStream
         try {
             outputStream = FileOutputStream(outFile)
         } catch (e: FileNotFoundException) {
             throw RuntimeException(e)
         }
 
+        // Prepare metadata
         val head: Head?
-
         val sectName: String
         val inspecName: String
         val sectNotes: String
 
-        val country: String
-        val bState: String
-        val plz: String
-        val city: String
-        val place: String
-        val locality: String
+        var country: String
+        var bState: String
+        var plz: String
+        var city: String
+        var place: String
+        var locality: String
 
         var spstate: Int
         var spstate0: String
@@ -2206,186 +2233,107 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
         var uc: Double
         var uncer1 = 0.0
 
-        // Prepare the fastexcel Workbook
-        val wb = Workbook(outputStream, "TourCount", "1.0")
-        wb.properties().setTitle(getString(R.string.results)) //
+        // ********************************************
+        // Prepare the fastexcel Workbook and Worksheet
+        val wb = Workbook(outputStream, "TourCount", "3.85")
+        wb.properties().setTitle(getString(R.string.results))
         wb.setGlobalDefaultFont("Arial", 11.0)
 
-        // Prepare the fastexcel Worksheet
-        val ws = wb.newWorksheet(getString(R.string.results))
-        ws.paperSize(PaperSize.A4_PAPER)
-        //  the freezePane topRows value is set beneath the metadata
-        ws.pageOrientation("landscape")
-        ws.freezePane(0, 9) // Fixed lines when scrolling
-        ws.repeatRows(0, 1) // Fixed lines for printing
-        ws.firstPageNumber(1)
-        ws.footer("&P / &N", Position.CENTER)
-        ws.fitToWidth(1.toShort())
-        ws.fitToHeight(0.toShort())
+        // *******************************************
+        // Prepare the 1. Worksheet for species counts
+        val ws1 = wb.newWorksheet(getString(R.string.ws1Results)) // Species
+        ws1.paperSize(PaperSize.A4_PAPER)
+        ws1.pageOrientation("landscape")
+
+        // The screen layout: topRows value is set to the row beneath the species table headline
+        ws1.freezePane(0, 11) // Fixed column 0, lines 11 when scrolling
+
+        // The print layout: fixed (column 0, lines 10)
+        ws1.repeatRows(0, 10)
+        ws1.firstPageNumber(1)
+        ws1.footer("&P / &N", Position.CENTER)
+        ws1.fitToWidth(1.toShort())  // Fit to one page wide
+        ws1.fitToHeight(0.toShort()) // Fit to unlimited pages tall
+
+        // **********************************************
+        // Prepare the 2. Worksheet for individual counts
+        val ws2 = wb.newWorksheet(getString(R.string.ws2Results)) // Individuals
+        ws2.paperSize(PaperSize.A4_PAPER)
+        ws2.pageOrientation("landscape")
+
+        // The screen layout: topRows value is set to the row beneath the individuals table headline
+        ws2.freezePane(0, 4) // Fixed column 0, lines 4 when scrolling
+
+        // The print layout: fixed (column 0, lines 3) for printing
+        ws2.repeatRows(0, 3)
+        ws2.firstPageNumber(1)
+        ws2.footer("&P / &N", Position.CENTER)
+        ws2.fitToWidth(1.toShort())  // Fit to one page wide
+        ws2.fitToHeight(0.toShort()) // Fit to unlimited pages tall
 
         // Check if we can write the media
         mExternalStorageWriteable = Environment.MEDIA_MOUNTED == storageState
 
+        // Export the purged count table to the .xlsx-file
         if (!mExternalStorageWriteable) {
             mesg = getString(R.string.noCard)
-            Toast.makeText(this,
+            Toast.makeText(
+                this,
                 fromHtml("<font color='red'><b>$mesg</b></font>"),
                 Toast.LENGTH_LONG
             ).show()
         } else {
-            // Export the purged count table to the .xlsx-file
-
-            // Get sorting mode info of species list
+            // Export purged db as xlsx workbook with 2 sheets: Species and Individuals
+            // Get species sorting mode info
             val sortMode: String = if (outPref == "names") {
                 getString(R.string.sort_names)
             } else {
                 getString(R.string.sort_codes)
             }
 
+            // ************************************
+            // Prepare species and individuals data
             // Consult Section on Head tables for head and meta info
-            section = sectionDataSource!!.section
-
             sectName = section!!.name
             sectNotes = section!!.notes
+            country = section!!.country
+            bState = section!!.b_state
+            plz = section!!.plz
+            city = section!!.city
+            place = section!!.place
+            locality = section!!.st_locality
 
-            if (gpsPref) {
-                country = section!!.country
-                bState = section!!.b_state
-                plz = section!!.plz
-                city = section!!.city
-                place = section!!.place
-                locality = section!!.st_locality
-            } else {
+            if (country == "")
                 country = getString(R.string.not_available)
+            if (bState == "")
                 bState = getString(R.string.not_available)
+            if (plz == "")
                 plz = getString(R.string.not_available)
+            if (city == "")
                 city = getString(R.string.not_available)
+            if (place == "")
                 place = getString(R.string.not_available)
+            if (locality == "")
                 locality = getString(R.string.not_available)
-            }
 
-            headDataSource!!.open()
             head = headDataSource!!.head
             inspecName = head.observer
-            headDataSource!!.close()
 
-            //**************************
-            // Start creating xlsx table
-            // Row 0: Headline
-            ws.value(0, 0, getString(R.string.zList) + ": " + sectName)
-            ws.value(0, 4, getString(R.string.inspector) + ": " + inspecName)
-            ws.value(0, 10, sortMode)
-            ws.style(0, 10).horizontalAlignment("right").set()
-            ws.range(0, 0, 0, 8).style().fillColor("CCCCCC").fontSize(12)
-                .bold().set()
-            ws.range(0, 0, 0, 2).merge()
-            ws.range(0, 4, 0, 8).merge()
-            ws.range(0, 10, 0, 13).merge()
-
-            // Row 1
-            ws.value(1, 10, getString(R.string.sort_time))
-            ws.style(1, 10).horizontalAlignment("right").set()
-            ws.range(1, 10, 1, 13).merge()
-
-            // Row 2: Set location headline
-            ws.value(2, 0, getString(R.string.country))
-            ws.value(2, 1, getString(R.string.bstate))
-            ws.value(2, 3, getString(R.string.plz))
-            ws.value(2, 4, getString(R.string.city))
-            ws.value(2, 6, getString(R.string.place))
-            ws.value(2, 8, getString(R.string.slocality))
-            ws.range(2, 0, 2, 13).style().borderStyle(BorderSide.BOTTOM, "thin")
-                .bold().set()
-            ws.range(2, 1, 2, 2).merge()
-            ws.range(2, 4, 2, 5).merge()
-            ws.range(2, 6, 2, 7).merge()
-            ws.range(2, 8, 2, 13).merge()
-
-            // Row 3: Set location data line with data of 1. location
-            ws.value(3, 0, country)
-            ws.value(3, 1, bState)
-            ws.value(3, 3, plz)
-            ws.value(3, 4, city)
-            ws.value(3, 6, place)
-            ws.value(3, 8, locality)
-            ws.range(3, 1, 3, 2).merge()
-            ws.range(3, 4, 3, 5).merge()
-            ws.range(3, 6, 3, 7).merge()
-            ws.range(3, 8, 3, 13).merge()
-
-            // Row 5: Set environment headline
-            ws.value(5, 0, getString(R.string.date)) // date
-            ws.value(5, 1, "")
-            ws.value(5, 2, getString(R.string.tm)) // time
-            ws.value(5, 3, getString(R.string.temperature)) // temperature
-            ws.value(5, 4, getString(R.string.wind)) // wind
-            ws.value(5, 5, getString(R.string.clouds)) // clouds
-            ws.value(5, 10, getString(R.string.zlNotes))
-            ws.range(5, 0, 5, 1).style().borderStyle(BorderSide.BOTTOM, "thin")
-                .bold().set()
-            ws.range(5, 2, 5, 5).style().borderStyle(BorderSide.BOTTOM, "thin")
-                .bold().horizontalAlignment("center").set()
-            ws.range(5, 6, 5, 13).style().borderStyle(BorderSide.BOTTOM, "thin")
-                .bold().set()
-            ws.range(5, 10, 5, 13).merge()
-
-            // Row 6: Write 1. line of environment data
-            ws.value(6, 0, date)
-            ws.value(6, 1, getString(R.string.from))
-            ws.value(6, 2, startTM)
-            ws.value(6, 3, temps.toString())
-            ws.value(6, 4, winds.toString())
-            ws.value(6, 5, clouds.toString())
-            ws.value(6, 10, sectNotes)
-            ws.style(6, 1).horizontalAlignment("right").set()
-            ws.range(6, 2, 6, 5).style().horizontalAlignment("center").set()
-            ws.range(6, 10, 6, 13).merge()
-
-            // Row 7: Write 2. line of environment data
-            ws.value(7, 1, getString(R.string.endtm))
-            ws.value(7, 2, endTM)
-            ws.value(7, 3, tempe.toString())
-            ws.value(7, 4, winde.toString())
-            ws.value(7, 5, cloude.toString())
-            ws.style(7, 1).horizontalAlignment("right").set()
-            ws.range(7, 2, 7, 5).style().horizontalAlignment("center").set()
-
-            val nameSpecG = Utils.nameSpecG(dataLanguage)
-
-            // Row 9: Write counts table headline
-            //    Species Name, Local Name, Code, Counts, Spec.-Notes
-            ws.value(9, 0, getString(R.string.name_spec)) // species name
-            ws.value(9, 1, nameSpecG) // local name
-            ws.value(9, 3, getString(R.string.speccode)) // code
-            ws.value(9, 4, getString(R.string.cntsmf)) // counts
-            ws.value(9, 5, getString(R.string.cntsm))
-            ws.value(9, 6, getString(R.string.cntsf))
-            ws.value(9, 7, getString(R.string.cntsp))
-            ws.value(9, 8, getString(R.string.cntsl))
-            ws.value(9, 9, getString(R.string.cntse))
-            ws.value(9, 10, getString(R.string.bema)) // notes
-
-            // Set styles for counts table headline
-            ws.range(9, 1, 9, 2).merge()
-            ws.range(9, 0, 9, 2).style().borderStyle(BorderSide.BOTTOM, "thin")
-                .bold().set()
-            ws.range(9, 3, 9, 9).style().borderStyle(BorderSide.BOTTOM, "thin")
-                .bold().horizontalAlignment("center").set()
-            ws.range(9, 10, 9, 13).style().borderStyle(BorderSide.BOTTOM, "thin")
-                .bold().set()
-            ws.range(9, 10, 9, 13).merge()
-            ws.style(9, 4).borderStyle(BorderSide.LEFT, "thin")
-                .borderStyle(BorderSide.BOTTOM, "thin").set()
-            ws.style(9, 10).bold().borderStyle(BorderSide.LEFT, "thin")
-                .borderStyle(BorderSide.BOTTOM, "thin").set()
-
-            // Write counts data
+            // Prepare the sorted individuals array
             dbHelper = DbHelper(this)
             database = dbHelper!!.writableDatabase
 
-            val curXLSXCnt: Cursor? // Cursor for Counts table
+            var lngit: String
+            var latit: String
+            var heightStr: String
+            var uncerStr: String
+
+            var cnts: Int // individuals icount
+            val nameSpecG = Utils.nameSpecG(dataLanguage)
 
             // Sort mode species list
+            val curXLSXCnt: Cursor? // Cursor for Counts table
+
             if (outPref == "names") {
                 curXLSXCnt = database!!.rawQuery(
                     ("select * from " + DbHelper.COUNT_TABLE
@@ -2409,13 +2357,12 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
             }
 
             // Get the number of individuals with attributes
-            var cnts: Int // individuals icount
             var cntsmf: Int // imago male or female
             var cntsm = 0 // imago male
             var cntsf = 0 // imago female
             var cntsp = 0 // pupa
-            var cntsl = 0 // caterpillar
-            var cntse = 0 // egg
+            var cntsl = 0 // larva
+            var cntse = 0 // ovum
 
             val male = "m"
             val fmale = "f"
@@ -2427,12 +2374,249 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
             var spname: String
             var spcode: String
 
-            // Prepare species and individuals data
-            var curXLSXInd: Cursor? // Cursor for Individuals table
-            var specIndex = 0
+            val sumSpec = countDataSource!!.diffSpec // get number of different species
+
+            // Get the coordinates values
+            var curXLSXInd = database!!.rawQuery(
+                ("select * from " + DbHelper.INDIVIDUALS_TABLE
+                        + " order by " + DbHelper.I_DATE_STAMP + ", " + DbHelper.I_TIME_STAMP),
+                null, null
+            )
+
+            frst = 0
+            while (curXLSXInd.moveToNext()) {
+                longi = curXLSXInd.getDouble(4)
+                lati = curXLSXInd.getDouble(3)
+                uncer = round(curXLSXInd.getDouble(6))
+
+                if (longi != 0.0) {
+                    if (frst == 0) {
+                        loMin = longi
+                        loMax = longi
+                        laMin = lati
+                        laMax = lati
+                        uncer1 = uncer
+                        frst = 1 // Just 1 with coordinates
+                    } else {
+                        loMin = min(loMin, longi)
+                        loMax = max(loMax, longi)
+                        laMin = min(laMin, lati)
+                        laMax = max(laMax, lati)
+                        uncer1 = max(uncer1, uncer)
+                    }
+                }
+            }
+            curXLSXInd.close()
+
+            lo = (loMax + loMin) / 2 // average longitude
+            la = (laMax + laMin) / 2 // average latitude
+
+            // Simple distance calculation between 2 coordinates within the temperate zone in meters (Pythagoras):
+            //   uc = (((loMax-loMin)*71500)² + ((laMax-laMin)*111300)²)½
+            uc = sqrt(((((loMax - loMin) * 71500).pow(2.0)) + (((laMax - laMin) * 111300).pow(2.0))))
+            uc = round(uc / 2) + 20 // average uncertainty radius + default gps uncertainty
+            if (uc <= uncer1) uc = uncer1
+
+            lngit = if (lo != 0.0) {
+                try {
+                    lo.toString().substring(0, 8) // longitude
+                } catch (_: StringIndexOutOfBoundsException) {
+                    lo.toString()
+                }
+            } else
+                "-"
+
+            latit = if (la != 0.0) {
+                try {
+                    la.toString().substring(0, 8) // latitude
+                } catch (_: StringIndexOutOfBoundsException) {
+                    la.toString()
+                }
+            } else
+                "-"
+
+            // *********************************
+            // Creating the species counts table
+            // Row 0,1 merged and in yellow:
+            // Main headline with section name, inspector name, date and individual sorting mode
+            ws1.value(0, 0, "$sectName, " + getString(R.string.ws1Results))
+            ws1.value(0, 4, getString(R.string.inspector) + ": $inspecName")
+            ws1.value(0, 8, date)
+            ws1.value(0, 9, sortMode)
+
+            ws1.style(0, 0).fontName("Arial").fontSize(14).verticalAlignment("center").bold().set()
+            ws1.style(0, 4).fontName("Arial").fontSize(11).verticalAlignment("center").bold().set()
+            ws1.style(0, 8).fontName("Arial").fontSize(11).verticalAlignment("center").bold().set()
+            ws1.style(0, 9).fontName("Arial").fontSize(10).verticalAlignment("bottom")
+                .horizontalAlignment("right").set()
+            ws1.range(0, 0, 1, 3).merge()
+            ws1.range(0, 4, 1, 7).merge()
+            ws1.range(0, 8, 1,8).merge()
+            ws1.range(0, 9, 1, 11).merge()
+            ws1.range(0, 0, 1, 11).style().fillColor("ffff60").set() // yellow
+            // End of main headline
+
+            // Row 2: Blank line
+            ws1.range(2, 0, 2, 11).merge()
+
+            // ****************************************************
+            // Row 3: 1. Metadata headline for locality information
+            ws1.value(3, 0, getString(R.string.country))
+            ws1.value(3, 1, getString(R.string.bstate))
+            ws1.value(3, 3, getString(R.string.plz))
+            ws1.value(3, 4, getString(R.string.city))
+            ws1.value(3, 7, getString(R.string.place))
+            ws1.value(3, 10, getString(R.string.slocality))
+
+            ws1.range(3, 0, 3, 11).style()
+                .fillColor("D9FDD9").borderStyle(BorderSide.BOTTOM, "thin")
+                .fontName("Arial").fontSize(11).bold().set()
+            ws1.range(3, 1, 3, 2).merge()
+            ws1.style(3, 1).borderStyle(BorderSide.LEFT, "thin")
+                .borderStyle(BorderSide.BOTTOM, "thin").set()
+            ws1.style(3, 3).borderStyle(BorderSide.LEFT, "thin")
+                .borderStyle(BorderSide.BOTTOM, "thin").set()
+            ws1.range(3, 4, 3, 6).merge()
+            ws1.style(3, 4).borderStyle(BorderSide.LEFT, "thin")
+                .borderStyle(BorderSide.BOTTOM, "thin").set()
+            ws1.range(3, 7, 3, 9).merge()
+            ws1.style(3, 7).borderStyle(BorderSide.LEFT, "thin")
+                .borderStyle(BorderSide.BOTTOM, "thin").set()
+            ws1.range(3, 10, 3, 11).merge()
+            ws1.style(3, 10).borderStyle(BorderSide.LEFT, "thin")
+                .borderStyle(BorderSide.BOTTOM, "thin").set()
+
+            // Row 4: Set locality data line with data of 1. location
+            ws1.value(4, 0, country)
+            ws1.value(4, 1, bState)
+            ws1.value(4, 3, plz)
+            ws1.value(4, 4, city)
+            ws1.value(4, 7, place)
+            ws1.value(4, 10, locality)
+
+            ws1.range(4,0,4,10).style()
+                .fontName("Arial").fontSize(11).fontColor("000000").set()
+            ws1.range(4, 1, 4, 2).merge()
+            ws1.style(4, 1).borderStyle(BorderSide.LEFT, "thin").set()
+            ws1.style(4, 3).borderStyle(BorderSide.LEFT, "thin").set()
+            ws1.range(4, 4, 4, 6).merge()
+            ws1.style(4, 4).borderStyle(BorderSide.LEFT, "thin").set()
+            ws1.range(4, 7, 4, 9).merge()
+            ws1.style(4, 7).borderStyle(BorderSide.LEFT, "thin").set()
+            ws1.range(4, 10, 4, 11).merge()
+            ws1.style(4, 10).borderStyle(BorderSide.LEFT, "thin").set()
+
+            // Row 5: Blank line
+            ws1.range(5, 0, 5, 11).merge()
+
+            // ************************************************
+            // Row 6: 2. Metadata headline for environment data
+            ws1.value(6, 1, getString(R.string.tm)) // time
+            ws1.value(6, 2, getString(R.string.temperature)) // temperature
+            ws1.value(6, 3, getString(R.string.wind)) // wind
+            ws1.value(6, 4, getString(R.string.clouds)) // clouds
+            ws1.value(6, 7, getString(R.string.ycoord)) // clouds
+            ws1.value(6, 8, getString(R.string.xcoord)) // clouds
+            ws1.value(6, 9, getString(R.string.uncerti)) // clouds
+
+            ws1.value(6, 10, getString(R.string.zlNotes))
+
+            ws1.range(6, 0, 6, 11).style()
+                .borderStyle(BorderSide.BOTTOM, "thin")
+                .fillColor("D9FDD9").bold().set()
+            ws1.range(6, 1, 6, 9).style()
+                .horizontalAlignment("center").set()
+            ws1.style(6, 2).borderStyle(BorderSide.LEFT, "thin")
+                .borderStyle(BorderSide.BOTTOM, "thin").set()
+            ws1.range(6, 5, 6, 6).merge()
+            ws1.style(6, 5).borderStyle(BorderSide.LEFT, "thin")
+                .borderStyle(BorderSide.BOTTOM, "thin").set()
+            ws1.range(6, 10, 6, 11).merge()
+            ws1.style(6, 10).borderStyle(BorderSide.LEFT, "thin")
+                .borderStyle(BorderSide.BOTTOM, "thin").set()
+
+            // Row 7: Write 1. line of environment metadata
+            ws1.value(7, 0, getString(R.string.from))
+            ws1.value(7, 1, startTM)
+            ws1.value(7, 2, temps.toString())
+            ws1.value(7, 3, winds.toString())
+            ws1.value(7, 4, clouds.toString())
+            ws1.value(7, 5, getString(R.string.avCoords) + " ")
+            ws1.value(7, 7, lngit)
+            ws1.value(7, 8, latit)
+            ws1.value(7, 9, uc.roundToInt().toString()) // average uncertainty radius
+            ws1.value(7, 10, sectNotes)
+
+            ws1.style(7, 0).horizontalAlignment("right").set()
+            ws1.range(7, 1, 7, 4).style()
+                .horizontalAlignment("center").fontColor("000000").set()
+            ws1.style(7, 2).borderStyle(BorderSide.LEFT, "thin").set()
+            ws1.style(7, 5).borderStyle(BorderSide.LEFT, "thin")
+                .horizontalAlignment("right").fontColor("000000").bold().set()
+            ws1.range(7, 7, 7, 9).style()
+                .horizontalAlignment("center").fontColor("000000").set()
+            ws1.range(7, 5, 7, 6).merge()
+            ws1.range(7, 10, 7, 11).merge()
+            ws1.style(7, 10).borderStyle(BorderSide.LEFT, "thin").fontColor("000000").set()
+
+            // Row 8: Write 2. line of environment metadata
+            ws1.value(8, 0, getString(R.string.endtm))
+            ws1.value(8, 1, endTM)
+            ws1.value(8, 2, tempe.toString())
+            ws1.value(8, 3, winde.toString())
+            ws1.value(8, 4, cloude.toString())
+
+            ws1.style(8, 0).horizontalAlignment("right").fontColor("000000").set()
+            ws1.range(8, 1, 8, 4).style()
+                .horizontalAlignment("center").fontColor("000000").set()
+            ws1.style(8, 2).borderStyle(BorderSide.LEFT, "thin").set()
+            ws1.style(8, 5).borderStyle(BorderSide.LEFT, "thin").set()
+            ws1.range(8,5, 8,11).merge()
+            // End of metadata
+
+            // Row 9: Blank line
+            ws1.range(9, 0, 9, 11).merge()
+
+            // ****************************************
+            // Row 10: Headline of species counts table
+            // Species Name, Local Name, Code, Count categories, Spec.-Notes
+            ws1.value(10, 0, getString(R.string.name_spec)) // species name
+            ws1.value(10, 1, nameSpecG) // local name
+            ws1.value(10, 3, getString(R.string.speccode)) // code
+            ws1.value(10, 4, getString(R.string.cntsmf)) // counts
+            ws1.value(10, 5, getString(R.string.cntsm))
+            ws1.value(10, 6, getString(R.string.cntsf))
+            ws1.value(10, 7, getString(R.string.cntsp))
+            ws1.value(10, 8, getString(R.string.cntsl))
+            ws1.value(10, 9, getString(R.string.cntse))
+            ws1.value(10, 10, getString(R.string.bema)) // notes
+
+            // Set styles for counts table headline
+            ws1.range(10, 0, 10, 11).style()
+                .fillColor("D9FDD9").bold().set()
+            ws1.range(10, 1, 10, 2).merge()
+            ws1.range(10, 0, 10, 2).style()
+                .borderStyle(BorderSide.BOTTOM, "thin").set()
+            ws1.range(10, 3, 10, 9).style()
+                .borderStyle(BorderSide.BOTTOM, "thin")
+                .horizontalAlignment("center").set()
+            ws1.range(10, 10, 10, 11).style()
+                .borderStyle(BorderSide.BOTTOM, "thin").set()
+            ws1.range(10, 10, 10, 11).merge()
+            ws1.style(10, 4).borderStyle(BorderSide.LEFT, "thin")
+                .borderStyle(BorderSide.BOTTOM, "thin").set()
+            ws1.style(10, 10).borderStyle(BorderSide.LEFT, "thin")
+                .borderStyle(BorderSide.BOTTOM, "thin").set()
+
+            // **********************
+            // Fill the species table
+            var specIndex = 0 // Species table line index
+
             while (curXLSXCnt.moveToNext()) {
                 spname = curXLSXCnt.getString(7) // species name from count table
                 spcode = curXLSXCnt.getString(8) // species code from count table
+
+                // Get all counted imagos
                 val slct = ("SELECT * FROM " + DbHelper.INDIVIDUALS_TABLE + " WHERE "
                         + DbHelper.I_NAME + " = ? AND "
                         + DbHelper.I_SEX + " = ? AND "
@@ -2454,6 +2638,7 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
                 }
                 curXLSXInd.close()
 
+                // Get all counted pupas, caterpillars and eggs
                 val slct1 = ("SELECT * FROM " + DbHelper.INDIVIDUALS_TABLE + " WHERE "
                         + DbHelper.I_NAME + " = ? AND "
                         + DbHelper.I_STADIUM + " = ?")
@@ -2482,6 +2667,7 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
                 }
                 curXLSXInd.close()
 
+                // Get details from Count table
                 cntsmf = curXLSXCnt.getInt(1)
                 cntsm = curXLSXCnt.getInt(2)
                 cntsf = curXLSXCnt.getInt(3)
@@ -2490,47 +2676,50 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
                 cntse = curXLSXCnt.getInt(6)
 
                 val spNotes = curXLSXCnt.getString(9) // species notes
+                val bGray = specIndex % 2 == 0
 
-                val even = specIndex % 2 == 0
+                // *************************************
+                // Species table entries with count sums
+                // Row 11 (+ specIndex) with alternating gray line background
+                ws1.value(11 + specIndex, 0, spname) // species name
+                ws1.value(11 + specIndex, 1, curXLSXCnt.getString(10)) // local name
+                ws1.value(11 + specIndex, 3, spcode) // species code
+                if (cntsmf == 0) ws1.value(11 + specIndex, 4, "") // count ♂|♀
+                else ws1.value(11 + specIndex, 4, cntsmf)
+                if (cntsm == 0) ws1.value(11 + specIndex, 5, "") // count ♂
+                else ws1.value(11 + specIndex, 5, cntsm)
+                if (cntsf == 0) ws1.value(11 + specIndex, 6, "") // count ♀
+                else ws1.value(11 + specIndex, 6, cntsf)
+                if (cntsp == 0) ws1.value(11 + specIndex, 7, "") // count pupa
+                else ws1.value(11 + specIndex, 7, cntsp)
+                if (cntsl == 0) ws1.value(11 + specIndex, 8, "") // count caterpillar
+                else ws1.value(11 + specIndex, 8, cntsl)
+                if (cntse == 0) ws1.value(11 + specIndex, 9, "") // count egg
+                else ws1.value(11 + specIndex, 9, cntse)
+                ws1.value(11 + specIndex, 10, spNotes) // species notes
 
-                // Species table entry with counts,
-                // Row 10 (+ index of species), alternating gray line background
-                ws.value(10 + specIndex, 0, spname) // species name
-                ws.value(10 + specIndex, 1, curXLSXCnt.getString(10)) // local name
-                ws.value(10 + specIndex, 3, spcode) // species code
+                // Set styles for species counts
+                ws1.style(11 + specIndex, 0).fontColor("000000").set()
+                ws1.range(11 + specIndex, 1, 11 + specIndex, 2).style()
+                    .fontColor("000000").merge().set()
+                ws1.style(11 + specIndex, 3).horizontalAlignment("center").set()
 
-                // Alignment for column code
-                ws.style(10 + specIndex, 3).horizontalAlignment("center").set()
-
-                if (cntsmf == 0) ws.value(10 + specIndex, 4, "") // count ♂|♀
-                else ws.value(10 + specIndex, 4, cntsmf)
-                if (cntsm == 0) ws.value(10 + specIndex, 5, "") // count ♂
-                else ws.value(10 + specIndex, 5, cntsm)
-                if (cntsf == 0) ws.value(10 + specIndex, 6, "") // count ♀
-                else ws.value(10 + specIndex, 6, cntsf)
-                if (cntsp == 0) ws.value(10 + specIndex, 7, "") // count pupa
-                else ws.value(10 + specIndex, 7, cntsp)
-                if (cntsl == 0) ws.value(10 + specIndex, 8, "") // count caterpillar
-                else ws.value(10 + specIndex, 8, cntsl)
-                if (cntse == 0) ws.value(10 + specIndex, 9, "") // count egg
-                else ws.value(10 + specIndex, 9, cntse)
-
-                ws.value(10 + specIndex, 10, spNotes) // species notes
-
-                ws.style(10 + specIndex, 4).borderStyle(BorderSide.LEFT, "thin").set()
-                ws.style(10 + specIndex, 10).borderStyle(BorderSide.LEFT, "thin").set()
-                ws.range(10 + specIndex, 1, 10 + specIndex, 2).merge()
-                ws.range(10 + specIndex, 10, 10 + specIndex, 13).merge()
+                ws1.style(11 + specIndex, 4).borderStyle(BorderSide.LEFT, "thin").set()
+                ws1.style(11 + specIndex, 10).borderStyle(BorderSide.LEFT, "thin").set()
+                ws1.range(11 + specIndex, 10, 11 + specIndex, 11).merge()
 
                 // Conditional species notes, if "0" -> red
-                if (spNotes == "0") ws.style(10 + specIndex, 10).fontColor("FF0000").set()
+                if (spNotes == "0")
+                    ws1.style(11 + specIndex, 10).fontColor("ff0000").bold().set()
+                else
+                    ws1.style(11 + specIndex, 10).fontColor("000000").set()
 
-                // Alighnment and conditional red color for value > 0
-                ws.range(10 + specIndex, 4, 10 + specIndex, 9)
-                    .style().horizontalAlignment("center").fontColor("FF0000").set()
+                // Alighnment and green color for value > 0
+                ws1.range(11 + specIndex, 4, 11 + specIndex, 9).style()
+                    .horizontalAlignment("center").fontColor("008000").bold().set()
 
-                if (!even) { // Background light gray
-                    ws.range(10 + specIndex, 0, 10 + specIndex, 13)
+                if (!bGray) { // Background light gray for uneven line No.
+                    ws1.range(11 + specIndex, 0, 11 + specIndex, 11)
                         .style().fillColor("DDDDDD").set()
                 }
 
@@ -2552,251 +2741,210 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
             curXLSXCnt.close()
             // End of Species table
 
-            val sumSpec = countDataSource!!.diffSpec // get number of different species
-
+            // *****************
             // Write totals line
-            // Row 10 + specIndex
-            ws.value(10 + specIndex, 0, getString(R.string.sumSpec) + " ")
-            ws.style(10 + specIndex, 0).horizontalAlignment("right").bold().set()
-            ws.value(10 + specIndex, 1, sumSpec)
-            ws.style(10 + specIndex, 1).horizontalAlignment("center").bold().set()
-            ws.value(10 + specIndex, 3, getString(R.string.sum) + " ")
-            ws.style(10 + specIndex, 3).horizontalAlignment("right").bold().set()
-            ws.value(10 + specIndex, 4, summf)
-            ws.value(10 + specIndex, 5, summ)
-            ws.value(10 + specIndex, 6, sumf)
-            ws.value(10 + specIndex, 7, sump)
-            ws.value(10 + specIndex, 8, suml)
-            ws.value(10 + specIndex, 9, sume)
-            ws.range(10 + specIndex, 4, 10 + specIndex, 9)
-                .style().horizontalAlignment("center").bold().set()
-            ws.value(10 + specIndex, 10, getString(R.string.sum_total) + " ")
-            ws.style(10 + specIndex, 10).horizontalAlignment("right").bold().set()
-            ws.value(10 + specIndex, 11, sum)
-            ws.style(10 + specIndex, 11).horizontalAlignment("center").bold().set()
+            // Row 11 + specIndex
+            ws1.value(11 + specIndex, 0, getString(R.string.sumSpec) + " ")
+            ws1.value(11 + specIndex, 1, sumSpec)
+            ws1.value(11 + specIndex, 3, getString(R.string.sum) + " ")
+            ws1.value(11 + specIndex, 4, summf)
+            ws1.value(11 + specIndex, 5, summ)
+            ws1.value(11 + specIndex, 6, sumf)
+            ws1.value(11 + specIndex, 7, sump)
+            ws1.value(11 + specIndex, 8, suml)
+            ws1.value(11 + specIndex, 9, sume)
+            ws1.value(11 + specIndex, 10, getString(R.string.sum_total) + " ")
+            ws1.value(11 + specIndex, 11, sum)
 
-            if (summf == 0) ws.style(10 + specIndex, 4).fontColor("00FFFFFF").set() // transparent
-            if (summ == 0) ws.style(10 + specIndex, 5).fontColor("00FFFFFF").set() // transparent
-            if (sumf == 0) ws.style(10 + specIndex, 6).fontColor("00FFFFFF").set() // transparent
-            if (sump == 0) ws.style(10 + specIndex, 7).fontColor("00FFFFFF").set() // transparent
-            if (suml == 0) ws.style(10 + specIndex, 8).fontColor("00FFFFFF").set() // transparent
-            if (sume == 0) ws.style(10 + specIndex, 9).fontColor("00FFFFFF").set() // transparent
+            // Set styles for totals line
+            ws1.style(11 + specIndex, 0).horizontalAlignment("right").bold().set()
+            ws1.style(11 + specIndex, 1).horizontalAlignment("center").bold().set()
+            ws1.style(11 + specIndex, 3).horizontalAlignment("right").bold().set()
+            ws1.range(11 + specIndex, 4, 11 + specIndex, 9).style()
+                .horizontalAlignment("center").bold().set()
+            ws1.style(11 + specIndex, 10).horizontalAlignment("right").bold().set()
+            ws1.style(11 + specIndex, 11).horizontalAlignment("center").bold().set()
+
+            // Suppress 0 values by transparent font color
+            if (summf == 0) ws1.style(11 + specIndex, 4).fontColor("00FFFFFF").set()
+            if (summ == 0) ws1.style(11 + specIndex, 5).fontColor("00FFFFFF").set()
+            if (sumf == 0) ws1.style(11 + specIndex, 6).fontColor("00FFFFFF").set()
+            if (sump == 0) ws1.style(11 + specIndex, 7).fontColor("00FFFFFF").set()
+            if (suml == 0) ws1.style(11 + specIndex, 8).fontColor("00FFFFFF").set()
+            if (sume == 0) ws1.style(11 + specIndex, 9).fontColor("00FFFFFF").set()
 
             // Set borders for totals
-            ws.range(10 + specIndex, 0, 10 + specIndex, 13).style()
+            ws1.range(11 + specIndex, 0, 11 + specIndex, 11).style()
                 .borderStyle(BorderSide.TOP, "thin").set()
 
-            ws.style(10 + specIndex, 4)
+            // Row 12 + specIndex: Blank line
+            ws1.range(12 + specIndex, 0, 12 + specIndex, 11).merge()
+            // End of species counts table
+
+
+            // ******************************************
+            // Start creating the individual counts table
+            // Row 0,1 merged and in yellow:
+            // Main headline with section name, inspector name, date and individual sorting mode
+            ws2.value(0, 0, "$sectName, " + getString(R.string.ws2Results))
+            ws2.value(0, 5, getString(R.string.inspector) + ": $inspecName")
+            ws2.value(0, 8, date)
+            ws2.value(0, 9, getString(R.string.sort_time))
+
+            ws2.style(0,0).fontName("Arial").fontSize(14).verticalAlignment("center").bold().set()
+            ws2.style(0,5).fontName("Arial").fontSize(11).verticalAlignment("center").bold().set()
+            ws2.style(0,8).fontName("Arial").fontSize(11).verticalAlignment("center").bold().set()
+            ws2.style(0,9).fontName("Arial").fontSize(10).verticalAlignment("bottom")
+                .horizontalAlignment("right").set()
+            ws2.range(0, 0, 1, 4).merge()
+            ws2.range(0, 5, 1, 7).merge()
+            ws2.range(0, 8, 1,8).merge()
+            ws2.range(0, 9, 1, 11).merge()
+            ws2.range(0, 0, 1, 11).style().fillColor("ffff60").set() // yellow
+            // End of main headline
+
+            ws2.range(2, 0, 2, 11).merge()
+
+            // ************************************
+            // Row 3: Headline of individuals table
+            //    Time, Individuals, Counts, Sexus, Phase, State, Locality, Longitude, Latitude,
+            //    Uncertainty, Height, Indiv.-Notes
+            ws2.value(3, 0, getString(R.string.time))
+            ws2.value(3, 1, getString(R.string.individuals))
+            ws2.value(3, 2, getString(R.string.cnts))
+            ws2.value(3, 3, getString(R.string.sex))
+            ws2.value(3, 4, getString(R.string.stadium))
+            ws2.value(3, 5, getString(R.string.status123))
+            ws2.value(3, 6, getString(R.string.locality))
+            ws2.value(3, 7, getString(R.string.ycoord))
+            ws2.value(3, 8, getString(R.string.xcoord))
+            ws2.value(3, 9, getString(R.string.uncerti))
+            ws2.value(3, 10, getString(R.string.zcoord))
+            ws2.value(3, 11, getString(R.string.bems))
+
+            ws2.range(3, 0, 3, 11).style()
+                .borderStyle(BorderSide.BOTTOM, "thin")
+                .fillColor("D9FDD9").fontSize(11).bold().set() // yellow
+            ws2.style(3, 0).horizontalAlignment("center").set()
+            ws2.style(3, 1).horizontalAlignment("left")
                 .borderStyle(BorderSide.LEFT, "thin")
-                .borderStyle(BorderSide.TOP, "thin").set()
-
-            ws.style(10 + specIndex, 10)
+                .borderStyle(BorderSide.BOTTOM, "thin").set()
+            ws2.range(3, 2, 3, 5).style()
+                .horizontalAlignment("center").set()
+            ws2.style(3, 6).horizontalAlignment("left")
                 .borderStyle(BorderSide.LEFT, "thin")
-                .borderStyle(BorderSide.TOP, "thin").set()
-            // End of totals
+                .borderStyle(BorderSide.BOTTOM, "thin").set()
+            ws2.range(3, 7, 3, 10).style()
+                .horizontalAlignment("center").set()
+            ws2.style(3, 11).horizontalAlignment("left")
+                .borderStyle(BorderSide.LEFT, "thin")
+                .borderStyle(BorderSide.BOTTOM, "thin").set()
 
-            // Individuals table headline
-            //    Individuals, Counts, Locality, Longitude, Latitude, Uncertainty, Height,
-            //    Date, Time, Sexus, Phase, State, Indiv.-Notes
-            // Row 12 + specIndex
-            ws.value(12 + specIndex, 0, getString(R.string.individuals))
-            ws.value(12 + specIndex, 1, getString(R.string.locality))
-            ws.value(12 + specIndex, 3, getString(R.string.cnts))
-            ws.value(12 + specIndex, 4, getString(R.string.ycoord))
-            ws.value(12 + specIndex, 5, getString(R.string.xcoord))
-            ws.value(12 + specIndex, 6, getString(R.string.uncerti))
-            ws.value(12 + specIndex, 7, getString(R.string.zcoord))
-            ws.value(12 + specIndex, 8, getString(R.string.date))
-            ws.value(12 + specIndex, 9, getString(R.string.time))
-            ws.value(12 + specIndex, 10, getString(R.string.sex))
-            ws.value(12 + specIndex, 11, getString(R.string.stadium))
-            ws.value(12 + specIndex, 12, getString(R.string.status123))
-            ws.value(12 + specIndex, 13, getString(R.string.bems))
-            // Merge cells 1 + 2
-            ws.range(12 + specIndex, 1, 12 + specIndex, 2).style().merge().set()
-            // Cells 0 + 1 bottom line and bold
-            ws.range(12 + specIndex, 0, 12 + specIndex, 2).style()
-                .borderStyle(BorderSide.BOTTOM, "thin").bold().set()
-            // Cells 3 - 12 bottom line, center and bold
-            ws.range(12 + specIndex, 3, 12 + specIndex, 12).style().borderStyle(
-                BorderSide.BOTTOM, "thin"
-            ).bold().horizontalAlignment("center").set()
-            // Cell 13 bottom line and bold
-            ws.style(12 + specIndex, 13).borderStyle(BorderSide.BOTTOM, "thin").bold().set()
-
-            // Build the sorted individuals array
-            curXLSXInd = database!!.rawQuery(
+            // **************************
+            // Fill the individuals table
+            var indIndex = 0
+            val curXLSXIndiv = database!!.rawQuery(
                 ("select * from " + DbHelper.INDIVIDUALS_TABLE
                         + " order by " + DbHelper.I_DATE_STAMP + ", " + DbHelper.I_TIME_STAMP),
                 null, null
             )
 
-            var lngi: String
-            var latit: String
-            frst = 0
-            var indIndex = specIndex
-            while (curXLSXInd.moveToNext()) {
-                longi = curXLSXInd.getDouble(4)
-                lati = curXLSXInd.getDouble(3)
-                uncer = round(curXLSXInd.getDouble(6))
-                heigh = round(curXLSXInd.getDouble(5))
-                spstate = curXLSXInd.getInt(12)
+            while (curXLSXIndiv.moveToNext()) {
+                longi = curXLSXIndiv.getDouble(4)
+                lati = curXLSXIndiv.getDouble(3)
+                uncer = round(curXLSXIndiv.getDouble(6))
+                heigh = round(curXLSXIndiv.getDouble(5))
+                spstate = curXLSXIndiv.getInt(12)
                 spstate0 = if (spstate == 0) "-"
                 else spstate.toString()
-                cnts = curXLSXInd.getInt(14)
+                cnts = curXLSXIndiv.getInt(14)
 
-                lngi = try {
-                    longi.toString().substring(0, 8) // longitude
-                } catch (_: StringIndexOutOfBoundsException) {
-                    longi.toString()
-                }
-
-                latit = try {
-                    lati.toString().substring(0, 8) // latitude
-                } catch (_: StringIndexOutOfBoundsException) {
-                    lati.toString()
-                }
-
-                val iNotes = curXLSXInd.getString(13)
-
-                val even = indIndex % 2 == 0
-
-                // Individuals table entries
-                if (even) {
-                    ws.value(13 + indIndex, 0, curXLSXInd.getString(2)) // species name
-                    ws.value(13 + indIndex, 1, curXLSXInd.getString(9)) // locality
-                    ws.value(13 + indIndex, 3, cnts) // indiv. counts
-                    ws.value(13 + indIndex, 4, lngi) // longitude
-                    ws.value(13 + indIndex, 5, latit) // latitude
-                    ws.value(
-                        13 + indIndex,
-                        6,
-                        (uncer + 20).roundToInt().toString()
-                    ) // uncertainty + 20 m extra
-                    ws.value(13 + indIndex, 7, heigh.roundToInt().toString()) // height
-                    ws.value(13 + indIndex, 8, curXLSXInd.getString(7)) // date
-                    ws.value(13 + indIndex, 9, curXLSXInd.getString(8)) // time
-                    ws.value(13 + indIndex, 10, curXLSXInd.getString(10)) // sexus
-                    ws.value(13 + indIndex, 11, curXLSXInd.getString(11)) // phase
-                    ws.value(13 + indIndex, 12, spstate0) // status
-                    ws.value(13 + indIndex, 13, iNotes) // indiv. notes
-                    // Merge cells 1 + 2
-                    ws.range(13 + indIndex, 1, 13 + indIndex, 2).style().merge().set()
-                    // Cells 3 - 12 center
-                    ws.range(13 + indIndex, 3, 13 + indIndex, 12)
-                        .style().horizontalAlignment("center").set()
-                } else {
-                    ws.value(13 + indIndex, 0, curXLSXInd.getString(2)) // species name
-                    ws.value(13 + indIndex, 1, curXLSXInd.getString(9)) // locality
-                    ws.value(13 + indIndex, 3, cnts) // indiv. counts
-                    ws.value(13 + indIndex, 4, lngi) // longitude
-                    ws.value(13 + indIndex, 5, latit) // latitude
-                    ws.value(
-                        13 + indIndex,
-                        6,
-                        (uncer + 20).roundToInt().toString()
-                    ) // uncertainty + 20 m extra
-                    ws.value(13 + indIndex, 7, heigh.roundToInt().toString()) // height
-                    ws.value(13 + indIndex, 8, curXLSXInd.getString(7)) // date
-                    ws.value(13 + indIndex, 9, curXLSXInd.getString(8)) // time
-                    ws.value(13 + indIndex, 10, curXLSXInd.getString(10)) // sexus
-                    ws.value(13 + indIndex, 11, curXLSXInd.getString(11)) // phase
-                    ws.value(13 + indIndex, 12, spstate0) // status
-                    ws.value(13 + indIndex, 13, iNotes) // indiv. notes
-                    // Merge cells 1 + 2
-                    ws.range(13 + indIndex, 1, 13 + indIndex, 2).style().merge().set()
-                    // Cells 0 - 2 color "DDDDDD"
-                    ws.range(13 + indIndex, 0, 13 + indIndex, 2).style().fillColor("DDDDDD").set()
-                    // Cells 3 - 12 center
-                    ws.range(13 + indIndex, 3, 13 + indIndex, 12)
-                        .style().fillColor("DDDDDD").horizontalAlignment("center").set()
-                    ws.style(13 + indIndex, 13).fillColor("DDDDDD").set()
-                }
-
-                if (longi != 0.0)  // Has coordinates
-                {
-                    if (frst == 0) {
-                        loMin = longi
-                        loMax = longi
-                        laMin = lati
-                        laMax = lati
-                        uncer1 = uncer
-                        frst = 1 // Just 1 with coordinates
-                    } else {
-                        loMin = min(loMin, longi)
-                        loMax = max(loMax, longi)
-                        laMin = min(laMin, lati)
-                        laMax = max(laMax, lati)
-                        uncer1 = max(uncer1, uncer)
+                if (longi != 0.0) {
+                    lngit = try {
+                        longi.toString().substring(0, 8) // longitude
+                    } catch (_: StringIndexOutOfBoundsException) {
+                        longi.toString()
                     }
+                    uncerStr = (uncer + 20).roundToInt().toString() // uncertainty + 20 m extra
+                } else {
+                    lngit = "-"
+                    uncerStr = "-"
+                }
+
+                if (lati != 0.0) {
+                    latit = try {
+                        lati.toString().substring(0, 8) // latitude
+                    } catch (_: StringIndexOutOfBoundsException) {
+                        lati.toString()
+                    }
+                }
+                else
+                    latit = "-"
+
+                if (heigh != 0.0) {
+                    heightStr =  heigh.roundToInt().toString() // height
+                } else {
+                    heightStr = ""
+                }
+
+                val iNotes = curXLSXIndiv.getString(13)
+                val bGray = indIndex % 2 == 0
+
+                // *******************************************
+                // Individual table entries with localty infos
+                // Row 4 + indIndex with alternating gray line background
+                ws2.value(4 + indIndex, 0, curXLSXIndiv.getString(8)) // time
+                ws2.value(4 + indIndex, 1, curXLSXIndiv.getString(2)) // species name
+                ws2.value(4 + indIndex, 2, cnts) // indiv. counts
+                ws2.value(4 + indIndex, 3, curXLSXIndiv.getString(10)) // sexus
+                ws2.value(4 + indIndex, 4, curXLSXIndiv.getString(11)) // phase
+                ws2.value(4 + indIndex, 5, spstate0) // status
+                ws2.value(4 + indIndex, 6, curXLSXIndiv.getString(9)) // locality
+                ws2.value(4 + indIndex, 7, lngit) // longitude
+                ws2.value(4 + indIndex, 8, latit) // latitude
+                ws2.value(4 + indIndex, 9, uncerStr) // uncertainty
+                ws2.value(4 + indIndex, 10, heightStr) // height
+                ws2.value(4 + indIndex, 11, iNotes) // indiv. notes
+
+                ws2.range(4 + indIndex, 0, 4 + indIndex, 11).style()
+                    .fontColor("000000").set()
+                ws2.style(4 + indIndex, 0).horizontalAlignment("center").set()
+                ws2.style(4 + indIndex, 1).horizontalAlignment("left")
+                    .borderStyle(BorderSide.LEFT, "thin").set()
+                ws2.range(4 + indIndex, 2, 4 + indIndex, 5).style()
+                    .horizontalAlignment("center").set()
+                ws2.style(4 + indIndex, 6).horizontalAlignment("left")
+                    .borderStyle(BorderSide.LEFT, "thin").set()
+                ws2.range(4 + indIndex, 7, 4 + indIndex, 10).style()
+                    .horizontalAlignment("center").set()
+                ws2.style(4 + indIndex, 11).horizontalAlignment("left")
+                    .borderStyle(BorderSide.LEFT, "thin").set()
+
+                if (!bGray) {
+                    ws2.range(4 + indIndex, 0, 4 + indIndex, 11).style()
+                        .fillColor("DDDDDD").set()
                 }
                 indIndex++ // Last increment adds an empty row
             }
-            curXLSXInd.close()
+            curXLSXIndiv.close()
+            ws2.range(4 + indIndex, 0, 4 + indIndex, 11).merge()
+            // End of individuals counts table
+            // End of Worksheet for individual counts
 
-            // Write Average Coords headline
-            ws.value(14 + indIndex, 4, getString(R.string.ycoord))
-            ws.value(14 + indIndex, 5, getString(R.string.xcoord))
-            ws.value(14 + indIndex, 6, getString(R.string.uncerti))
-
-            // Merge cells 2 + 3
-            ws.range(14 + indIndex, 2, 14 + indIndex, 3).style().merge().set()
-            // Set for cells 4 - 6 bottom line, center and bold
-            ws.range(14 + indIndex, 2, 14 + indIndex, 6)
-                .style().borderStyle(BorderSide.BOTTOM, "thin")
-                .horizontalAlignment("center").bold().set()
-            // Set left line in cell (14 + indIndex, 4)
-            ws.style(14 + indIndex, 4).borderStyle(BorderSide.BOTTOM, "thin")
-                .borderStyle(BorderSide.LEFT, "thin").set()
-            // Set left line in cell (15 + indIndex, 4)
-            ws.style(15 + indIndex, 4).borderStyle(BorderSide.LEFT, "thin").set()
-
-            lo = (loMax + loMin) / 2 // average longitude
-            la = (laMax + laMin) / 2 // average latitude
-
-            // Simple distance calculation between 2 coordinates within the temperate zone in meters (Pythagoras):
-            //   uc = (((loMax-loMin)*71500)² + ((laMax-laMin)*111300)²)½
-            uc = sqrt(((((loMax - loMin) * 71500).pow(2.0)) + (((laMax - laMin) * 111300).pow(2.0))))
-            uc = round(uc / 2) + 20 // average uncertainty radius + default gps uncertainty
-            if (uc <= uncer1) uc = uncer1
-
-            lngi = try {
-                lo.toString().substring(0, 8) //longitude
-            } catch (_: StringIndexOutOfBoundsException) {
-                lo.toString()
-            }
-
-            latit = try {
-                la.toString().substring(0, 8) // latitude
-            } catch (_: StringIndexOutOfBoundsException) {
-                la.toString()
-            }
-
-            // Write Average Coords
-            ws.value(15 + indIndex, 1, getString(R.string.avCoords))
-            ws.value(15 + indIndex, 4, lngi)
-            ws.value(15 + indIndex, 5, latit)
-            ws.value(15 + indIndex, 6, uc.roundToInt().toString()) // average uncertainty radius
-
-            ws.range(15 + indIndex, 1, 15 + indIndex, 3).style().merge()
-                .horizontalAlignment("right").bold().set()
-            ws.range(15 + indIndex, 4, 15 + indIndex, 6)
-                .style().horizontalAlignment("center").set()
-
-            dbHelper!!.close()
-
+            // Export purged db as xlsx
             try {
-                // Export purged db as xlsx
                 wb.finish()
                 outputStream.close()
                 wb.close()
             } catch (_: IOException) {
                 mesg = getString(R.string.saveFail)
-                Toast.makeText(this,
+                Toast.makeText(
+                    this,
                     fromHtml("<font color='red'><b>$mesg</b></font>"),
                     Toast.LENGTH_LONG
                 ).show()
             }
+            dbHelper!!.close()
         }
     }
     // End of exportDb2XLSX()
@@ -3047,7 +3195,7 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
     // Clear all relevant DB values, reset to basic DB
     private fun resetToBasisDb() {
         if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
-            Log.i(TAG, "3050, resetToBasisDb")
+            Log.i(TAG, "3198, resetToBasisDb")
 
         // Confirm dialogue before anything else takes place
         val builder = AlertDialog.Builder(this)
@@ -3077,7 +3225,7 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
     // Clear DB and location values for basic DB
     private fun clearDBValues(): Boolean {
         if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
-            Log.i(TAG, "3080, clearDBValues")
+            Log.i(TAG, "3228, clearDBValues")
 
         dbHelper = DbHelper(this)
         database = dbHelper!!.writableDatabase

@@ -34,7 +34,7 @@ package com.wmstein.tourcount.database
  * updated to version 7 on 2024-08-26, rel. 350,
  * updated to version 8 on 2025-02-25, rel. 362,
  * updated to version 9 on 2026-04-07, rel. 374,
- * last edited on 2026-10-21.
+ * last edited on 2026-11-17.
  ***************************************************************************************************
  *
  * ATTENTION!
@@ -138,7 +138,7 @@ class DbHelper (private val mContext: Context) :
         const val I_CATEGORY = "icategory"
         const val I_CODE = "code"
 
-        // Fields of table temp
+        // Fields of table tmp
         const val T_ID = "_id"
         const val T_TEMP_LOC = "temp_loc"
         const val T_TEMP_CNT = "temp_cnt"

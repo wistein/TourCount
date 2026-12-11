@@ -25,7 +25,7 @@ package com.wmstein.tourcount
  * website of OpenStreetMap in a configurable interval (of e.g. 10 seconds).
  *
  * Created by wmstein on 2026-05-07,
- * last edited on 2026-10-19
+ * last edited on 2026-11-18
  **************************************************************************************************/
 
 import android.app.Service
@@ -67,7 +67,7 @@ open class AddrRequestService : Service {
     private lateinit var audioAttributionContext: Context
 
     // Prefs
-    private val prefs = TourCountApplication.getPrefs()
+    private var prefs = TourCountApplication.getPrefs()
     private var selRequestInterval: Long = 10000 // Default time interval for updates
     private var gpsPref = false // Option to use Nominatim service
     private var emailString = "" // Needed for reliable Nominatim service
@@ -101,8 +101,12 @@ open class AddrRequestService : Service {
         lastVersion = prefs.getString("PREFS_VERSION_KEY", "")!!
     }
 
+    // Start in 1. thread
     override fun onStartCommand(intent: Intent, flags: Int, startId: Int): Int {
         super.onStartCommand(intent, flags, startId)
+
+        if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
+            Log.i(TAG, "109, onStartCommand")
 
         gpsPref = prefs.getBoolean("pref_gps", false) // Use GPS and Reverse Geocoding
 
@@ -133,6 +137,9 @@ open class AddrRequestService : Service {
             // Do the work here
             gpsPref = prefs.getBoolean("pref_gps", false) // Use GPS and Reverse Geocoding
 
+            if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
+                Log.i(TAG, "141, handleMessage, gpsPref: $gpsPref")
+
             if (gpsPref && addrServiceOn) {
                 try {
                     startTimer()
@@ -150,6 +157,8 @@ open class AddrRequestService : Service {
 
     fun startTimer() {
         gpsPref = prefs.getBoolean("pref_gps", false) // Use GPS and Reverse Geocoding
+        if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
+            Log.i(TAG, "161, startTimer")
 
         if (gpsPref) {
             timer = Timer()
@@ -158,34 +167,42 @@ open class AddrRequestService : Service {
             // Schedule the timer, after a delay of 100 ms to wake up every 10 s (default)
             timer?.schedule(
                 timerTask,
-                100, // 0 doesn't work
-                selRequestInterval
-            ) // delay = 100 ms, request period = 10000 ms
+                100, // 100 ms (0 doesn't work)
+                selRequestInterval // 10000 ms
+            )
         }
     }
 
     fun initialiseTimerTask() {
         timerTask = object : TimerTask() {
             override fun run() {
-                if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
-                    Log.i(TAG, "171, initialiseTimerTask: " + counter++)
-
-                // Prepare alertSound
-                audioAttributionContext =
-                    applicationContext.createAttributionContext("ringSound")
-
-                val uriB = if (alertSound.isNotBlank())
-                    alertSound.toUri()
-                else
-                    RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION)
-
-                rToneA = MediaPlayer.create(audioAttributionContext, uriB)
-
                 gpsPref = prefs.getBoolean("pref_gps", false) // Use GPS and Reverse Geocoding
-                val isPos: Boolean = (lat != 0.0 || lon != 0.0) // Has a position
+                if (gpsPref) {
+                    if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
+                        Log.i(TAG, "182, initialiseTimerTask: " + counter++)
 
-                if (gpsPref && isPos) {
-                    getAddress() // Get address only when position is given
+                    // Prepare alertSound
+                    audioAttributionContext =
+                        applicationContext.createAttributionContext("ringSound")
+
+                    val uriB = if (alertSound.isNotBlank())
+                        alertSound.toUri()
+                    else
+                        RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION)
+
+                    rToneA = MediaPlayer.create(audioAttributionContext, uriB)
+
+                    val isPos: Boolean = (lat != 0.0 || lon != 0.0) // Has a position
+
+                    if (gpsPref && isPos) {
+                        getAddress() // Get address only when position is given
+                    }
+                } else {
+                    // Stop timerTask
+                    if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
+                        Log.i(TAG, "203, initialiseTimerTask, stop timerTask: $counter")
+
+                    timerTask?.cancel()
                 }
             }
         }
@@ -217,30 +234,33 @@ open class AddrRequestService : Service {
         isFirstLocality = false
     }
 
-    fun stopTimerTask() {
-        if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
-            Log.i(TAG, "222, stopTimerTask")
-
-        // Stop the timer, if it's not already null
-        if (timer != null) {
-            timer!!.cancel()
-            timer = null
-        }
-
-        if (addrServiceOn)
-            stopSelf()
-    }
-
     fun stopAddrService() {
         if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
-            Log.i(TAG, "236, stopAddrService")
-
-        stopTimerTask()
+            Log.i(TAG, "239, stopAddrService")
 
         if (alertSoundPref && rToneA != null) {
             rToneA!!.reset()
             rToneA!!.release()
             rToneA = null
+        }
+
+        stopTimerTask()
+
+        if (addrServiceOn) {
+            stopSelf()
+            addrServiceOn = false
+        }
+    }
+
+    // Called internelly and from WelcomeActivity addressDispatcher
+    fun stopTimerTask() {
+        if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
+            Log.i(TAG, "258, stopTimerTask")
+
+        // Stop the timer, if it's not already null
+        if (timer != null) {
+            timer!!.cancel()
+            timer = null
         }
     }
 
@@ -274,17 +294,14 @@ open class AddrRequestService : Service {
         }
     }
 
-    // onDestroy is called right after constructor
+    // onDestroy is also called right after constructor
     override fun onDestroy() {
         super.onDestroy()
 
         if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
-            Log.i(TAG, "282, onDestroy")
+            Log.i(TAG, "302, onDestroy")
 
-        if (!addrServiceOn)
-            stopTimerTask()
-
-        // Stop rToneA after 1 sound ?
+        // Stop rToneA after 1 sound
         if (alertSoundPref && rToneA != null) {
             rToneA!!.reset()
             rToneA!!.release()
@@ -295,7 +312,7 @@ open class AddrRequestService : Service {
     // Get the address data by reverse geocoding from Nominatim service
     private fun getAddress() {
         if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
-            Log.i(TAG, "298, getAddress")
+            Log.i(TAG, "315, getAddress")
 
         val sb = StringBuilder()
         val urlString = if (emailString == "") {
@@ -326,7 +343,7 @@ open class AddrRequestService : Service {
             // Handle connection error
             if (status != HttpsURLConnection.HTTP_OK) {
                 if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
-                    Log.e(TAG, "329, Nominatim status: $status")
+                    Log.e(TAG, "346, Nominatim status: $status")
 
                 urlConnection.disconnect()
             }
@@ -342,7 +359,7 @@ open class AddrRequestService : Service {
                 }
             } catch (e: IOException) {
                 if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
-                    Log.e(TAG, "345, Problem converting Stream to String: $e")
+                    Log.e(TAG, "362, Problem converting Stream to String: $e")
             } finally {
                 reader.close()
                 iStream.close()
@@ -350,7 +367,7 @@ open class AddrRequestService : Service {
         } catch (e: IOException) {
             // SocketTimeoutException without email
             if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
-                Log.e(TAG, "353, Problem with internet address handling: $e")
+                Log.e(TAG, "370, Problem with internet address handling: $e")
         } finally {
             urlConnection.disconnect()
         }
@@ -371,7 +388,7 @@ open class AddrRequestService : Service {
             var send = xmlString.indexOf("</addressparts>")
             xmlString = xmlString.substring(sstart, send)
             if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
-                Log.i(TAG, "374, <addressparts>: $xmlString")
+                Log.i(TAG, "391, <addressparts>: $xmlString")
 
             val locality = StringBuilder() // quarter, road or street
             val locality1 = StringBuilder() // quarter, road or street
@@ -460,9 +477,9 @@ open class AddrRequestService : Service {
                         locality.append(street)
                     }
                 }
-                tLocality = locality.toString() // current temporary locality
+                tLocality = locality.toString() // initial locality
                 if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
-                    Log.i(TAG, "465, tLocality: $tLocality")
+                    Log.i(TAG, "482, tLocality: $tLocality")
 
                 // 6.  Get plz (zip code)
                 if (xmlString.contains("<postcode>")) {

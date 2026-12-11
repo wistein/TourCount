@@ -19,7 +19,7 @@
      Used by ResultsIndividualWidget.kt and ShowResultsActivity.kt.
      Shows individual line of remark.
 
-     Last edited 2026-10-19
+     Last edited 2026-11-17
 ************************************************************************************************ -->
 
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
@@ -56,6 +56,6 @@
             android:paddingStart="4sp"
             android:paddingEnd="4sp"
             android:textColor="#FFFFFF"
-            android:textSize="14sp" />
+            android:textSize="12sp" />
 
 </LinearLayout>

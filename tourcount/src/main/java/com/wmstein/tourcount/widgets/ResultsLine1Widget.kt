@@ -16,12 +16,12 @@ package com.wmstein.tourcount.widgets
  * limitations under the License.
  ***************************************************************************************************
  *
- * ResultsLineWidget.kt is used by ShowResultsActivity
+ * ResultsLine1Widget.kt is used by ShowResultsActivity
  *
  * Created by wmstein on 2018-02-24,
  * last edited in Java on 2019-01-27,
  * converted to Kotlin on 2023-07-05,
- * last edited on 2026-10-19
+ * last edited on 2026-10-21
  **************************************************************************************************/
 
 import android.content.Context
@@ -33,11 +33,11 @@ import com.wmstein.tourcount.R
 
 import java.util.Objects
 
-class ResultsLineWidget(context: Context, attrs: AttributeSet?) : RelativeLayout(context, attrs) {
+class ResultsLine1Widget(context: Context, attrs: AttributeSet?) : RelativeLayout(context, attrs) {
     init {
         val inflater = context.getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
         Objects.requireNonNull(inflater)
-            .inflate(R.layout.widget_list_line, this, true)
+            .inflate(R.layout.widget_list_line1, this, true)
     }
 
 }

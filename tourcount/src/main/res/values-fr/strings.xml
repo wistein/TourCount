@@ -18,7 +18,7 @@
 
      French strings
 
-     Last edited 2026-11-03
+     Last edited 2026-12-09
 ************************************************************************************************ -->
 
 <resources>
@@ -29,18 +29,18 @@
     <string name="outsideEurope">mais se trouve en dehors de la zone faunique européenne.</string>
 
     <!-- WelcomeActivity -->
-    <string name="avCoords">Coordonnées moyennes:</string>
+    <string name="avCoords">Coordonnées Ø:</string>
     <string name="back_twice">Appuyez à nouveau pour quitter</string>
     <string name="bema">Note sur l\'espèce</string>
     <string name="bems">Note sur l\'indiv.</string>
     <string name="cancelButton">Annuler</string>
     <string name="changeLogTitle">Info sur l\'application</string>
-    <string name="cntse">Nombre œuf</string>
-    <string name="cntsf">Nombre ♀</string>
-    <string name="cntsl">Nombre ch.</string>
-    <string name="cntsm">Nombre ♂</string>
-    <string name="cntsmf">Nombre ♂|♀</string>
-    <string name="cntsp">Nombre cr.</string>
+    <string name="cntse">Nomb. œuf</string>
+    <string name="cntsf">Nomb. ♀</string>
+    <string name="cntsl">Nomb. ch.</string>
+    <string name="cntsm">Nomb. ♂</string>
+    <string name="cntsmf">Nomb. ♂|♀</string>
+    <string name="cntsp">Nomb. cr.</string>
     <string name="confirmDBImport">Voulez-vous vraiment importer une BD ? Vos données actuelles seront écrasées !\n\nAttention ! S\'il s\'agit d\'une ancienne version du fichier, rendez-vous ensuite dans « Paramètres » et vérifiez que la langue des données est correctement définie.</string>
     <string name="confirmListImport">Voulez-vous vraiment importer la liste d\'espèces ? Vos données de comptage actuelles seront supprimées !</string>
     <string name="confirmResetDB">Voulez-vous vraiment réinitialiser la BD ? Vos données de comptage actuelles seront supprimées !</string>
@@ -53,7 +53,6 @@
     <string name="exportSpeciesListMenu">Exp. liste des espèces</string>
     <string name="exportXLSXMenu">Exp. les résultats (xlsx)</string>
     <string name="importBasisMenu">Imp. la structure de BD</string>
-    <string name="importButton">Importer</string>
     <string name="importDB">La BD a été importée.</string>
     <string name="importFail">Impossible d\'importer la BD !</string>
     <string name="importFileMenu">Import BD</string>
@@ -68,6 +67,8 @@
     <string name="resetDBMenu">Reset données</string>
     <string name="resetFail">La BD n\'a pas pu être réinitialisée !</string>
     <string name="results">Résultat de TourCount</string>
+    <string name="ws1Results">Espèces</string>
+    <string name="ws2Results">Individus</string>
     <string name="saveBasisDB">Exporter la structure de BD vers \'Documents/TourCount\'</string>
     <string name="saveCSV">Exporter le fichier CSV vers \'Documents/TourCount\'</string>
     <string name="saveDB">Exporter la BD vers \'Documents/TourCount\'</string>
@@ -81,7 +82,7 @@
     <string name="sort_names">Espèces classées par nom d\'espèce</string>
     <string name="sort_time">Individus classés par date d\'enregistrement</string>
     <string name="sum">Sommes:</string>
-    <string name="sumSpec">Nombre espèces:</string>
+    <string name="sumSpec">Divers types:</string>
     <string name="sum_total">Total:</string>
     <string name="title">Recensement des papillons\n\nlors de vos déplacements</string>
     <string name="viewHelpTitle">Aide</string>
@@ -117,6 +118,7 @@
     <string name="speccode">Code spéci.</string>
     <string name="starttm">Heure de:</string>
     <string name="temperature">Temp. (°C)</string>
+    <string name="titleTourNotes">Note sur le tour:</string>
     <string name="tm">Heure</string>
     <string name="valClouds">Vérifiez les nuages !</string>
     <string name="valTemp">Température irréaliste !</string>
@@ -131,13 +133,9 @@
     <string name="saveIndividualButton">Sauvegarder</string>
     <string name="sex">Genre</string>
     <string name="stadium">Stade</string>
-    <string name="stadium_1">Papillon</string>
-    <string name="stadium_2">Chrysalide</string>
-    <string name="stadium_3">Chenille</string>
-    <string name="stadium_4">Œuf</string>
     <string name="status123">État (0–6)</string>
     <string name="time">Temps</string>
-    <string name="uncerti">Incertitude (m)</string>
+    <string name="uncerti">Rayon (m)</string>
     <string name="valState">Vérifiez l\'état !</string>
     <string name="xcoord">Latitude</string>
     <string name="ycoord">Longitude</string>
@@ -146,7 +144,6 @@
     <!-- CountingActivity -->
     <string name="action_share">Communiquer</string>
     <string name="chooserTitle">Choisissez une application photo</string>
-    <string name="deleteButton">Effacer</string>
     <string name="editAddSpecTitle">Ajouter des espèces</string>
     <string name="editDelSpecTitle">Supprimer des espèces</string>
     <string name="editSectTitle">Éditer la liste</string>
@@ -238,7 +235,7 @@
     <string name="spec_NameG">Nom commun</string>
     <string name="titleNotesSpecies">Note sur l\'espèce</string>
 
-    <!-- ListViewSpecies -->
+    <!-- Results -->
     <string name="dLa">Ø-Latitude:</string>
     <string name="dLo">Ø-Longitude:</string>
     <string name="mUncert">Déviation:</string>
@@ -278,20 +275,13 @@
     <string name="hintTitle">Titre:</string>
     <string name="hintTourNotes">Tour note :</string>
     <string name="no_provider">Aucun fournisseur d\'accès disponible !</string>
-    <string name="not_available">Indisponible !</string>
     <string name="ok_button">OK</string>
-    <string name="titleTourNotes">Note sur le tour:</string>
     <string name="warnCount">Seules les valeurs comprises entre  1 … 999999 sont autorisées !</string>
 
     <!-- Permissions -->
     <string name="app_settings">Paramètres système</string>
-    <string name="dialog_fine_location_denied">Vous n\'avez pas accordé l\'autorisation d\'accès à la localisation.\n\nLes informations de localisation par GPS pour le circuit et les papillons individuels ne sont pas disponibles.\n\nVous pouvez accorder cette autorisation ultérieurement via les paramètres système d\'Android.</string>
-    <string name="dialog_fine_location_message">L\'enregistrement des papillons doit être effectué avec une localisation aussi précise que possible.</string>
+    <string name="dialog_fine_location_message">L\'enregistrement des découvertes isolées doit être effectué avec une localisation aussi précise que possible.</string>
     <string name="dialog_fine_location_title">Autoriser la localisation précise.</string>
-    <string name="dialog_location_dropped">Vous avez désactivé l\'autorisation de localisation.\n\nLes informations de localisation par GPS pour le circuit et chaque papillon ne sont plus disponibles.\n\nCette autorisation ne peut être réactivée qu\'à partir des paramètres système d\'Android.</string>
-    <string name="dialog_location_dropped_title">Autorisation de localisation révoquée</string>
-    <string name="dialog_location_message">Pour utiliser les informations de localisation par GPS dans le cadre d\'un circuit et pour chaque papillon, vous devez autoriser l\'accès à votre position.\n\nVeuillez sélectionner les options « Autoriser uniquement pendant l\'utilisation de l\'application » et « Utiliser la localisation précise ».</string>
-    <string name="dialog_location_title">Autoriser l\'accès à la localisation</string>
 
     <string name="dialog_storage_message1">Veuillez attribuer l\'autorisation « Accès à tous les fichiers » à TourCount\n\nafin de permettre l\'importation et l\'exportation des fichiers TourCount.\n\nSinon, ni les bases de données, ni les listes, ni les résultats ne pourront être importés ou exportés.</string>
     <string name="dialog_storage_message2">Veuillez accorder l\'autorisation « Accès à tous les fichiers » à TourCount\n\nafin de pouvoir importer et exporter des fichiers TourCount.\n\nRéessayez ensuite.</string>

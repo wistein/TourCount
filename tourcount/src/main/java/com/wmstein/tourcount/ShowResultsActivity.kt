@@ -51,7 +51,8 @@ import com.wmstein.tourcount.database.IndividualsDataSource
 import com.wmstein.tourcount.database.SectionDataSource
 import com.wmstein.tourcount.widgets.ResultsIndivNoteWidget
 import com.wmstein.tourcount.widgets.ResultsIndividualWidget
-import com.wmstein.tourcount.widgets.ResultsLineWidget
+import com.wmstein.tourcount.widgets.ResultsLine1Widget
+import com.wmstein.tourcount.widgets.ResultsLine2Widget
 import com.wmstein.tourcount.widgets.ResultsLocationWidget
 import com.wmstein.tourcount.widgets.ResultsMetaWidget
 import com.wmstein.tourcount.widgets.ResultsSpeciesWidget
@@ -315,12 +316,15 @@ class ShowResultsActivity : AppCompatActivity() {
             if ((specCnt > 0) || (specNotes == "0")) {
                 specArea!!.addView(widget)
                 val iName = widget.getSpecname(spec)
+
+                // For all indivisuals of the species
                 indivs = individualsDataSource!!.getIndividualsByName(iName)
                 for (indiv in indivs) {
-                    val lnWidget1 = ResultsLineWidget(this, null)
-                    iwidget = ResultsIndividualWidget(this, null)
+                    val lnWidget1 = ResultsLine1Widget(this, null)
+                    specArea!!.addView(lnWidget1)
 
                     // Load the individuals data
+                    iwidget = ResultsIndividualWidget(this, null)
                     iwidget.setIndividual(indiv)
                     specArea!!.addView(iwidget)
 
@@ -332,10 +336,14 @@ class ShowResultsActivity : AppCompatActivity() {
                         rwidget.setRem(indiv)
                         specArea!!.addView(rwidget)
                     }
-                    specArea!!.addView(lnWidget1)
                 }
             }
         }
+
+        val lnWidget1 = ResultsLine1Widget(this, null)
+        val lnWidget2 = ResultsLine2Widget(this, null)
+        specArea!!.addView(lnWidget1)
+        specArea!!.addView(lnWidget2)
     }
     // End of loadData()
 

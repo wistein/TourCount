@@ -19,7 +19,7 @@
      Used by ResultsIndividualWidget.kt.
      Shows individuals line of species.
 
-     Last edited 2026-10-19
+     Last edited 2026-11-21
 ************************************************************************************************ -->
 
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
@@ -75,7 +75,7 @@
             android:id="@+id/txtIndLo"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_weight="0.9"
+            android:layout_weight="0.8"
             android:gravity="start|top"
             android:paddingStart="4sp"
             android:paddingEnd="4sp"
@@ -104,7 +104,7 @@
             android:id="@+id/txtIndLa"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_weight="0.9"
+            android:layout_weight="0.8"
             android:gravity="start|top"
             android:paddingStart="4sp"
             android:paddingEnd="4sp"
@@ -133,7 +133,7 @@
             android:id="@+id/txtIndHeight"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_weight="0.5"
+            android:layout_weight="0.6"
             android:gravity="start|top"
             android:paddingStart="4sp"
             android:paddingEnd="4sp"
@@ -169,7 +169,7 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="0.8"
                 android:layout_marginStart="5dp"
-                android:gravity="start"
+                android:gravity="end"
                 android:textColorHint="@color/BrightGray"
                 android:hint="@string/txtSx"
                 android:maxLines="1"
@@ -183,7 +183,7 @@
                 android:id="@+id/txtIndSex"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_weight="0.5"
+                android:layout_weight="0.4"
                 android:gravity="start"
                 android:paddingStart="4sp"
                 android:paddingEnd="4sp"
@@ -198,7 +198,7 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="0.9"
                 android:layout_marginStart="5dp"
-                android:gravity="start"
+                android:gravity="end"
                 android:textColorHint="@color/BrightGray"
                 android:hint="@string/txtSt"
                 android:maxLines="1"
@@ -212,7 +212,7 @@
                 android:id="@+id/txtIndStad"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_weight="0.4"
+                android:layout_weight="0.6"
                 android:gravity="start"
                 android:paddingStart="4sp"
                 android:paddingEnd="4sp"
@@ -227,7 +227,7 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="0.9"
                 android:layout_marginStart="5dp"
-                android:gravity="start"
+                android:gravity="end"
                 android:textColorHint="@color/BrightGray"
                 android:hint="@string/txtSte"
                 android:maxLines="1"

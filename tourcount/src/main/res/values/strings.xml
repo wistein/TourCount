@@ -18,7 +18,7 @@
 
      English strings
 
-     Last edited 2026-11-03
+     Last edited 2026-12-09
 ************************************************************************************************ -->
 
 <resources>
@@ -37,6 +37,11 @@
     <string name="title_activity_meta" translatable="false">EditMetaActivity</string>
     <string name="title_activity_show_results" translatable="false">ShowResultsActivity</string>
     <string name="title_activity_tour_options" translatable="false">EditTourNotesActivity</string>
+    <string name="not_available" translatable="false">--</string>
+    <string name="stadium_1" translatable="false">Imago</string>
+    <string name="stadium_2" translatable="false">Pupa</string>
+    <string name="stadium_3" translatable="false">Larva</string>
+    <string name="stadium_4" translatable="false">Ovum</string>
 
     <!-- generic -->
     <string name="action_settings">Settings</string>
@@ -44,18 +49,18 @@
     <string name="outsideEurope">but is outside the European fauna area.</string>
 
     <!-- WelcomeActivity -->
-    <string name="avCoords">Average Coordinates:</string>
+    <string name="avCoords">Ø Coordinates:</string>
     <string name="back_twice">Press again to exit</string>
-    <string name="bema">Spec. Notes</string>
+    <string name="bema">Species Notes</string>
     <string name="bems">Indiv. Notes</string>
     <string name="cancelButton">Cancel</string>
     <string name="changeLogTitle">App Info</string>
-    <string name="cntse">Counts Eg.</string>
-    <string name="cntsf">Counts ♀</string>
-    <string name="cntsl">Counts Ca.</string>
-    <string name="cntsm">Counts ♂</string>
-    <string name="cntsmf">Counts ♂|♀</string>
-    <string name="cntsp">Counts Pu.</string>
+    <string name="cntse">Cnts. Eg.</string>
+    <string name="cntsf">Cnts. ♀</string>
+    <string name="cntsl">Cnts. Ca.</string>
+    <string name="cntsm">Cnts. ♂</string>
+    <string name="cntsmf">Cnts. ♂|♀</string>
+    <string name="cntsp">Cnts. Pu.</string>
     <string name="confirmDBImport">Are you sure you want to import a DB file? Your current data will be overwritten!\n\nNote! If this is an older version of the file, go afterwards to “Settings” and check that the correct data language is set.</string>
     <string name="confirmListImport">Are you sure you want to import the species list? Your current counting data will be deleted!</string>
     <string name="confirmResetDB">Are you sure you want to reset the Count DB? Your current counting data will be deleted!</string>
@@ -68,7 +73,6 @@
     <string name="exportSpeciesListMenu">Export Species List</string>
     <string name="exportXLSXMenu">Export Results (xlsx)</string>
     <string name="importBasisMenu">Import Basic DB</string>
-    <string name="importButton">Import</string>
     <string name="importDB">Your database has been imported.</string>
     <string name="importFail">Your database could not be imported!</string>
     <string name="importFileMenu">Import DB</string>
@@ -82,7 +86,9 @@
     <string name="reset2basic">Your database has been resetted.</string>
     <string name="resetDBMenu">Reset Data</string>
     <string name="resetFail">Your database could not be resetted!</string>
-    <string name="results">TourCount Result</string>
+    <string name="results">TourCount Results</string>
+    <string name="ws1Results">Species</string>
+    <string name="ws2Results">Individuals</string>
     <string name="saveBasisDB">Exporting Basic DB to \'Documents/TourCount\'</string>
     <string name="saveCSV">Exporting the CSV-file to \'Documents/TourCount\'</string>
     <string name="saveDB">Exporting internal DB to \'Documents/TourCount\'</string>
@@ -132,6 +138,7 @@
     <string name="speccode">Spec. Code</string>
     <string name="starttm">Time from:</string>
     <string name="temperature">Temp. (°C)</string>
+    <string name="titleTourNotes">Tour Notes:</string>
     <string name="tm">Time</string>
     <string name="valClouds">Clouds out of range!</string>
     <string name="valTemp">Unrealistic temperature!</string>
@@ -146,13 +153,9 @@
     <string name="saveIndividualButton">Save</string>
     <string name="sex">Sexus</string>
     <string name="stadium">Phase</string>
-    <string name="stadium_1">Butterfly</string>
-    <string name="stadium_2">Pupa</string>
-    <string name="stadium_3">Caterpillar</string>
-    <string name="stadium_4">Egg</string>
     <string name="status123">Status (0–6)</string>
     <string name="time">Time</string>
-    <string name="uncerti">Uncertainty (m)</string>
+    <string name="uncerti">Radius (m)</string>
     <string name="valState">State out of range!</string>
     <string name="xcoord">Latitude</string>
     <string name="ycoord">Longitude</string>
@@ -161,7 +164,6 @@
     <!-- CountingActivity -->
     <string name="action_share">Share</string>
     <string name="chooserTitle">Select photo app</string>
-    <string name="deleteButton">Remove</string>
     <string name="editAddSpecTitle">Add Species</string>
     <string name="editDelSpecTitle">Remove Species</string>
     <string name="editSectTitle">Edit List</string>
@@ -228,7 +230,7 @@
     <string name="pref_email_string">Mail Address for OSM Geocoder</string>
     <string name="pref_email_string_summ">Necessary for reliable query of address data per OSM Nominatim Reverse Geocoder.\nThe mail address will be treated confidentially and will only be used to contact you in case of service problems. See https://wiki.openstreetmap.org/wiki/Nominatim.</string>
     <string name="pref_gps">GPS with Locality Data</string>
-    <string name="pref_gps_summ">Select this option if you want the current location to be determined via GPS and the locality data to be derived through inverse geocoding.</string>
+    <string name="pref_gps_summ">Select this option if you want the current location to be determined via GPS and the locality data to be gained by inverse geocoding.</string>
     <string name="pref_interval_title">GPS polling interval</string>
     <string name="pref_left_hand">Left-hander</string>
     <string name="pref_left_hand_summ">Show left-hander counter view.</string>
@@ -253,7 +255,7 @@
     <string name="spec_NameG">Common Name</string>
     <string name="titleNotesSpecies">Species Notes</string>
 
-    <!-- ListViewSpecies -->
+    <!-- Results -->
     <string name="dLa">Ø-Latitude:</string>
     <string name="dLo">Ø-Longitude:</string>
     <string name="mUncert">Deviation:</string>
@@ -293,20 +295,13 @@
     <string name="hintTitle">Title:</string>
     <string name="hintTourNotes">Tour notes:</string>
     <string name="no_provider">No Service Provider available!</string>
-    <string name="not_available">Not available!</string>
     <string name="ok_button">OK</string>
-    <string name="titleTourNotes">Tour Notes:</string>
     <string name="warnCount">Only values between 1 … 999999 allowed!</string>
 
     <!-- Permissions -->
     <string name="app_settings">System Settings</string>
-    <string name="dialog_fine_location_denied">You have not granted location permission.\n\nGPS-based location info for the tour and individual butterflies is not available.\n\nThe permission may be granted later through the Android system settings.</string>
-    <string name="dialog_fine_location_message">Registering butterflies should be done with precise location data.</string>
+    <string name="dialog_fine_location_message">Individual findings should be recorded with the most precise location possible.</string>
     <string name="dialog_fine_location_title">Allow to use precise location.</string>
-    <string name="dialog_location_dropped">You have revoked the location permission.\n\nGPS-based location info for the tour and individual butterflies is no longer available.\n\nThe permission can only be re-enabled through the Android system settings.</string>
-    <string name="dialog_location_dropped_title">Location permission revoked</string>
-    <string name="dialog_location_message">To use GPS-based location info for a tour and each butterfly, you must grant location permission.\n\nPlease select the options “Allow only while using the app” and “Use precise location".</string>
-    <string name="dialog_location_title">Allow to use location</string>
 
     <string name="dialog_storage_message1">Please grant the "All files access" permission for TourCount\n\nin order to import or export TourCount files.\n\nOtherwise, neither databases, lists, nor results can be imported or exported.</string>
     <string name="dialog_storage_message2">Please grant the “All files access” permission for TourCount\n\nso that TourCount files can be imported and exported.\n\nThen try again.</string>

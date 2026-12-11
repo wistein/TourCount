@@ -21,10 +21,9 @@ package com.wmstein.tourcount.widgets
  * Created by wmstein for com.wmstein.tourcount on 2016-05-15.
  * Last edited in Java on 2022-03-26,
  * converted to Kotlin on 2023-07-09,
- * last edited on 2026-10-19
+ * last edited on 2026-11-21
  **************************************************************************************************/
 
-import android.annotation.SuppressLint
 import android.content.Context
 import android.text.Editable
 import android.util.AttributeSet
@@ -37,41 +36,46 @@ import android.widget.TextView
 
 import com.wmstein.tourcount.AutoFitEditText
 import com.wmstein.tourcount.R
+import com.wmstein.tourcount.TourCountApplication
 
 import java.util.Objects
 
 class EditIndividualWidget(context: Context, attrs: AttributeSet?) : LinearLayout(context, attrs) {
-    // locality
+    // Locality
     private val widgetLoc1: TextView
     private val widgetLoc2: EditText
 
-    // stadium
+    // Stadium
     private val widgetStad1: TextView
     private val widgetStad2: TextView
 
-    // state_1-6
+    // State_1-6
     private val widgetStat1: TextView
     private val widgetStat2: EditText
 
-    // number of individuals
+    // Number of individuals
     private val widgetCnt1: TextView
     private val widgetCnt2: AutoFitEditText
 
     // x-coord
-    private val widgetXcoord1: TextView
-    private val widgetXcoord2: TextView
+    private val widgetXCrd1: TextView
+    private val widgetXCrd2: TextView
 
     // y-coord
-    private val widgetYcoord1: TextView
-    private val widgetYcoord2: TextView
+    private val widgetYCrd1: TextView
+    private val widgetYCrd2: TextView
 
-    // height
-    private val widgetZcoord1: TextView
-    private val widgetZcoord2: TextView
+    // Height (z-coord)
+    private val widgetZCrd1: TextView
+    private val widgetZCrd2: EditText
 
-    // notes
+    // Notes
     private val widgetIndNote1: TextView
     private val widgetIndNote2: AutoCompleteTextView
+
+    // Preferences
+    private val prefs = TourCountApplication.getPrefs()
+    private var gpsPref = false // Use GPS and Reverse Geocoding
 
     private val suggestions = ArrayList(listOf(*resources.getStringArray(R.array.indiv_notes_options)))
     private val indivNotesAdapter = ArrayAdapter(context, android.R.layout.select_dialog_item,
@@ -81,18 +85,20 @@ class EditIndividualWidget(context: Context, attrs: AttributeSet?) : LinearLayou
     val inflater = context.getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
 
     init {
+        gpsPref = prefs.getBoolean("pref_gps", false) // Use GPS and Reverse Geocoding
+
         Objects.requireNonNull(inflater)
             .inflate(R.layout.widget_edit_individual, this, true)
 
         widgetLoc1 = findViewById(R.id.widget_Locality1) // Locality
         widgetLoc2 = findViewById(R.id.widget_Locality2)
-        widgetZcoord1 = findViewById(R.id.widget_ZCoord1) // Height
-        widgetZcoord2 = findViewById(R.id.widget_ZCoord2)
+        widgetZCrd1 = findViewById(R.id.widget_ZCoord1) // Height
+        widgetZCrd2 = findViewById(R.id.widget_ZCoord2)
 
-        widgetXcoord1 = findViewById(R.id.widget_XCoord1) // Latitude
-        widgetXcoord2 = findViewById(R.id.widget_XCoord2)
-        widgetYcoord1 = findViewById(R.id.widget_YCoord1) // Longitude
-        widgetYcoord2 = findViewById(R.id.widget_YCoord2)
+        widgetXCrd1 = findViewById(R.id.widget_XCoord1) // Latitude
+        widgetXCrd2 = findViewById(R.id.widget_XCoord2)
+        widgetYCrd1 = findViewById(R.id.widget_YCoord1) // Longitude
+        widgetYCrd2 = findViewById(R.id.widget_YCoord2)
 
         widgetStad1 = findViewById(R.id.widget_Stadium1) // Phase
         widgetStad2 = findViewById(R.id.widget_Stadium2)
@@ -103,7 +109,8 @@ class EditIndividualWidget(context: Context, attrs: AttributeSet?) : LinearLayou
 
         widgetIndNote1 = findViewById(R.id.widget_IndivNote1) // Notes head
         widgetIndNote2 = findViewById(R.id.widget_IndivNote2) // Notes text
-        widgetIndNote2.setAdapter(indivNotesAdapter)
+
+        widgetIndNote2.setAdapter(indivNotesAdapter) // Property access syntax: Error
         widgetIndNote2.setOnFocusChangeListener {
                 _, hasFocus ->
             if (hasFocus)
@@ -116,37 +123,47 @@ class EditIndividualWidget(context: Context, attrs: AttributeSet?) : LinearLayou
         setIndivNotes(selectedValue)
     }
 
-    // Following the SETS
+    // Following the GETS and SETS
     // Locality
     fun setWidgetLocality1(title: String) {
         widgetLoc1.text = title
     }
 
-    // Height
-    fun setWidgetZCoord1(title: String) {
-        widgetZcoord1.text = title
-    }
-
-    fun setWidgetZCoord2(name: String) {
-        widgetZcoord2.text = name
-    }
+    var widgetLocality2: String
+        get() = widgetLoc2.text.toString()
+        set(name) {
+            widgetLoc2.setText(name)
+        }
 
     // Latitude
     fun setWidgetXCoord1(title: String) {
-        widgetXcoord1.text = title
+        widgetXCrd1.text = title
     }
 
     fun setWidgetXCoord2(name: String) {
-        widgetXcoord2.text = name
+        widgetXCrd2.text = name
     }
 
     // Longitude
     fun setWidgetYCoord1(title: String) {
-        widgetYcoord1.text = title
+        widgetYCrd1.text = title
     }
 
     fun setWidgetYCoord2(name: String) {
-        widgetYcoord2.text = name
+        widgetYCrd2.text = name
+    }
+
+    // GPS height
+    fun setWidgetZCoord1(title: String) {
+        widgetZCrd1.text = title
+    }
+
+    fun getWidgetZCoord2(): String {
+        return widgetZCrd2.text.toString()
+    }
+
+    fun setWidgetZCoord2(title: String) {
+        widgetZCrd2.setText(title)
     }
 
     // Phase
@@ -169,15 +186,7 @@ class EditIndividualWidget(context: Context, attrs: AttributeSet?) : LinearLayou
         widgetIndNote1.text = title
     }
 
-    // Following the GETS
-    // get locality
-    var widgetLocality2: String
-        get() = widgetLoc2.text.toString()
-        set(name) {
-            widgetLoc2.setText(name)
-        }
-
-    // get stadium with plausi
+    // Get stadium with plausi
     var widgetStadium2: String
         get() = widgetStad2.text.toString()
         set(name) {
@@ -188,7 +197,7 @@ class EditIndividualWidget(context: Context, attrs: AttributeSet?) : LinearLayou
         if (enabled) widgetStat1.visibility = VISIBLE else widgetStat1.visibility = INVISIBLE
     }
 
-    // get state number with plausi
+    // Get state number with plausi
     val widgetState2: String
         get() {
             var text = widgetStat2.text.toString()
@@ -204,6 +213,7 @@ class EditIndividualWidget(context: Context, attrs: AttributeSet?) : LinearLayou
             }
         }
 
+    // Set state visibility only for imagos
     fun widgetState2(enabled: Boolean) {
         if (enabled) widgetStat2.visibility = VISIBLE else widgetStat2.visibility = INVISIBLE
     }
@@ -212,7 +222,7 @@ class EditIndividualWidget(context: Context, attrs: AttributeSet?) : LinearLayou
         widgetStat2.setText(name)
     }
 
-    // get number of individuals
+    // Get number of individuals
     var widgetCount2: Int
         get() {
             val text = widgetCnt2.text.toString()
@@ -223,7 +233,6 @@ class EditIndividualWidget(context: Context, attrs: AttributeSet?) : LinearLayou
                 -1 // count < 0 or text has no digit
             }
         }
-        @SuppressLint("SetTextI18n")
         set(name) {
             widgetCnt2.setText(name.toString())
         }

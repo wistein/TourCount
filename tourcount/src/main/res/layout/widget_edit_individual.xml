@@ -18,7 +18,7 @@
 
      Used by EditIndividualWidget.kt.
 
-     Last edited 2026-10-19
+     Last edited 2026-11-20
 ************************************************************************************************ -->
 
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
@@ -73,7 +73,9 @@
                     android:paddingEnd="5dp"
                     android:paddingStart="5dp"
                     android:paddingTop="5dp"
-                    tools:ignore="Autofill,LabelFor"/>
+                    tools:ignore="Autofill,HardcodedText,LabelFor"
+                    android:textColorHint="@color/BrightGray"
+                    android:hint="-" />
             </LinearLayout>
 
             <LinearLayout
@@ -97,17 +99,20 @@
                     android:paddingTop="5dp"
                     android:textAppearance="?android:attr/textAppearanceLarge"/>
 
-                <TextView
+                <EditText
                     android:id="@+id/widget_ZCoord2"
+                    style="@style/BoldText"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:background="@drawable/count_background"
+                    android:inputType="numberSigned|numberDecimal"
                     android:paddingBottom="5dp"
                     android:paddingEnd="5dp"
                     android:paddingStart="5dp"
                     android:paddingTop="5dp"
-                    android:textSize="16sp"
-                    android:textStyle="bold"/>
+                    tools:ignore="Autofill,HardcodedText,LabelFor"
+                    android:textColorHint="@color/BrightGray"
+                    android:hint="-"/>
             </LinearLayout>
 
         </LinearLayout>
@@ -262,14 +267,14 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:background="@drawable/count_background"
-                    android:inputType="phone"
+                    android:inputType="numberDecimal"
                     android:paddingBottom="5dp"
                     android:paddingEnd="5dp"
                     android:paddingStart="5dp"
                     android:paddingTop="5dp"
                     tools:ignore="Autofill,HardcodedText,LabelFor"
                     android:textColorHint="@color/BrightGray"
-                    android:hint="0" />
+                    android:hint="0"/>
             </LinearLayout>
 
             <LinearLayout
@@ -348,7 +353,7 @@
                     android:textColorHint="@color/BrightGray"
                     android:hint="@string/titleHintShort"
                     android:completionThreshold="0"
-                    android:popupBackground="@color/Navy" />
+                    android:popupBackground="@color/Navy"/>
             </LinearLayout>
 
 </LinearLayout>

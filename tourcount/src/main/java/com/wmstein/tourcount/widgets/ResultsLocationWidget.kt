@@ -21,7 +21,7 @@ package com.wmstein.tourcount.widgets
  * Created by wmstein for com.wmstein.tourcount on 2016-04-02,
  * last edited in Java on 2019-02-12,
  * converted to Kotlin on 2023-07-09,
- * last edited on 2026-10-19
+ * last edited on 2026-11-17
  **************************************************************************************************/
 
 import android.annotation.SuppressLint
@@ -92,11 +92,11 @@ class ResultsLocationWidget(context: Context, attrs: AttributeSet?) : LinearLayo
         widgetplace2 = findViewById(R.id.widgetLPlace2)
         widgetlocality1 = findViewById(R.id.widgetLoc1)    // locality
         widgetlocality2 = findViewById(R.id.widgetLoc2)
-        widgetdlo1 = findViewById(R.id.widgetLdlo1)        // longitude
+        widgetdlo1 = findViewById(R.id.widgetLdlo1)        // average longitude
         widgetdlo2 = findViewById(R.id.widgetLdlo2)
-        widgetdla1 = findViewById(R.id.widgetLdla1)        // latitude
+        widgetdla1 = findViewById(R.id.widgetLdla1)        // average latitude
         widgetdla2 = findViewById(R.id.widgetLdla2)
-        widgetuncert1 = findViewById(R.id.widgetLmuncert1) // uncert
+        widgetuncert1 = findViewById(R.id.widgetLmuncert1) // mean uncertainty
         widgetuncert2 = findViewById(R.id.widgetLmuncert2)
     }
 

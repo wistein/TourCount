@@ -1,16 +1,19 @@
 TourCount supporta la registrazione delle farfalle in base alla specie e con localizzazione GPS individuale.
 
 Novità della versione 3.8.5:
-- Miglioramenti al codice
-- Il servizio di localizzazione (GPS) e il servizio di indirizzi Nominatim sono stati riuniti in un’unica opzione delle impostazioni
-- Risolto: per rendere effettiva la modifica dell'opzione di impostazione “GPS con dati di località” non è più necessario riavviare l'app
-- Risolto: ora, nella pagina delle impostazioni, l'opzione “Lingua dei dati” per i file importati nel vecchio formato (DB e Specie) mostra immediatamente la lingua dei dati selezionata insieme all'icona corrispondente.
-- Alcune finestre di dialogo corredate da titoli e icone
-- Riorganizzazione della gestione delle autorizzazioni relative alla posizione e miglioramento delle relative finestre di dialogo
-- Sono state migliorate le finestre di dialogo relative alla gestione delle autorizzazioni di archiviazione
-- Informazioni sulla licenza completate
-- Testo “Aiuto” aggiornato
-- Documenti aggiornati
+- Miglioramenti al codice.
+- Il servizio di localizzazione (GPS) e il servizio di indirizzi Nominatim sono stati riuniti in un’unica opzione delle impostazioni.
+- Risolto: per rendere effettiva la modifica dell'opzione di impostazione “GPS con dati di località” non è più necessario riavviare l'app.
+- Risolto: modificando l'opzione di impostazione “Lingua dei dati” per i vecchi file importati, ora viene visualizzata immediatamente l'icona corrispondente.
+- Risolto: risultati esportati in formato CSV e XLSX.
+- Miglioramento dei risultati in formato XLSX: le tabelle relative alle specie e agli individui sono state separate in due fogli di lavoro.
+- Modificato: nella pagina di modifica del singolo record è possibile modificare manualmente il campo relativo all'altitudine della località.
+- Alcune finestre di dialogo corredate da titoli e icone.
+- Riorganizzazione della gestione delle autorizzazioni relative alla posizione e miglioramento delle relative finestre di dialogo.
+- Sono state migliorate le finestre di dialogo relative alla gestione delle autorizzazioni di archiviazione.
+- Informazioni sulla licenza completate.
+- Testo “Aiuto” aggiornato.
+- Documenti aggiornati.
 
 Caratteristiche:
 - La raccolta dei dati si basa su un soggiorno in una regione in cui sono presenti le farfalle tipiche di quella zona.

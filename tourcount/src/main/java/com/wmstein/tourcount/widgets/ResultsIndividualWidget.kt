@@ -21,7 +21,7 @@ package com.wmstein.tourcount.widgets
  * Created by wmstein on 2018-02-22.
  * Last edited in Java on 2022-03-26,
  * converted to Kotlin on 2023-07-05,
- * last edited on 2026-10-19
+ * last edited on 2026-11-21
  **************************************************************************************************/
 
 import android.annotation.SuppressLint
@@ -39,16 +39,16 @@ import java.util.Objects
 
 class ResultsIndividualWidget(context: Context, attrs: AttributeSet?) :
     RelativeLayout(context, attrs) {
-    private val txtIndLoc: TextView
-    private val txtIndSex: TextView
-    private val txtIndStad: TextView
-    private val txtIndLa: TextView
-    private val txtIndLo: TextView
-    private val txtIndHeight: TextView
-    private val txtIndTm: TextView
-    private val txtIndStat: TextView
-    val txtIndCnt: AutoFitText
-    private var phase123 = false // = butterfly ♂|♀, ♂ or ♀
+    private val txtIndLoc: TextView    // location
+    private val txtIndSex: TextView    // gender
+    private val txtIndStad: TextView   // stadium
+    private val txtIndLa: TextView     // latitude
+    private val txtIndLo: TextView     // longitude
+    private val txtIndHeight: TextView // height
+    private val txtIndTm: TextView     // time
+    private val txtIndStat: TextView   // status
+    val txtIndCnt: AutoFitText         // count
+    private var phase123 = false // is imago ♂|♀, ♂ or ♀
 
     init {
         val inflater = context.getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
@@ -76,34 +76,36 @@ class ResultsIndividualWidget(context: Context, attrs: AttributeSet?) :
 
         // Stadium
         if (individual.stadium.isNotEmpty()) {
-            txtIndStad.text = individual.stadium.substring(0, 1)
-            val sta =
-                individual.stadium.substring(0, 1) // Imago: F,B; Egg: E; Larva: R,C; Pupa: P
-            phase123 = sta == "F" || sta == "B" // true for Imago
+            // Imago: Im.; Pupa: Pu.; Larva: La.; Ovum: Ov.
+            val sta = individual.stadium.substring(0, 2) + "."
+            txtIndStad.text = sta
+            phase123 = sta == "Im." // true for Imago
         } else txtIndStad.text = "-"
 
         // Latitude
         var slen: Int
         if (individual.coord_x == 0.0) {
-            txtIndLa.text = ""
+            txtIndLa.text = "-"
         } else {
-            slen = individual.coord_x.toString().length
+            val crdx = individual.coord_x.toString()
+            slen = crdx.length
             if (slen > 8) {
-                txtIndLa.text = individual.coord_x.toString().substring(0, 8)
+                txtIndLa.text = crdx.substring(0, 8)
             } else {
-                txtIndLa.text = individual.coord_x.toString()
+                txtIndLa.text = crdx
             }
         }
 
         // Longitude
         if (individual.coord_y == 0.0) {
-            txtIndLo.text = ""
+            txtIndLo.text = "-"
         } else {
-            slen = individual.coord_y.toString().length
+            val crdy = individual.coord_y.toString()
+            slen = crdy.length
             if (slen > 8) {
-                txtIndLo.text = individual.coord_y.toString().substring(0, 8)
+                txtIndLo.text = crdy.substring(0, 8)
             } else {
-                txtIndLo.text = individual.coord_y.toString()
+                txtIndLo.text = crdy
             }
         }
 
@@ -111,11 +113,12 @@ class ResultsIndividualWidget(context: Context, attrs: AttributeSet?) :
         if (individual.coord_z == 0.0) {
             txtIndHeight.text = "-"
         } else {
-            slen = individual.coord_z.toInt().toString().length
+            val crdz = individual.coord_z.toInt().toString()
+            slen = crdz.length
             if (slen > 4) {
-                txtIndHeight.text = individual.coord_z.toInt().toString().substring(0, 4)
+                txtIndHeight.text = crdz.substring(0, 4) + " m"
             } else {
-                txtIndHeight.text = individual.coord_z.toInt().toString()
+                txtIndHeight.text = "$crdz m"
             }
         }
 

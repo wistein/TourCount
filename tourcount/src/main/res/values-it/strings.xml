@@ -18,7 +18,7 @@
 
      Italian strings
 
-     Last edited 2026-11-03
+     Last edited 2026-12-09
 ************************************************************************************************ -->
 
 <resources>
@@ -29,18 +29,18 @@
     <string name="outsideEurope">ma si trova al di fuori dell\'area faunistica europea.</string>
 
     <!-- WelcomeActivity -->
-    <string name="avCoords">Coordinate medie:</string>
+    <string name="avCoords">Coordinate Ø:</string>
     <string name="back_twice">Premere nuovamente per uscire</string>
-    <string name="bema">Nota spec.</string>
+    <string name="bema">Nota specie</string>
     <string name="bems">Nota indiv.</string>
     <string name="cancelButton">Annulla</string>
     <string name="changeLogTitle">App-Info</string>
-    <string name="cntse">Numero uova</string>
-    <string name="cntsf">Numero ♀</string>
-    <string name="cntsl">Numero bruco</string>
-    <string name="cntsm">Numero ♂</string>
-    <string name="cntsmf">Numero ♂|♀</string>
-    <string name="cntsp">Numero cris.</string>
+    <string name="cntse">Num. uova</string>
+    <string name="cntsf">Num. ♀</string>
+    <string name="cntsl">Num. bruco</string>
+    <string name="cntsm">Num. ♂</string>
+    <string name="cntsmf">Num. ♂|♀</string>
+    <string name="cntsp">Num. cris.</string>
     <string name="confirmDBImport">Vuoi davvero importare un database? I tuoi dati attuali verranno sovrascritti!\n\nAttenzione! Se si tratta di una versione precedente del file, vai poi su «Impostazioni» e verifica che sia impostata la lingua dei dati corretta.</string>
     <string name="confirmListImport">Vuoi davvero importare la lista di specie? I tuoi dati di conteggio attuali verranno cancellati! L\'operazione potrebbe richiedere più tempo in caso di elenchi di grandi dimensioni.</string>
     <string name="confirmResetDB">Vuoi davvero ripristinare il database? I tuoi dati di conteggio attuali verranno cancellati!</string>
@@ -53,7 +53,6 @@
     <string name="exportSpeciesListMenu">Esporta lista delle specie</string>
     <string name="exportXLSXMenu">Export dei risultati (xlsx)</string>
     <string name="importBasisMenu">Imposta DB di base</string>
-    <string name="importButton">Import</string>
     <string name="importDB">Il database è stato importato.</string>
     <string name="importFail">Impossibile importare il database!</string>
     <string name="importFileMenu">Import DB</string>
@@ -68,6 +67,8 @@
     <string name="resetDBMenu">Reset dati</string>
     <string name="resetFail">Impossibile ripristinare il database!</string>
     <string name="results">Risultato di TourCount</string>
+    <string name="ws1Results">Specie</string>
+    <string name="ws2Results">Individui</string>
     <string name="saveBasisDB">Esporre il database di base in \‘Documents/TourCount\‘</string>
     <string name="saveCSV">Esporre il file csv in \‘Documents/TourCount\‘</string>
     <string name="saveDB">Esporre il database interno in \‘Documents/TourCount\‘</string>
@@ -81,7 +82,7 @@
     <string name="sort_names">Specie ordinate per nome della specie</string>
     <string name="sort_time">Individui ordinati in base alla data di registrazione</string>
     <string name="sum">Totali (interni):</string>
-    <string name="sumSpec">Specie:</string>
+    <string name="sumSpec">Diversi tipi:</string>
     <string name="sum_total">Totale:</string>
     <string name="title">Registro specifico delle specie di\n\nfarfalle nei tratti di transetto</string>
     <string name="viewHelpTitle">Aiuto</string>
@@ -117,6 +118,7 @@
     <string name="speccode">Codice specie</string>
     <string name="starttm">Ora di inizio:</string>
     <string name="temperature">Temp. (°C)</string>
+    <string name="titleTourNotes">Nota sul tour:</string>
     <string name="tm">Tempo</string>
     <string name="valClouds">Controllare le nuvole!</string>
     <string name="valTemp">Temperatura irrealistica!</string>
@@ -131,13 +133,9 @@
     <string name="saveIndividualButton">Salvare</string>
     <string name="sex">Sesso</string>
     <string name="stadium">Stadio</string>
-    <string name="stadium_1">Imago</string>
-    <string name="stadium_2">Crisalide</string>
-    <string name="stadium_3">Bruco</string>
-    <string name="stadium_4">Uovo</string>
     <string name="status123">Cond. (0–6)</string>
     <string name="time">Tempo</string>
-    <string name="uncerti">Incertezza (m)</string>
+    <string name="uncerti">Raggio (m)</string>
     <string name="valState">Controllare lo stato!</string>
     <string name="xcoord">Latitudine</string>
     <string name="ycoord">Longitudine</string>
@@ -146,7 +144,6 @@
     <!-- CountingActivity -->
     <string name="action_share">Comunicare</string>
     <string name="chooserTitle">Scegli un\'app per le foto</string>
-    <string name="deleteButton">Elimina</string>
     <string name="editAddSpecTitle">Aggiungi specie</string>
     <string name="editDelSpecTitle">Elimina specie</string>
     <string name="editSectTitle">Modifica lista specie</string>
@@ -239,7 +236,7 @@
     <string name="spec_NameG">Nome comune</string>
     <string name="titleNotesSpecies">Nota sulla specie</string>
 
-    <!-- ListViewSpecies -->
+    <!-- Results -->
     <string name="dLa">Ø-Latitud.:</string>
     <string name="dLo">Ø-Longitud.:</string>
     <string name="mUncert">Deviazione:</string>
@@ -279,20 +276,13 @@
     <string name="hintTitle">Titolo</string>
     <string name="hintTourNotes">Nota tour:</string>
     <string name="no_provider">Servizio GPS non disponibile!</string>
-    <string name="not_available">Non disponibile!</string>
     <string name="ok_button">OK</string>
-    <string name="titleTourNotes">Nota sul tour:</string>
     <string name="warnCount">Sono ammessi solo valori compresi tra 1 e 999999!</string>
 
     <!-- Permissions -->
     <string name="app_settings">Impostazioni di sistema</string>
-    <string name="dialog_fine_location_denied">Non è stata concessa l\'autorizzazione alla localizzazione.\n\nLe informazioni di localizzazione basate sul GPS relative al percorso e alle singole farfalle non sono disponibili.\n\nL\'autorizzazione può essere concessa in un secondo momento tramite le impostazioni di sistema di Android.</string>
-    <string name="dialog_fine_location_message">Il riconoscimento dei tratti di transetto richiede la massima precisione possibile.</string>
+    <string name="dialog_fine_location_message">La registrazione dei singoli reperti dovrebbe avvenire indicando la posizione il più precisamente possibile.</string>
     <string name="dialog_fine_location_title">Consenti la localizzazione precisa.</string>
-    <string name="dialog_location_dropped">Hai revocato l\'autorizzazione alla localizzazione.\n\nLe informazioni sulla posizione basate sul GPS relative al percorso e alle singole farfalle non sono più disponibili.\n\nL\'autorizzazione può essere riattivata solo tramite le impostazioni di sistema di Android.</string>
-    <string name="dialog_location_dropped_title">Autorizzazione alla localizzazione revocata</string>
-    <string name="dialog_location_message">Per utilizzare le informazioni di localizzazione basate sul GPS relative al percorso e a ciascuna farfalla, è necessario concedere l\'autorizzazione alla localizzazione.\n\nSeleziona le opzioni “Consenti solo durante l\'utilizzo dell\'app” e “Usa posizione precisa”.</string>
-    <string name="dialog_location_title">Autorizza l\'uso della localizzazione</string>
 
     <string name="dialog_storage_message1">Ti preghiamo di concedere l\'autorizzazione “Accesso a tutti i file” per TourCount\n\nal fine di importare ed esportare i file di TourCount.\n\nIn caso contrario, non sarà possibile importare né esportare né database, né elenchi, né risultati.</string>
     <string name="dialog_storage_message2">Ti preghiamo di concedere l\'autorizzazione “Accesso a tutti i file” per TourCount\n\nal fine di importare ed esportare i file di TourCount.\n\nProva poi di nuovo.</string>

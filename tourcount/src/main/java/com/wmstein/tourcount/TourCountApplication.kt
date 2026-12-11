@@ -23,7 +23,7 @@ package com.wmstein.tourcount
  *
  * Adopted for TourCount by wmstein on 2016-02-18,
  * converted to Kotlin on 2024-12-09,
- * last edited on 2026-10-19.
+ * last edited on 2026-11-16.
  **************************************************************************************************/
 
 import android.app.Application
@@ -170,16 +170,16 @@ class TourCountApplication : Application() {
         var screenRatioBig = false // WelcomeActivity, CountingActivity
 
         @JvmField
-        var lat = 0.0 // set by getLatitude() in LocationService
+        var lat = 0.0 // Double set by getLatitude() in LocationService
 
         @JvmField
-        var lon = 0.0 // set by getLongitude() in LocationService
+        var lon = 0.0 // Double set by getLongitude() in LocationService
 
         @JvmField
-        var heightNN = 0.0 // set by getAltitude() in LocationService
+        var heightNN = 0.0 // Double set by getAltitude() in LocationService and EditIndividualActivity
 
         @JvmField
-        var uncertainty = 0.0 // set by getAccuracy() in LocationService
+        var uncertainty = 0.0 // Double set by getAccuracy() in LocationService
 
         @JvmField
         var tLocality = "" // set by getAddressL() in LocationService and getAddressC() in CountingActivity

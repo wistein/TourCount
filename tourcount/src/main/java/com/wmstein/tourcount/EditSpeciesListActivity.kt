@@ -190,10 +190,7 @@ class EditSpeciesListActivity : AppCompatActivity() {
 
     // Get 2 or more characters of species to select by search button
     // Parameter view is necessary for error-free function call
-    fun getEditSearchChars(view: View) {
-        if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
-            Log.i(TAG, "195, View: $view")
-
+    fun getEditSearchChars(view: View) { // view is necessary but unused here
         // Read EditText searchEdit from widget_edit_hint.xml
         val searchEdit: EditText = findViewById(R.id.searchE)
         searchEdit.findFocus()

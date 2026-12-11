@@ -19,17 +19,17 @@
      Used by ResultsSpeciesWidget.kt and ShowResultsActivity.kt.
      Shows totals of species counts.
 
-     Last edited 2026-10-19
+     Last edited 2026-11-21
 ************************************************************************************************ -->
 
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-              xmlns:tools="http://schemas.android.com/tools"
-              android:layout_width="match_parent"
-              android:layout_height="wrap_content"
-              android:baselineAligned="false"
-              android:background="@drawable/corner"
-              android:padding="3dp"
-              tools:context=".ShowResultsActivity">
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:baselineAligned="false"
+    android:background="@drawable/corner"
+    android:padding="3dp"
+    tools:context=".ShowResultsActivity">
 
     <LinearLayout
         android:layout_width="0dp"
@@ -44,8 +44,8 @@
         <View
             android:layout_width="match_parent"
             android:layout_height="2dp"
-            android:layout_marginBottom="10dp"
             android:paddingTop="2dp"
+            android:layout_marginBottom="10dp"
             android:background="@color/BrightGray"/>
 
         <LinearLayout
@@ -81,13 +81,12 @@
                 android:textColor="#FFFFFF"
                 android:textStyle="bold"
                 android:textSize="18sp"/>
-
         </LinearLayout>
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="5dp"
+            android:layout_marginBottom="0dp"
             android:orientation="horizontal">
 
             <TextView
@@ -121,17 +120,7 @@
                 android:textColor="#FFFFFF"
                 android:textStyle="bold"
                 android:textSize="18sp"/>
-
         </LinearLayout>
-
-        <!-- Line -->
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="2dp"
-            android:paddingTop="2dp"
-            android:layout_marginTop="5dp"
-            android:layout_marginBottom="10dp"
-            android:background="@color/BrightGray"/>
 
     </LinearLayout>
 </LinearLayout>

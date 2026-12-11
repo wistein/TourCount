@@ -18,7 +18,7 @@
 
      Spanish strings
 
-     Last edited 2026-11-03
+     Last edited 2026-12-09
 ************************************************************************************************ -->
 
 <resources>
@@ -29,7 +29,7 @@
     <string name="outsideEurope">pero se encuentra fuera del área de distribución de la fauna europea.</string>
 
     <!-- WelcomeActivity -->
-    <string name="avCoords">Coordenadas medias:</string>
+    <string name="avCoords">Coordenadas de Ø:</string>
     <string name="back_twice">Vuelve a pulsar para salir</string>
     <string name="bema">Nota de la especie</string>
     <string name="bems">Nota al individuo</string>
@@ -53,7 +53,6 @@
     <string name="exportSpeciesListMenu">Exportar lista de especies</string>
     <string name="exportXLSXMenu">Exportar los resultados (xlsx)</string>
     <string name="importBasisMenu">Importar BD básica</string>
-    <string name="importButton">Importar</string>
     <string name="importDB">La base de datos se ha importado.</string>
     <string name="importFail">¡No se ha podido importar la base de datos!</string>
     <string name="importFileMenu">Importar BD</string>
@@ -68,6 +67,8 @@
     <string name="resetDBMenu">Restablecer datos</string>
     <string name="resetFail">¡No se ha podido restablecer la base de datos!</string>
     <string name="results">Resultado de TourCount</string>
+    <string name="ws1Results">Especies</string>
+    <string name="ws2Results">Individuos</string>
     <string name="saveBasisDB">Exportar la BD básica a Documents/TourCount</string>
     <string name="saveCSV">Exportar el fichero CSV a Documentos/TourCount</string>
     <string name="saveDB">Exportar la BD interna a Documents/TourCount</string>
@@ -81,7 +82,7 @@
     <string name="sort_names">Especies ordenadas por nombre de especie</string>
     <string name="sort_time">Individuos ordenados por fecha de registro</string>
     <string name="sum">Totales:</string>
-    <string name="sumSpec">Núm. de especies:</string>
+    <string name="sumSpec">Varios tipos:</string>
     <string name="sum_total">Total:</string>
     <string name="title">Registro específico de\n\nmariposas sobre la marcha</string>
     <string name="viewHelpTitle">Ayuda</string>
@@ -117,6 +118,7 @@
     <string name="speccode">Código</string>
     <string name="starttm">Hora de:</string>
     <string name="temperature">Temp. (°C)</string>
+    <string name="titleTourNotes">Nota del tour:</string>
     <string name="tm">Hora</string>
     <string name="valClouds">¡Comprueba las nubes!</string>
     <string name="valTemp">¡Una temperatura irreal!</string>
@@ -131,13 +133,9 @@
     <string name="saveIndividualButton">Guardar</string>
     <string name="sex">Género</string>
     <string name="stadium">Estadio</string>
-    <string name="stadium_1">Mariposa</string>
-    <string name="stadium_2">Crisálida</string>
-    <string name="stadium_3">Oruga</string>
-    <string name="stadium_4">Huevo</string>
     <string name="status123">Estado (0–6)</string>
     <string name="time">Hora</string>
-    <string name="uncerti">Inseguridad (m)</string>
+    <string name="uncerti">Radio (m)</string>
     <string name="valState">¡Comprueba el estado!</string>
     <string name="xcoord">Latitud</string>
     <string name="ycoord">Longitud</string>
@@ -146,7 +144,6 @@
     <!-- CountingActivity -->
     <string name="action_share">Comunicar</string>
     <string name="chooserTitle">Elige una app de fotos</string>
-    <string name="deleteButton">Eliminar</string>
     <string name="editAddSpecTitle">Añadir especies</string>
     <string name="editDelSpecTitle">Eliminar tipos</string>
     <string name="editSectTitle">Editar lista</string>
@@ -238,7 +235,7 @@
     <string name="spec_NameG">Nombre común</string>
     <string name="titleNotesSpecies">Notas de especie</string>
 
-    <!-- ListViewSpecies -->
+    <!-- Results -->
     <string name="dLa">Ø-Latitud:</string>
     <string name="dLo">Ø-Longitud:</string>
     <string name="mUncert">Desviación:</string>
@@ -249,9 +246,9 @@
     <string name="txtLat">La.:</string>
     <string name="txtLon">Lo.:</string>
     <string name="txtSpecies">Diferentes especies contadas: </string>
-    <string name="txtSt">Estadio:</string>
-    <string name="txtSte">Estado:</string>
-    <string name="txtSx">Género:</string>
+    <string name="txtSt">Fase:</string>
+    <string name="txtSte">Cond.:</string>
+    <string name="txtSx">Sexo:</string>
     <string name="txt_e">Huevo</string>
     <string name="txt_f">♀</string>
     <string name="txt_l">Oruga</string>
@@ -278,20 +275,13 @@
     <string name="hintTitle">Título:</string>
     <string name="hintTourNotes">Nota del tour:</string>
     <string name="no_provider">¡No hay ningún proveedor de servicios disponible!</string>
-    <string name="not_available">¡No está disponible!</string>
     <string name="ok_button">OK</string>
-    <string name="titleTourNotes">Nota de la excursión:</string>
     <string name="warnCount">¡Solo se permiten valores entre 1 y 999999!</string>
 
     <!-- Permissions -->
     <string name="app_settings">Configuración del sistema</string>
-    <string name="dialog_fine_location_denied">No has concedido el permiso de ubicación.\n\nNo se dispone de información de ubicación basada en GPS para el recorrido ni para las mariposas individuales.\n\nEl permiso se puede conceder más adelante a través de los ajustes del sistema de Android.</string>
-    <string name="dialog_fine_location_message">El registro de las mariposas debe realizarse indicando la ubicación con la mayor precisión posible.</string>
+    <string name="dialog_fine_location_message">El registro de los hallazgos aislados debe realizarse indicando la ubicación con la mayor precisión posible.</string>
     <string name="dialog_fine_location_title">Permite que se registre tu ubicación exacta.</string>
-    <string name="dialog_location_dropped">Has revocado el permiso de ubicación.\n\nYa no está disponible la información de ubicación basada en GPS para el recorrido y las mariposas individuales.\n\nEl permiso solo se puede volver a activar a través de los ajustes del sistema de Android.</string>
-    <string name="dialog_location_dropped_title">Permiso de ubicación revocado</string>
-    <string name="dialog_location_message">Para utilizar la información de ubicación basada en GPS para el recorrido y cada mariposa, debes conceder permiso de ubicación.\n\nSelecciona las opciones «Permitir solo mientras se utiliza la aplicación» y «Usar ubicación precisa».</string>
-    <string name="dialog_location_title">Permitir el uso de la ubicación</string>
 
     <string name="dialog_storage_message1">Por favor, concede el permiso «Acceso a todos los archivos» a TourCount\n\npara poder importar y exportar archivos de TourCount.\n\nDe lo contrario, no se podrán importar ni exportar bases de datos, listas ni resultados.</string>
     <string name="dialog_storage_message2">Por favor, concede el permiso «Acceso a todos los archivos» a TourCount\n\npara poder importar y exportar archivos de TourCount.\n\nDespués, vuelve a intentarlo.</string>

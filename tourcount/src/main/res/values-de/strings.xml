@@ -18,7 +18,7 @@
 
      German strings
 
-     Last edited 2026-11-03
+     Last edited 2026-12-09
 ************************************************************************************************ -->
 
 <resources>
@@ -29,18 +29,18 @@
     <string name="outsideEurope">ist aber außerhalb des europäischen Faunengebiets.</string>
 
     <!-- WelcomeActivity -->
-    <string name="avCoords">Mittlere Koordinaten:</string>
+    <string name="avCoords">Ø-Koordinaten:</string>
     <string name="back_twice">Zum Beenden erneut drücken</string>
-    <string name="bema">Bem. zur Art</string>
+    <string name="bema">Bemerkung zur Art</string>
     <string name="bems">Bem. zum Ind.</string>
     <string name="cancelButton">Abbrechen</string>
     <string name="changeLogTitle">App-Info</string>
-    <string name="cntse">Anzahl Ei</string>
-    <string name="cntsf">Anzahl ♀</string>
-    <string name="cntsl">Anzahl Ra.</string>
-    <string name="cntsm">Anzahl ♂</string>
-    <string name="cntsmf">Anzahl ♂|♀</string>
-    <string name="cntsp">Anzahl Pu.</string>
+    <string name="cntse">Anz. Ei.</string>
+    <string name="cntsf">Anz. ♀</string>
+    <string name="cntsl">Anz. La.</string>
+    <string name="cntsm">Anz. ♂</string>
+    <string name="cntsmf">Anz. ♂|♀</string>
+    <string name="cntsp">Anz. Pu.</string>
     <string name="confirmDBImport">Wollen Sie wirklich eine DB importieren? Deine aktuellen Daten werden überschrieben!\nAchtung! Bitte anschließend unter „Einstellungen“ überprüfen, ob die Datensprache eingestellt ist.</string>
     <string name="confirmListImport">Wollen Sie wirklich die Speziesliste importieren? Deine aktuellen Zähldaten werden gelöscht!</string>
     <string name="confirmResetDB">Wollen Sie wirklich die Datenbank zurücksetzen? Deine aktuellen Zähldaten werden gelöscht!</string>
@@ -53,7 +53,6 @@
     <string name="exportSpeciesListMenu">Export Speziesliste</string>
     <string name="exportXLSXMenu">Export d. Ergebnisse (xlsx)</string>
     <string name="importBasisMenu">Import Basis-DB</string>
-    <string name="importButton">Import</string>
     <string name="importDB">Die Datenbank wurde importiert.</string>
     <string name="importFail">Die Datenbank konnte nicht importiert werden!</string>
     <string name="importFileMenu">Import DB</string>
@@ -68,6 +67,8 @@
     <string name="resetDBMenu">Reset Daten</string>
     <string name="resetFail">Die Datenbank konnte nicht zurückgesetzt werden!</string>
     <string name="results">TourCount-Ergebnis</string>
+    <string name="ws1Results">Arten</string>
+    <string name="ws2Results">Individuen</string>
     <string name="saveBasisDB">Export der Basis-DB nach \'Documents/TourCount\'</string>
     <string name="saveCSV">Export der CSV-Datei nach \'Documents/TourCount\'</string>
     <string name="saveDB">Export der internen DB nach \'Documents/TourCount\'</string>
@@ -81,7 +82,7 @@
     <string name="sort_names">Spezies sortiert nach Spezies-Namen</string>
     <string name="sort_time">Individuen sortiert nach Erfassungszeitpunkt</string>
     <string name="sum">Summen:</string>
-    <string name="sumSpec">Anzahl Arten:</string>
+    <string name="sumSpec">Versch. Arten:</string>
     <string name="sum_total">Insgesamt:</string>
     <string name="title">Artspezifische Erfassung von\n\nSchmetterlingen unterwegs</string>
     <string name="viewHelpTitle">Hilfe</string>
@@ -117,12 +118,13 @@
     <string name="speccode">Spez.-Code</string>
     <string name="starttm">Zeit von:</string>
     <string name="temperature">Temp. (°C)</string>
+    <string name="titleTourNotes">Bemerkung zur Tour:</string>
     <string name="tm">Zeit</string>
     <string name="valClouds">Wolken überprüfen!</string>
     <string name="valTemp">Unrealistische Temperatur!</string>
     <string name="valWind">Wind überprüfen!</string>
     <string name="wind">Wind (0–4)</string>
-    <string name="zlNotes">Bem. zur Tour</string>
+    <string name="zlNotes">Bemerkung zur Tour</string>
 
     <!-- EditIndividualActivity -->
     <string name="count1">Anz.</string>
@@ -131,13 +133,9 @@
     <string name="saveIndividualButton">Speichern</string>
     <string name="sex">Geschlecht</string>
     <string name="stadium">Stadium</string>
-    <string name="stadium_1">Imago</string>
-    <string name="stadium_2">Puppe</string>
-    <string name="stadium_3">Raupe</string>
-    <string name="stadium_4">Ei</string>
     <string name="status123">Zust. (0–6)</string>
     <string name="time">Zeit</string>
-    <string name="uncerti">Unsicherheit (m)</string>
+    <string name="uncerti">Radius (m)</string>
     <string name="valState">Zustand überprüfen!</string>
     <string name="xcoord">Breitengrad</string>
     <string name="ycoord">Längengrad</string>
@@ -146,7 +144,6 @@
     <!-- CountingActivity -->
     <string name="action_share">Mitteilen</string>
     <string name="chooserTitle">Wähle eine Foto-App</string>
-    <string name="deleteButton">Löschen</string>
     <string name="editAddSpecTitle">Arten hinzufügen</string>
     <string name="editDelSpecTitle">Arten löschen</string>
     <string name="editSectTitle">Liste bearbeiten</string>
@@ -238,7 +235,7 @@
     <string name="spec_NameG">Lokaler Name</string>
     <string name="titleNotesSpecies">Bemerkung zur Art</string>
 
-    <!-- ListViewSpecies -->
+    <!-- Results -->
     <string name="dLa">Ø-Breitengr.:</string>
     <string name="dLo">Ø-Längengr.:</string>
     <string name="mUncert">Abweichung:</string>
@@ -278,20 +275,13 @@
     <string name="hintTitle">Titel:</string>
     <string name="hintTourNotes">Tour-Bem.:</string>
     <string name="no_provider">Kein Service-Provider verfügbar!</string>
-    <string name="not_available">Nicht verfügbar!</string>
     <string name="ok_button">OK</string>
-    <string name="titleTourNotes">Bemerkung zur Tour:</string>
     <string name="warnCount">Nur Werte zwischen 1 … 999999 erlaubt!</string>
 
     <!-- Permissions -->
     <string name="app_settings">System-Einstellungen</string>
-    <string name="dialog_fine_location_denied">Sie haben die Standortberechtigung nicht erteilt.\n\nStandortdaten von Tour und Schmetterlingen können nun nicht per GPS gewonnen werden.\n\nDie Berechtigung kann ggf. später über die Android-System-Einstellungen erteilt werden.</string>
-    <string name="dialog_fine_location_message">Die Registrierung der Schmetterlinge sollte mit möglichst genauem Standort erfolgen.</string>
+    <string name="dialog_fine_location_message">Die Registrierung der Einzelfunde sollte mit möglichst genauem Standort erfolgen.</string>
     <string name="dialog_fine_location_title">Erlaube den genauen Standort zu erfassen.</string>
-    <string name="dialog_location_dropped">Sie haben die Standortberechtigung entzogen.\n\nStandortdaten von Tour und Schmetterlingen können nun nicht mehr per GPS gewonnen werden.\n\nDie Berechtigung kann nur wieder über die Android-System-Einstellungen erteilt werden.</string>
-    <string name="dialog_location_dropped_title">Standortberechtigung entzogen</string>
-    <string name="dialog_location_message">Um GPS-basierte Standortdaten für eine Tour und jeden einzelnen Schmetterling zu erhalten, müssen Sie die Standortberechtigung erteilen.\n\nBitte wählen Sie die Optionen „Zugriff nur während der Nutzung der App zulassen“ und „Genauen Standort verwenden“.</string>
-    <string name="dialog_location_title">Bitte Standort-Berechtigung zulassen</string>
 
     <string name="dialog_storage_message1">Bitte erteile TourCount die Berechtigung \'Zugriff auf alle Dateien\'\n\nzwecks Im- und Export von TourCount-Dateien.\n\nAnsonsten können weder Datenbanken, Listen noch Ergebnisse im- oder exportiert werden.</string>
     <string name="dialog_storage_message2">Bitte erteile TourCount die Berechtigung \'Zugriff auf alle Dateien\'\n\nzwecks Im- und Export von TourCount-Dateien.\n\nVersuche es danach erneut.</string>

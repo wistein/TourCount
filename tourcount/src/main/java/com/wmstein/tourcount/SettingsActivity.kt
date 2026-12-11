@@ -24,7 +24,7 @@ package com.wmstein.tourcount
  * Adapted for TourCount by wmstein on 2016-05-15,
  * last edited in Java on 2023-06-09
  * converted to Kotlin on 2023-07-09
- * last edited on 2026-10-19
+ * last edited on 2026-11-21
  **************************************************************************************************/
 
 import android.annotation.SuppressLint
@@ -50,6 +50,9 @@ import com.wmstein.tourcount.TourCountApplication.Companion.getPrefs
 import com.wmstein.tourcount.database.Head
 import com.wmstein.tourcount.database.HeadDataSource
 import androidx.core.content.edit
+import com.wmstein.tourcount.TourCountApplication.Companion.heightNN
+import com.wmstein.tourcount.TourCountApplication.Companion.lat
+import com.wmstein.tourcount.TourCountApplication.Companion.lon
 
 class SettingsActivity : AppCompatActivity(), SharedPreferences.OnSharedPreferenceChangeListener {
     private var prefs = getPrefs()
@@ -65,7 +68,7 @@ class SettingsActivity : AppCompatActivity(), SharedPreferences.OnSharedPreferen
         super.onCreate(savedInstanceState)
 
         if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
-            Log.i(TAG, "68, onCreate")
+            Log.i(TAG, "71, onCreate")
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM) // SDK 35+
         {
@@ -129,7 +132,7 @@ class SettingsActivity : AppCompatActivity(), SharedPreferences.OnSharedPreferen
             // Start/stop location and address services when activated/deactivated
             val gpsPref = prefs.getBoolean("pref_gps", false)
             if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
-                Log.i(TAG, "132, onSharedPreferenceChanged, gpsPref: $gpsPref")
+                Log.i(TAG, "135, onSharedPreferenceChanged, gpsPref: $gpsPref")
 
             locationService = LocationService(applicationContext)
             locIntent = Intent(applicationContext, LocationService::class.java)
@@ -151,7 +154,6 @@ class SettingsActivity : AppCompatActivity(), SharedPreferences.OnSharedPreferen
                 // Stop address and location services
                 if (addrRequestService != null) {
                     addrRequestService!!.releaseSoundA()
-                    addrRequestService!!.stopTimerTask()
                     addrRequestService!!.stopAddrService()
                     stopService(addrIntent)
                     addrServiceOn = false
@@ -162,6 +164,9 @@ class SettingsActivity : AppCompatActivity(), SharedPreferences.OnSharedPreferen
                     locationService!!.stopListener()
                     stopService(locIntent)
                     locationService = null
+                    lat = 0.0
+                    lon = 0.0
+                    heightNN = 0.0
                 }
             }
         }
@@ -171,7 +176,7 @@ class SettingsActivity : AppCompatActivity(), SharedPreferences.OnSharedPreferen
         super.onPause()
 
         if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
-            Log.i(TAG, "174, onPause")
+            Log.i(TAG, "179, onPause")
 
         prefs = getPrefs()
         prefs.edit(commit = true) {

@@ -181,10 +181,7 @@ class DelSpeciesActivity : AppCompatActivity() {
 
     // Get 2 or more characters of species to select by search button
     // Parameter view is necessary for error-free function call
-    fun getDelSearchChars(view: View) {
-        if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
-            Log.i(TAG, "186, View: $view")
-
+    fun getDelSearchChars(view: View) { // view is necessary but unused here
         // Read EditText searchDel from widget_del_hint.xml
         val searchDel: EditText = findViewById(R.id.searchD)
         searchDel.findFocus()

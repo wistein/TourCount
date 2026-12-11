@@ -31,7 +31,7 @@ package com.wmstein.tourcount
  * Adopted, modified and enhanced for TourCount by wmstein since 2016-04-18,
  * last edited in Java on 2026-06-08,
  * converted to Kotlin on 2026-07-17,
- * last edited on 2026-10-19
+ * last edited on 2026-11-23
  **************************************************************************************************/
 
 import android.annotation.SuppressLint
@@ -251,7 +251,7 @@ class CountingActivity : AppCompatActivity(), OnSharedPreferenceChangeListener, 
 
     val navBarMode: Int
         get() {
-            val resources = this.getResources()
+            val resources = this.resources
 
             @SuppressLint("DiscouragedApi") val resourceId = resources.getIdentifier(
                 "config_navBarInteractionMode",
@@ -359,13 +359,13 @@ class CountingActivity : AppCompatActivity(), OnSharedPreferenceChangeListener, 
 
         var rName: String
         var resId: Int
-        val resId0 = getResources().getIdentifier(
+        val resId0 = resources.getIdentifier(
             "p00000", "drawable",this.packageName)
 
         val imageArray = arrayOfNulls<Int>(codeArray.size)
         for ((iPic, code) in codeArray.withIndex()) {
             rName = "p$code"
-            resId = getResources().getIdentifier(
+            resId = resources.getIdentifier(
                 rName, "drawable",
                 this.packageName
             )
@@ -525,9 +525,9 @@ class CountingActivity : AppCompatActivity(), OnSharedPreferenceChangeListener, 
                 )
 
                 // Select from available camera apps
-                val isIntentSafe = !activities.isEmpty()
+                val isIntentSafe = activities.isNotEmpty()
                 if (isIntentSafe) {
-                    val title = getResources().getString(R.string.chooserTitle)
+                    val title = resources.getString(R.string.chooserTitle)
                     val chooser = Intent.createChooser(camIntent, title)
                     if (camIntent.resolveActivity(getPackageManager()) != null) {
                         try {
@@ -555,7 +555,7 @@ class CountingActivity : AppCompatActivity(), OnSharedPreferenceChangeListener, 
                 sendIntent.putExtra(Intent.EXTRA_TITLE, "Message of TourCount")
                 sendIntent.putExtra(Intent.EXTRA_TEXT, section!!.name + ": ")
                 sendIntent.type = "text/plain"
-                startActivity(Intent.createChooser(sendIntent, getResources().getText(R.string.send_to)))
+                startActivity(Intent.createChooser(sendIntent, resources.getText(R.string.send_to)))
                 return true
             }
 
@@ -565,10 +565,7 @@ class CountingActivity : AppCompatActivity(), OnSharedPreferenceChangeListener, 
     // End of onOptionsItemSelected()
 
     // Edit species notes by EditSpeciesNotesActivity by button in widget_counting_species_notes.xml
-    fun editSpeciesNotes(view: View?) {
-        if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
-            Log.i(TAG, "570, View: $view")
-
+    fun editSpeciesNotes(view: View?) { // view is necessary but unused here
         disableProximitySensor()
 
         val intent = Intent(this@CountingActivity, EditSpeciesNotesActivity::class.java)
@@ -577,10 +574,7 @@ class CountingActivity : AppCompatActivity(), OnSharedPreferenceChangeListener, 
     }
 
     // Edit tour notes by EditTourNotesActivity by button in widget_counting_tour_notes.xml
-    fun editTourNotes(view: View?) {
-        if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
-            Log.i(TAG, "582, View: $view")
-
+    fun editTourNotes(view: View?) { // view is necessary but unused here
         disableProximitySensor()
 
         val intent = Intent(this@CountingActivity, EditTourNotesActivity::class.java)
@@ -596,7 +590,7 @@ class CountingActivity : AppCompatActivity(), OnSharedPreferenceChangeListener, 
         super.onPause()
 
         if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
-            Log.i(TAG, "599, onPause")
+            Log.i(TAG, "593, onPause")
 
         disableProximitySensor()
 
@@ -624,7 +618,7 @@ class CountingActivity : AppCompatActivity(), OnSharedPreferenceChangeListener, 
         super.onStop()
 
         if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
-            Log.i(TAG, "627, onStop")
+            Log.i(TAG, "621, onStop")
 
         countScreen!!.invalidate()
 
@@ -639,7 +633,7 @@ class CountingActivity : AppCompatActivity(), OnSharedPreferenceChangeListener, 
         super.onDestroy()
 
         if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
-            Log.i(TAG, "642, onDestroy")
+            Log.i(TAG, "636, onDestroy")
     }
 
     // Spinner listener
@@ -665,13 +659,13 @@ class CountingActivity : AppCompatActivity(), OnSharedPreferenceChangeListener, 
                     count = countDataSource!!.getCountById(iid)
                     countingScreen(count!!)
                     if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
-                        Log.i(TAG, ("668, SpinnerListener, count id: " + count!!.id
+                        Log.i(TAG, ("662, SpinnerListener, count id: " + count!!.id
                                 + ", code: " + count!!.code + ", name: " + count!!.name))
                 } catch (e: Exception) {
                     // Exception may occur when permissions are changed while activity is paused
                     //  or when spinner is rapidly repeatedly pressed
                     if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
-                        Log.e(TAG,"674, SpinnerListener: $e"
+                        Log.e(TAG,"668, SpinnerListener: $e"
                     )
                 }
             }
@@ -741,7 +735,7 @@ class CountingActivity : AppCompatActivity(), OnSharedPreferenceChangeListener, 
     fun countUpf1i(view: View) {
         val tempCountId = view.tag.toString().toInt()
         if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
-            Log.i(TAG, "744, countUpf1i, count Id: $tempCountId")
+            Log.i(TAG, "738, countUpf1i, countId: $tempCountId")
 
         // iAtt used by EditIndividualActivity to decide where to store bulk count value
         val iAtt = 1 // 1 f1i, 2 f2i, 3 f3i, 4 pi, 5 li, 6 ei
