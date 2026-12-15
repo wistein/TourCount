@@ -18,7 +18,7 @@
 
      German strings
 
-     Last edited 2026-12-09
+     Last edited 2026-12-15
 ************************************************************************************************ -->
 
 <resources>
@@ -78,9 +78,9 @@
     <string name="saveList">Export der Speziesliste.</string>
     <string name="saveXLSX">Export der XLSX-Datei nach \'Documents/TourCount\'</string>
     <string name="showResultsButton">Ergebnis anzeigen</string>
-    <string name="sort_codes">Spezies sortiert nach Spezies-Codes</string>
-    <string name="sort_names">Spezies sortiert nach Spezies-Namen</string>
-    <string name="sort_time">Individuen sortiert nach Erfassungszeitpunkt</string>
+    <string name="sort_codes">Sortiert nach Spezies-Codes</string>
+    <string name="sort_names">Sortiert nach Spezies-Namen</string>
+    <string name="sort_time">Sortiert nach Erfassungszeitpunkt</string>
     <string name="sum">Summen:</string>
     <string name="sumSpec">Versch. Arten:</string>
     <string name="sum_total">Insgesamt:</string>
@@ -130,12 +130,13 @@
     <string name="count1">Anz.</string>
     <string name="locality">Lokalität</string>
     <string name="note">Bemerkung zum Individuum</string>
+    <string name="radius">Radius (m)</string>
     <string name="saveIndividualButton">Speichern</string>
     <string name="sex">Geschlecht</string>
     <string name="stadium">Stadium</string>
     <string name="status123">Zust. (0–6)</string>
     <string name="time">Zeit</string>
-    <string name="uncerti">Radius (m)</string>
+    <string name="uncerti">Unsich. (m)</string>
     <string name="valState">Zustand überprüfen!</string>
     <string name="xcoord">Breitengrad</string>
     <string name="ycoord">Längengrad</string>
@@ -163,19 +164,16 @@
     <string name="orCode"> oder Code</string>
     <string name="presentSpecs">Arten der Zählliste:</string>
     <string name="savedChange">Änderungen wurden gespeichert</string>
-    <string name="spname">Name</string>
     <string name="titleEdit">Tour-Name:</string>
     <string name="titleHint">Tour-Bezeichnung hier einfügen&#8230;</string>
     <string name="titleHintShort">Hier einfügen&#8230;</string>
 
     <!-- DelSpeciesActivity -->
     <string name="delTitle">Arten entfernen</string>
-    <string name="labelDelSpecButton">Arten entfernen</string>
 
     <!-- AddSpeciesActivity -->
     <string name="addTitle">Arten hinzufügen</string>
     <string name="hintSearch">Such-String</string>
-    <string name="labelAddSpecButton">Arten hinzufügen</string>
     <string name="searchCharsL">Bitte >1 Buchst.</string>
     <string name="specsCommonLang">Achtung, altes DB- oder Artenlistenformat! Zur korrekten Verwendung von lokalen Namen muss die Sprache der Daten unter "Einstellungen" gewählt werden.</string>
     <string name="specsToAdd">Weitere Arten:</string>
@@ -261,7 +259,6 @@
 
     <!-- other stuff -->
     <string name="charZero">0</string>
-    <string name="countCodeHint">Code</string>
     <string name="countImagofHint">Imago ♀</string>
     <string name="countImagomHint">Imago ♂</string>
     <string name="countImagomfHint">Imago ♂|♀</string>

@@ -31,7 +31,7 @@ package com.wmstein.tourcount
  * Changes and additions for TourCount by wmstein since 2016-04-18,
  * last edited in Java on 2026-07-18,
  * converted to Kotlin on 2026-07-19,
- * last edited on 2026-12-11.
+ * last edited on 2026-12-15.
  **************************************************************************************************/
 
 import android.Manifest
@@ -2101,6 +2101,9 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
                     fromHtml("<font color='red'><b>$mesg</b></font>"),
                     Toast.LENGTH_LONG
                 ).show()
+
+                if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
+                    Log.e(TAG, "2106, csv write external failed")
             }
         }
     }
@@ -2226,10 +2229,14 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
 
         val lo: Double
         val la: Double
+        val he: Double
+
         var loMin = 0.0
         var loMax = 0.0
         var laMin = 0.0
         var laMax = 0.0
+        var heMin = 0.0
+        var heMax = 0.0
         var uc: Double
         var uncer1 = 0.0
 
@@ -2387,6 +2394,7 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
             while (curXLSXInd.moveToNext()) {
                 longi = curXLSXInd.getDouble(4)
                 lati = curXLSXInd.getDouble(3)
+                heigh = round(curXLSXInd.getDouble(5))
                 uncer = round(curXLSXInd.getDouble(6))
 
                 if (longi != 0.0) {
@@ -2395,6 +2403,8 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
                         loMax = longi
                         laMin = lati
                         laMax = lati
+                        heMin = heigh
+                        heMax = heigh
                         uncer1 = uncer
                         frst = 1 // Just 1 with coordinates
                     } else {
@@ -2402,6 +2412,8 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
                         loMax = max(loMax, longi)
                         laMin = min(laMin, lati)
                         laMax = max(laMax, lati)
+                        heMin = min(heMin, heigh)
+                        heMax = max(heMax,heigh)
                         uncer1 = max(uncer1, uncer)
                     }
                 }
@@ -2410,6 +2422,7 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
 
             lo = (loMax + loMin) / 2 // average longitude
             la = (laMax + laMin) / 2 // average latitude
+            he = (heMax + heMin) / 2 // average height
 
             // Simple distance calculation between 2 coordinates within the temperate zone in meters (Pythagoras):
             //   uc = (((loMax-loMin)*71500)² + ((laMax-laMin)*111300)²)½
@@ -2435,79 +2448,88 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
             } else
                 "-"
 
+            heightStr = if (he != 0.0) {
+                he.roundToInt().toString() // height
+            } else {
+                "-"
+            }
+
             // *********************************
             // Creating the species counts table
+            // Column 1 (Time) width = 6 chars
+            ws1.width(1, 7.0)
+
             // Row 0,1 merged and in yellow:
             // Main headline with section name, inspector name, date and individual sorting mode
             ws1.value(0, 0, "$sectName, " + getString(R.string.ws1Results))
-            ws1.value(0, 4, getString(R.string.inspector) + ": $inspecName")
-            ws1.value(0, 8, date)
-            ws1.value(0, 9, sortMode)
+            ws1.value(0, 5, getString(R.string.inspector) + ": $inspecName")
+            ws1.value(0, 9, date)
+            ws1.value(0, 10, sortMode)
 
             ws1.style(0, 0).fontName("Arial").fontSize(14).verticalAlignment("center").bold().set()
-            ws1.style(0, 4).fontName("Arial").fontSize(11).verticalAlignment("center").bold().set()
-            ws1.style(0, 8).fontName("Arial").fontSize(11).verticalAlignment("center").bold().set()
-            ws1.style(0, 9).fontName("Arial").fontSize(10).verticalAlignment("bottom")
+            ws1.style(0, 5).fontName("Arial").fontSize(11).verticalAlignment("center").bold().set()
+            ws1.style(0, 9).fontName("Arial").fontSize(11).verticalAlignment("center").bold().set()
+            ws1.style(0, 10).fontName("Arial").fontSize(10).verticalAlignment("bottom")
                 .horizontalAlignment("right").set()
-            ws1.range(0, 0, 1, 3).merge()
-            ws1.range(0, 4, 1, 7).merge()
-            ws1.range(0, 8, 1,8).merge()
-            ws1.range(0, 9, 1, 11).merge()
-            ws1.range(0, 0, 1, 11).style().fillColor("ffff60").set() // yellow
+            ws1.range(0, 0, 1, 4).merge()
+            ws1.range(0, 5, 1, 8).merge()
+            ws1.range(0, 9, 1,9).merge()
+            ws1.range(0, 10, 1, 12).merge()
+            ws1.range(0, 0, 1, 12).style().fillColor("ffff60").set() // yellow
             // End of main headline
 
             // Row 2: Blank line
-            ws1.range(2, 0, 2, 11).merge()
+            ws1.range(2, 0, 2, 12).merge()
 
             // ****************************************************
             // Row 3: 1. Metadata headline for locality information
             ws1.value(3, 0, getString(R.string.country))
-            ws1.value(3, 1, getString(R.string.bstate))
-            ws1.value(3, 3, getString(R.string.plz))
-            ws1.value(3, 4, getString(R.string.city))
-            ws1.value(3, 7, getString(R.string.place))
-            ws1.value(3, 10, getString(R.string.slocality))
+            ws1.value(3, 2, getString(R.string.bstate))
+            ws1.value(3, 4, getString(R.string.plz))
+            ws1.value(3, 5, getString(R.string.city))
+            ws1.value(3, 8, getString(R.string.place))
+            ws1.value(3, 11, getString(R.string.slocality))
 
-            ws1.range(3, 0, 3, 11).style()
-                .fillColor("D9FDD9").borderStyle(BorderSide.BOTTOM, "thin")
+            ws1.range(3, 0, 3, 12).style()
+                .fillColor("D9FDD9").borderStyle(BorderSide.BOTTOM, "medium")
                 .fontName("Arial").fontSize(11).bold().set()
-            ws1.range(3, 1, 3, 2).merge()
-            ws1.style(3, 1).borderStyle(BorderSide.LEFT, "thin")
-                .borderStyle(BorderSide.BOTTOM, "thin").set()
-            ws1.style(3, 3).borderStyle(BorderSide.LEFT, "thin")
-                .borderStyle(BorderSide.BOTTOM, "thin").set()
-            ws1.range(3, 4, 3, 6).merge()
-            ws1.style(3, 4).borderStyle(BorderSide.LEFT, "thin")
-                .borderStyle(BorderSide.BOTTOM, "thin").set()
-            ws1.range(3, 7, 3, 9).merge()
-            ws1.style(3, 7).borderStyle(BorderSide.LEFT, "thin")
-                .borderStyle(BorderSide.BOTTOM, "thin").set()
-            ws1.range(3, 10, 3, 11).merge()
-            ws1.style(3, 10).borderStyle(BorderSide.LEFT, "thin")
-                .borderStyle(BorderSide.BOTTOM, "thin").set()
+            ws1.range(3, 2, 3, 3).merge()
+            ws1.style(3, 2).borderStyle(BorderSide.LEFT, "medium")
+                .borderStyle(BorderSide.BOTTOM, "medium").set()
+            ws1.style(3, 4).borderStyle(BorderSide.LEFT, "medium")
+                .borderStyle(BorderSide.BOTTOM, "medium").set()
+            ws1.range(3, 5, 3, 7).merge()
+            ws1.style(3, 5).borderStyle(BorderSide.LEFT, "medium")
+                .borderStyle(BorderSide.BOTTOM, "medium").set()
+            ws1.range(3, 8, 3, 10).merge()
+            ws1.style(3, 8).borderStyle(BorderSide.LEFT, "medium")
+                .borderStyle(BorderSide.BOTTOM, "medium").set()
+            ws1.range(3, 11, 3, 12).merge()
+            ws1.style(3, 11).borderStyle(BorderSide.LEFT, "medium")
+                .borderStyle(BorderSide.BOTTOM, "medium").set()
 
             // Row 4: Set locality data line with data of 1. location
             ws1.value(4, 0, country)
-            ws1.value(4, 1, bState)
-            ws1.value(4, 3, plz)
-            ws1.value(4, 4, city)
-            ws1.value(4, 7, place)
-            ws1.value(4, 10, locality)
+            ws1.value(4, 2, bState)
+            ws1.value(4, 4, plz)
+            ws1.value(4, 5, city)
+            ws1.value(4, 8, place)
+            ws1.value(4, 11, locality)
 
-            ws1.range(4,0,4,10).style()
+            ws1.range(4,0,4,12).style()
                 .fontName("Arial").fontSize(11).fontColor("000000").set()
-            ws1.range(4, 1, 4, 2).merge()
-            ws1.style(4, 1).borderStyle(BorderSide.LEFT, "thin").set()
-            ws1.style(4, 3).borderStyle(BorderSide.LEFT, "thin").set()
-            ws1.range(4, 4, 4, 6).merge()
-            ws1.style(4, 4).borderStyle(BorderSide.LEFT, "thin").set()
-            ws1.range(4, 7, 4, 9).merge()
-            ws1.style(4, 7).borderStyle(BorderSide.LEFT, "thin").set()
-            ws1.range(4, 10, 4, 11).merge()
-            ws1.style(4, 10).borderStyle(BorderSide.LEFT, "thin").set()
+            ws1.range(4, 2, 4, 3).merge()
+            ws1.style(4, 2).borderStyle(BorderSide.LEFT, "medium").set()
+            ws1.style(4, 4).borderStyle(BorderSide.LEFT, "medium").set()
+            ws1.range(4, 5, 4, 7).merge()
+            ws1.style(4, 5).borderStyle(BorderSide.LEFT, "medium").set()
+            ws1.range(4, 8, 4, 10).merge()
+            ws1.style(4, 8).borderStyle(BorderSide.LEFT, "medium").set()
+            ws1.range(4, 11, 4, 12).merge()
+            ws1.style(4, 11).borderStyle(BorderSide.LEFT, "medium").set()
 
             // Row 5: Blank line
-            ws1.range(5, 0, 5, 11).merge()
+            ws1.range(5, 0, 5, 12).merge()
 
             // ************************************************
             // Row 6: 2. Metadata headline for environment data
@@ -2515,25 +2537,25 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
             ws1.value(6, 2, getString(R.string.temperature)) // temperature
             ws1.value(6, 3, getString(R.string.wind)) // wind
             ws1.value(6, 4, getString(R.string.clouds)) // clouds
-            ws1.value(6, 7, getString(R.string.ycoord)) // clouds
-            ws1.value(6, 8, getString(R.string.xcoord)) // clouds
-            ws1.value(6, 9, getString(R.string.uncerti)) // clouds
+            ws1.value(6, 7, getString(R.string.ycoord)) // longitude
+            ws1.value(6, 8, getString(R.string.xcoord)) // latitude
+            ws1.value(6, 9, getString(R.string.radius)) // radius
+            ws1.value(6, 10, getString(R.string.zcoord)) // height
+            ws1.value(6, 11, getString(R.string.zlNotes))
 
-            ws1.value(6, 10, getString(R.string.zlNotes))
-
-            ws1.range(6, 0, 6, 11).style()
-                .borderStyle(BorderSide.BOTTOM, "thin")
+            ws1.range(6, 0, 6, 12).style()
+                .borderStyle(BorderSide.BOTTOM, "medium")
                 .fillColor("D9FDD9").bold().set()
-            ws1.range(6, 1, 6, 9).style()
+            ws1.range(6, 1, 6, 10).style()
                 .horizontalAlignment("center").set()
-            ws1.style(6, 2).borderStyle(BorderSide.LEFT, "thin")
-                .borderStyle(BorderSide.BOTTOM, "thin").set()
+            ws1.style(6, 2).borderStyle(BorderSide.LEFT, "medium")
+                .borderStyle(BorderSide.BOTTOM, "medium").set()
             ws1.range(6, 5, 6, 6).merge()
-            ws1.style(6, 5).borderStyle(BorderSide.LEFT, "thin")
-                .borderStyle(BorderSide.BOTTOM, "thin").set()
-            ws1.range(6, 10, 6, 11).merge()
-            ws1.style(6, 10).borderStyle(BorderSide.LEFT, "thin")
-                .borderStyle(BorderSide.BOTTOM, "thin").set()
+            ws1.style(6, 5).borderStyle(BorderSide.LEFT, "medium")
+                .borderStyle(BorderSide.BOTTOM, "medium").set()
+            ws1.range(6, 11, 6, 12).merge()
+            ws1.style(6, 11).borderStyle(BorderSide.LEFT, "medium")
+                .borderStyle(BorderSide.BOTTOM, "medium").set()
 
             // Row 7: Write 1. line of environment metadata
             ws1.value(7, 0, getString(R.string.from))
@@ -2541,23 +2563,25 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
             ws1.value(7, 2, temps.toString())
             ws1.value(7, 3, winds.toString())
             ws1.value(7, 4, clouds.toString())
-            ws1.value(7, 5, getString(R.string.avCoords) + " ")
+            ws1.value(7, 5, getString(R.string.avCoords) + " ") // Ø-Coordinates
             ws1.value(7, 7, lngit)
             ws1.value(7, 8, latit)
             ws1.value(7, 9, uc.roundToInt().toString()) // average uncertainty radius
-            ws1.value(7, 10, sectNotes)
+            ws1.value(7, 10, heightStr)
+            ws1.value(7, 11, sectNotes)
 
             ws1.style(7, 0).horizontalAlignment("right").set()
             ws1.range(7, 1, 7, 4).style()
                 .horizontalAlignment("center").fontColor("000000").set()
-            ws1.style(7, 2).borderStyle(BorderSide.LEFT, "thin").set()
-            ws1.style(7, 5).borderStyle(BorderSide.LEFT, "thin")
+            ws1.style(7, 2).borderStyle(BorderSide.LEFT, "medium").set()
+            ws1.style(7, 5).borderStyle(BorderSide.LEFT, "medium")
                 .horizontalAlignment("right").fontColor("000000").bold().set()
-            ws1.range(7, 7, 7, 9).style()
+            ws1.range(7, 7, 7, 10).style()
                 .horizontalAlignment("center").fontColor("000000").set()
             ws1.range(7, 5, 7, 6).merge()
-            ws1.range(7, 10, 7, 11).merge()
-            ws1.style(7, 10).borderStyle(BorderSide.LEFT, "thin").fontColor("000000").set()
+            ws1.range(7, 11, 7, 12).merge()
+            ws1.style(7, 11).borderStyle(BorderSide.LEFT, "medium")
+                .fontColor("000000").set()
 
             // Row 8: Write 2. line of environment metadata
             ws1.value(8, 0, getString(R.string.endtm))
@@ -2569,44 +2593,45 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
             ws1.style(8, 0).horizontalAlignment("right").fontColor("000000").set()
             ws1.range(8, 1, 8, 4).style()
                 .horizontalAlignment("center").fontColor("000000").set()
-            ws1.style(8, 2).borderStyle(BorderSide.LEFT, "thin").set()
-            ws1.style(8, 5).borderStyle(BorderSide.LEFT, "thin").set()
-            ws1.range(8,5, 8,11).merge()
+            ws1.style(8, 2).borderStyle(BorderSide.LEFT, "medium").set()
+            ws1.style(8, 5).borderStyle(BorderSide.LEFT, "medium").set()
+            ws1.range(8,5, 8,12).merge()
             // End of metadata
 
             // Row 9: Blank line
-            ws1.range(9, 0, 9, 11).merge()
+            ws1.range(9, 0, 9, 12).merge()
 
             // ****************************************
             // Row 10: Headline of species counts table
             // Species Name, Local Name, Code, Count categories, Spec.-Notes
             ws1.value(10, 0, getString(R.string.name_spec)) // species name
-            ws1.value(10, 1, nameSpecG) // local name
-            ws1.value(10, 3, getString(R.string.speccode)) // code
-            ws1.value(10, 4, getString(R.string.cntsmf)) // counts
-            ws1.value(10, 5, getString(R.string.cntsm))
-            ws1.value(10, 6, getString(R.string.cntsf))
-            ws1.value(10, 7, getString(R.string.cntsp))
-            ws1.value(10, 8, getString(R.string.cntsl))
-            ws1.value(10, 9, getString(R.string.cntse))
-            ws1.value(10, 10, getString(R.string.bema)) // notes
+            ws1.value(10, 2, nameSpecG) // local name
+            ws1.value(10, 4, getString(R.string.speccode)) // code
+            ws1.value(10, 5, getString(R.string.cntsmf)) // counts
+            ws1.value(10, 6, getString(R.string.cntsm))
+            ws1.value(10, 7, getString(R.string.cntsf))
+            ws1.value(10, 8, getString(R.string.cntsp))
+            ws1.value(10, 9, getString(R.string.cntsl))
+            ws1.value(10, 10, getString(R.string.cntse))
+            ws1.value(10, 11, getString(R.string.bema)) // notes
 
             // Set styles for counts table headline
-            ws1.range(10, 0, 10, 11).style()
+            ws1.range(10, 0, 10, 12).style()
                 .fillColor("D9FDD9").bold().set()
-            ws1.range(10, 1, 10, 2).merge()
-            ws1.range(10, 0, 10, 2).style()
-                .borderStyle(BorderSide.BOTTOM, "thin").set()
-            ws1.range(10, 3, 10, 9).style()
-                .borderStyle(BorderSide.BOTTOM, "thin")
+            ws1.range(10, 0, 10, 1).merge()
+            ws1.range(10, 2, 10, 3).merge()
+            ws1.range(10, 0, 10, 3).style()
+                .borderStyle(BorderSide.BOTTOM, "medium").set()
+            ws1.range(10, 4, 10, 10).style()
+                .borderStyle(BorderSide.BOTTOM, "medium")
                 .horizontalAlignment("center").set()
-            ws1.range(10, 10, 10, 11).style()
-                .borderStyle(BorderSide.BOTTOM, "thin").set()
-            ws1.range(10, 10, 10, 11).merge()
-            ws1.style(10, 4).borderStyle(BorderSide.LEFT, "thin")
-                .borderStyle(BorderSide.BOTTOM, "thin").set()
-            ws1.style(10, 10).borderStyle(BorderSide.LEFT, "thin")
-                .borderStyle(BorderSide.BOTTOM, "thin").set()
+            ws1.range(10, 11, 10, 12).style()
+                .borderStyle(BorderSide.BOTTOM, "medium").set()
+            ws1.range(10, 11, 10, 12).merge()
+            ws1.style(10, 5).borderStyle(BorderSide.LEFT, "medium")
+                .borderStyle(BorderSide.BOTTOM, "medium").set()
+            ws1.style(10, 11).borderStyle(BorderSide.LEFT, "medium")
+                .borderStyle(BorderSide.BOTTOM, "medium").set()
 
             // **********************
             // Fill the species table
@@ -2682,44 +2707,45 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
                 // Species table entries with count sums
                 // Row 11 (+ specIndex) with alternating gray line background
                 ws1.value(11 + specIndex, 0, spname) // species name
-                ws1.value(11 + specIndex, 1, curXLSXCnt.getString(10)) // local name
-                ws1.value(11 + specIndex, 3, spcode) // species code
-                if (cntsmf == 0) ws1.value(11 + specIndex, 4, "") // count ♂|♀
-                else ws1.value(11 + specIndex, 4, cntsmf)
-                if (cntsm == 0) ws1.value(11 + specIndex, 5, "") // count ♂
-                else ws1.value(11 + specIndex, 5, cntsm)
-                if (cntsf == 0) ws1.value(11 + specIndex, 6, "") // count ♀
-                else ws1.value(11 + specIndex, 6, cntsf)
-                if (cntsp == 0) ws1.value(11 + specIndex, 7, "") // count pupa
-                else ws1.value(11 + specIndex, 7, cntsp)
-                if (cntsl == 0) ws1.value(11 + specIndex, 8, "") // count caterpillar
-                else ws1.value(11 + specIndex, 8, cntsl)
-                if (cntse == 0) ws1.value(11 + specIndex, 9, "") // count egg
-                else ws1.value(11 + specIndex, 9, cntse)
-                ws1.value(11 + specIndex, 10, spNotes) // species notes
+                ws1.value(11 + specIndex, 2, curXLSXCnt.getString(10)) // local name
+                ws1.value(11 + specIndex, 4, spcode) // species code
+                if (cntsmf == 0) ws1.value(11 + specIndex, 5, "") // count ♂|♀
+                else ws1.value(11 + specIndex, 5, cntsmf)
+                if (cntsm == 0) ws1.value(11 + specIndex, 6, "") // count ♂
+                else ws1.value(11 + specIndex, 6, cntsm)
+                if (cntsf == 0) ws1.value(11 + specIndex, 7, "") // count ♀
+                else ws1.value(11 + specIndex, 7, cntsf)
+                if (cntsp == 0) ws1.value(11 + specIndex, 8, "") // count pupa
+                else ws1.value(11 + specIndex, 8, cntsp)
+                if (cntsl == 0) ws1.value(11 + specIndex, 9, "") // count caterpillar
+                else ws1.value(11 + specIndex, 9, cntsl)
+                if (cntse == 0) ws1.value(11 + specIndex, 10, "") // count egg
+                else ws1.value(11 + specIndex, 10, cntse)
+                ws1.value(11 + specIndex, 11, spNotes) // species notes
 
                 // Set styles for species counts
-                ws1.style(11 + specIndex, 0).fontColor("000000").set()
-                ws1.range(11 + specIndex, 1, 11 + specIndex, 2).style()
+                ws1.range(11 + specIndex, 0, 11 + specIndex, 1).style()
                     .fontColor("000000").merge().set()
-                ws1.style(11 + specIndex, 3).horizontalAlignment("center").set()
+                ws1.range(11 + specIndex, 2, 11 + specIndex, 3).style()
+                    .fontColor("000000").merge().set()
+                ws1.style(11 + specIndex, 4).horizontalAlignment("center").set()
 
-                ws1.style(11 + specIndex, 4).borderStyle(BorderSide.LEFT, "thin").set()
-                ws1.style(11 + specIndex, 10).borderStyle(BorderSide.LEFT, "thin").set()
-                ws1.range(11 + specIndex, 10, 11 + specIndex, 11).merge()
+                ws1.style(11 + specIndex, 5).borderStyle(BorderSide.LEFT, "medium").set()
+                ws1.style(11 + specIndex, 11).borderStyle(BorderSide.LEFT, "medium").set()
+                ws1.range(11 + specIndex, 11, 11 + specIndex, 12).merge()
 
                 // Conditional species notes, if "0" -> red
                 if (spNotes == "0")
-                    ws1.style(11 + specIndex, 10).fontColor("ff0000").bold().set()
+                    ws1.style(11 + specIndex, 11).fontColor("ff0000").bold().set()
                 else
-                    ws1.style(11 + specIndex, 10).fontColor("000000").set()
+                    ws1.style(11 + specIndex, 11).fontColor("000000").set()
 
                 // Alighnment and green color for value > 0
-                ws1.range(11 + specIndex, 4, 11 + specIndex, 9).style()
+                ws1.range(11 + specIndex, 5, 11 + specIndex, 10).style()
                     .horizontalAlignment("center").fontColor("008000").bold().set()
 
                 if (!bGray) { // Background light gray for uneven line No.
-                    ws1.range(11 + specIndex, 0, 11 + specIndex, 11)
+                    ws1.range(11 + specIndex, 0, 11 + specIndex, 12)
                         .style().fillColor("DDDDDD").set()
                 }
 
@@ -2745,42 +2771,42 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
             // Write totals line
             // Row 11 + specIndex
             ws1.value(11 + specIndex, 0, getString(R.string.sumSpec) + " ")
-            ws1.value(11 + specIndex, 1, sumSpec)
-            ws1.value(11 + specIndex, 3, getString(R.string.sum) + " ")
-            ws1.value(11 + specIndex, 4, summf)
-            ws1.value(11 + specIndex, 5, summ)
-            ws1.value(11 + specIndex, 6, sumf)
-            ws1.value(11 + specIndex, 7, sump)
-            ws1.value(11 + specIndex, 8, suml)
-            ws1.value(11 + specIndex, 9, sume)
-            ws1.value(11 + specIndex, 10, getString(R.string.sum_total) + " ")
-            ws1.value(11 + specIndex, 11, sum)
+            ws1.value(11 + specIndex, 2, sumSpec)
+            ws1.value(11 + specIndex, 4, getString(R.string.sum) + " ")
+            ws1.value(11 + specIndex, 5, summf)
+            ws1.value(11 + specIndex, 6, summ)
+            ws1.value(11 + specIndex, 7, sumf)
+            ws1.value(11 + specIndex, 8, sump)
+            ws1.value(11 + specIndex, 9, suml)
+            ws1.value(11 + specIndex, 10, sume)
+            ws1.value(11 + specIndex, 11, getString(R.string.sum_total) + " ")
+            ws1.value(11 + specIndex, 12, sum)
 
             // Set styles for totals line
+            ws1.range(11 + specIndex, 0, 11 + specIndex, 1).merge()
             ws1.style(11 + specIndex, 0).horizontalAlignment("right").bold().set()
-            ws1.style(11 + specIndex, 1).horizontalAlignment("center").bold().set()
-            ws1.style(11 + specIndex, 3).horizontalAlignment("right").bold().set()
-            ws1.range(11 + specIndex, 4, 11 + specIndex, 9).style()
+            ws1.style(11 + specIndex, 2).horizontalAlignment("center").bold().set()
+            ws1.style(11 + specIndex, 4).horizontalAlignment("right").bold().set()
+            ws1.range(11 + specIndex, 5, 11 + specIndex, 10).style()
                 .horizontalAlignment("center").bold().set()
-            ws1.style(11 + specIndex, 10).horizontalAlignment("right").bold().set()
-            ws1.style(11 + specIndex, 11).horizontalAlignment("center").bold().set()
+            ws1.style(11 + specIndex, 11).horizontalAlignment("right").bold().set()
+            ws1.style(11 + specIndex, 12).horizontalAlignment("center").bold().set()
 
             // Suppress 0 values by transparent font color
-            if (summf == 0) ws1.style(11 + specIndex, 4).fontColor("00FFFFFF").set()
-            if (summ == 0) ws1.style(11 + specIndex, 5).fontColor("00FFFFFF").set()
-            if (sumf == 0) ws1.style(11 + specIndex, 6).fontColor("00FFFFFF").set()
-            if (sump == 0) ws1.style(11 + specIndex, 7).fontColor("00FFFFFF").set()
-            if (suml == 0) ws1.style(11 + specIndex, 8).fontColor("00FFFFFF").set()
-            if (sume == 0) ws1.style(11 + specIndex, 9).fontColor("00FFFFFF").set()
+            if (summf == 0) ws1.style(11 + specIndex, 5).fontColor("00FFFFFF").set()
+            if (summ == 0) ws1.style(11 + specIndex, 6).fontColor("00FFFFFF").set()
+            if (sumf == 0) ws1.style(11 + specIndex, 7).fontColor("00FFFFFF").set()
+            if (sump == 0) ws1.style(11 + specIndex, 8).fontColor("00FFFFFF").set()
+            if (suml == 0) ws1.style(11 + specIndex, 9).fontColor("00FFFFFF").set()
+            if (sume == 0) ws1.style(11 + specIndex, 10).fontColor("00FFFFFF").set()
 
             // Set borders for totals
-            ws1.range(11 + specIndex, 0, 11 + specIndex, 11).style()
-                .borderStyle(BorderSide.TOP, "thin").set()
+            ws1.range(11 + specIndex, 0, 11 + specIndex, 12).style()
+                .borderStyle(BorderSide.TOP, "medium").set()
 
             // Row 12 + specIndex: Blank line
-            ws1.range(12 + specIndex, 0, 12 + specIndex, 11).merge()
+            ws1.range(12 + specIndex, 0, 12 + specIndex, 12).merge()
             // End of species counts table
-
 
             // ******************************************
             // Start creating the individual counts table
@@ -2823,22 +2849,22 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
             ws2.value(3, 11, getString(R.string.bems))
 
             ws2.range(3, 0, 3, 11).style()
-                .borderStyle(BorderSide.BOTTOM, "thin")
+                .borderStyle(BorderSide.BOTTOM, "medium")
                 .fillColor("D9FDD9").fontSize(11).bold().set() // yellow
             ws2.style(3, 0).horizontalAlignment("center").set()
             ws2.style(3, 1).horizontalAlignment("left")
-                .borderStyle(BorderSide.LEFT, "thin")
-                .borderStyle(BorderSide.BOTTOM, "thin").set()
+                .borderStyle(BorderSide.LEFT, "medium")
+                .borderStyle(BorderSide.BOTTOM, "medium").set()
             ws2.range(3, 2, 3, 5).style()
                 .horizontalAlignment("center").set()
             ws2.style(3, 6).horizontalAlignment("left")
-                .borderStyle(BorderSide.LEFT, "thin")
-                .borderStyle(BorderSide.BOTTOM, "thin").set()
+                .borderStyle(BorderSide.LEFT, "medium")
+                .borderStyle(BorderSide.BOTTOM, "medium").set()
             ws2.range(3, 7, 3, 10).style()
                 .horizontalAlignment("center").set()
             ws2.style(3, 11).horizontalAlignment("left")
-                .borderStyle(BorderSide.LEFT, "thin")
-                .borderStyle(BorderSide.BOTTOM, "thin").set()
+                .borderStyle(BorderSide.LEFT, "medium")
+                .borderStyle(BorderSide.BOTTOM, "medium").set()
 
             // **************************
             // Fill the individuals table
@@ -2910,15 +2936,15 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
                     .fontColor("000000").set()
                 ws2.style(4 + indIndex, 0).horizontalAlignment("center").set()
                 ws2.style(4 + indIndex, 1).horizontalAlignment("left")
-                    .borderStyle(BorderSide.LEFT, "thin").set()
+                    .borderStyle(BorderSide.LEFT, "medium").set()
                 ws2.range(4 + indIndex, 2, 4 + indIndex, 5).style()
                     .horizontalAlignment("center").set()
                 ws2.style(4 + indIndex, 6).horizontalAlignment("left")
-                    .borderStyle(BorderSide.LEFT, "thin").set()
+                    .borderStyle(BorderSide.LEFT, "medium").set()
                 ws2.range(4 + indIndex, 7, 4 + indIndex, 10).style()
                     .horizontalAlignment("center").set()
                 ws2.style(4 + indIndex, 11).horizontalAlignment("left")
-                    .borderStyle(BorderSide.LEFT, "thin").set()
+                    .borderStyle(BorderSide.LEFT, "medium").set()
 
                 if (!bGray) {
                     ws2.range(4 + indIndex, 0, 4 + indIndex, 11).style()
@@ -2927,7 +2953,10 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
                 indIndex++ // Last increment adds an empty row
             }
             curXLSXIndiv.close()
-            ws2.range(4 + indIndex, 0, 4 + indIndex, 11).merge()
+
+            // Blank row with top border
+            ws2.range(4 + indIndex, 0, 4 + indIndex, 11).style()
+                .borderStyle(BorderSide.TOP, "medium").merge().set()
             // End of individuals counts table
             // End of Worksheet for individual counts
 
@@ -2943,6 +2972,9 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
                     fromHtml("<font color='red'><b>$mesg</b></font>"),
                     Toast.LENGTH_LONG
                 ).show()
+
+                if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
+                    Log.e(TAG, "2977, xlsx write external failed")
             }
             dbHelper!!.close()
         }
@@ -3186,6 +3218,9 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
                         fromHtml("<font color='red'><b>$mesg</b></font>"),
                         Toast.LENGTH_LONG
                     ).show()
+
+                    if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
+                        Log.e(TAG, "3223, xlsx write external failed")
                 }
             }
         }
@@ -3195,7 +3230,7 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
     // Clear all relevant DB values, reset to basic DB
     private fun resetToBasisDb() {
         if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
-            Log.i(TAG, "3198, resetToBasisDb")
+            Log.i(TAG, "3233, resetToBasisDb")
 
         // Confirm dialogue before anything else takes place
         val builder = AlertDialog.Builder(this)
@@ -3225,7 +3260,7 @@ class WelcomeActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
     // Clear DB and location values for basic DB
     private fun clearDBValues(): Boolean {
         if (IsRunningOnEmulator.DLOG || BuildConfig.DEBUG)
-            Log.i(TAG, "3228, clearDBValues")
+            Log.i(TAG, "3263, clearDBValues")
 
         dbHelper = DbHelper(this)
         database = dbHelper!!.writableDatabase

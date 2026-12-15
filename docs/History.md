@@ -2,7 +2,7 @@
 
 #### TourCount Copyright © 2016-2026, Wilhelm Stein, Bonn, Germany
 
-#### Version 3.8.5 (2026-12-11)
+#### Version 3.8.5 (2026-12-15)
 - Code improvements
 - Location (GPS) service and Nominatim (address) service were combined into one settings option 
 - Fixed: Changing the settings option "GPS with Locality Data" to take effect needs not restarting the app anymore

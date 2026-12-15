@@ -321,7 +321,7 @@ class EditSpeciesListActivity : AppCompatActivity() {
                 Toast.LENGTH_SHORT
             ).show()
         } else {
-            mesg = getString(R.string.spname) + " " + isDblName +
+            mesg = getString(R.string.spec_Name) + " " + isDblName +
                     " " + getString(R.string.orCode) + " " + isDblCode +
                     " " + getString(R.string.isDouble)
             Toast.makeText(

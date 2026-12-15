@@ -28,7 +28,7 @@
 
     <item
         android:id="@+id/addSpecs"
-        android:title="@string/labelAddSpecButton"
+        android:title="@string/addTitle"
         app:showAsAction="always"
         android:icon="@android:drawable/ic_menu_add"/>
 

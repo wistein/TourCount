@@ -93,7 +93,7 @@
 
 $ 3.8.5
   % Version 3.8.5
-  _ 11.12.2026
+  _ 15.12.2026
   * Code-Überarbeitung
   * Standort-(GPS)-Dienst und Nominatim-(Adress)-Dienst wurden in einer Einstellungsoption kombiniert
   * Fix: Änderung der Einstellungsoption "GPS mit Ortsdaten" wirkt nun sofort, es ist kein Neustart der App mehr erforderlich

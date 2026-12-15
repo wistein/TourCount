@@ -18,7 +18,7 @@
 
      English strings
 
-     Last edited 2026-12-09
+     Last edited 2026-12-15
 ************************************************************************************************ -->
 
 <resources>
@@ -98,9 +98,9 @@
     <string name="saveList">Species list exported.</string>
     <string name="saveXLSX">Exporting the XLSX-file to \'Documents/TourCount\'</string>
     <string name="showResultsButton">Show Results</string>
-    <string name="sort_codes">Species sorted by species codes</string>
-    <string name="sort_names">Species sorted by species names</string>
-    <string name="sort_time">Individuals sorted by registered time</string>
+    <string name="sort_codes">Sorted by species codes</string>
+    <string name="sort_names">Sorted by species names</string>
+    <string name="sort_time">Sorted by date of entry</string>
     <string name="sum">Totals:</string>
     <string name="sumSpec">Diff. Species:</string>
     <string name="sum_total">Sum Total:</string>
@@ -150,12 +150,13 @@
     <string name="count1">Count</string>
     <string name="locality">Locality</string>
     <string name="note">Individual Notes</string>
+    <string name="radius">Radius (m)</string>
     <string name="saveIndividualButton">Save</string>
     <string name="sex">Sexus</string>
     <string name="stadium">Phase</string>
     <string name="status123">Status (0–6)</string>
     <string name="time">Time</string>
-    <string name="uncerti">Radius (m)</string>
+    <string name="uncerti">Uncert. (m)</string>
     <string name="valState">State out of range!</string>
     <string name="xcoord">Latitude</string>
     <string name="ycoord">Longitude</string>
@@ -183,19 +184,16 @@
     <string name="orCode"> or code</string>
     <string name="presentSpecs">Species in list:</string>
     <string name="savedChange">Changes have been saved</string>
-    <string name="spname">Name</string>
     <string name="titleEdit">Tour Name:</string>
     <string name="titleHint">Insert tour name here&#8230;</string>
     <string name="titleHintShort">Insert here&#8230;</string>
 
     <!-- DelSpeciesActivity -->
     <string name="delTitle">Remove Species</string>
-    <string name="labelDelSpecButton">Remove Species</string>
 
     <!-- AddSpeciesActivity -->
     <string name="addTitle">Add Species</string>
     <string name="hintSearch">Search string</string>
-    <string name="labelAddSpecButton">Add Species</string>
     <string name="searchCharsL">Please, >1 chars.</string>
     <string name="specsCommonLang">Note: This is the old DB or species list format! To ensure common names are displayed correctly, you must select the data language under “Settings”.</string>
     <string name="specsToAdd">Further species:</string>
@@ -281,7 +279,6 @@
 
     <!-- other stuff -->
     <string name="charZero">0</string>
-    <string name="countCodeHint">Code</string>
     <string name="countImagofHint">Butterfly ♀</string>
     <string name="countImagomHint">Butterfly ♂</string>
     <string name="countImagomfHint">Butterfly ♂|♀</string>

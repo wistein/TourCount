@@ -81,7 +81,7 @@
                     android:layout_weight="2.2"
                     android:gravity="center_vertical"
                     android:textColorHint="@color/BrightGray"
-                    android:hint="@string/countCodeHint"
+                    android:hint="@string/countCode"
                     android:textAppearance="?android:attr/textAppearanceLarge"
                     android:textColor="#bfffff"
                     android:textSize="17sp"/>

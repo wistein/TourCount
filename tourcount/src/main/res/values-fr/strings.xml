@@ -18,7 +18,7 @@
 
      French strings
 
-     Last edited 2026-12-09
+     Last edited 2026-12-15
 ************************************************************************************************ -->
 
 <resources>
@@ -78,9 +78,9 @@
     <string name="saveList">Exporter la liste des espèces.</string>
     <string name="saveXLSX">Exporter le fichier XLSX vers \'Documents/TourCount\'</string>
     <string name="showResultsButton">Afficher le résultat</string>
-    <string name="sort_codes">Espèces classées par codes d\'espèces</string>
-    <string name="sort_names">Espèces classées par nom d\'espèce</string>
-    <string name="sort_time">Individus classés par date d\'enregistrement</string>
+    <string name="sort_codes">Classées par codes d\'espèces</string>
+    <string name="sort_names">Classées par nom d\'espèce</string>
+    <string name="sort_time">Classés par date d\'enregistrement</string>
     <string name="sum">Sommes:</string>
     <string name="sumSpec">Divers types:</string>
     <string name="sum_total">Total:</string>
@@ -130,12 +130,13 @@
     <string name="count1">Nbr.</string>
     <string name="locality">Localité</string>
     <string name="note">Note sur l\'individu</string>
+    <string name="radius">Rayon (m)</string>
     <string name="saveIndividualButton">Sauvegarder</string>
     <string name="sex">Genre</string>
     <string name="stadium">Stade</string>
     <string name="status123">État (0–6)</string>
     <string name="time">Temps</string>
-    <string name="uncerti">Rayon (m)</string>
+    <string name="uncerti">Incert. (m)</string>
     <string name="valState">Vérifiez l\'état !</string>
     <string name="xcoord">Latitude</string>
     <string name="ycoord">Longitude</string>
@@ -163,19 +164,16 @@
     <string name="orCode"> ou code</string>
     <string name="presentSpecs">Espèces en liste:</string>
     <string name="savedChange">Les modifs ont été enregistrés</string>
-    <string name="spname">Nom</string>
     <string name="titleEdit">Nom du tour:</string>
     <string name="titleHint">Insérer ici le nom du tour&#8230;</string>
     <string name="titleHintShort">Insérer ici&#8230;</string>
 
     <!-- DelSpeciesActivity -->
     <string name="delTitle">Effacer des espèces</string>
-    <string name="labelDelSpecButton">Supprimer des espèces</string>
 
     <!-- AddSpeciesActivity -->
     <string name="addTitle">Ajouter des espèces</string>
     <string name="hintSearch">Rechercher</string>
-    <string name="labelAddSpecButton">Ajouter des espèces</string>
     <string name="searchCharsL">>1 lettres, svp.</string>
     <string name="specsCommonLang">Attention, ancien format de BD ou liste des espèces ! Pour utiliser correctement les noms communs, il faut sélectionner la langue des données dans « Paramètres ».</string>
     <string name="specsToAdd">Autres espèces:</string>
@@ -261,7 +259,6 @@
 
     <!-- other stuff -->
     <string name="charZero">0</string>
-    <string name="countCodeHint">Code</string>
     <string name="countImagofHint">Papillon ♀</string>
     <string name="countImagomHint">Papillon ♂</string>
     <string name="countImagomfHint">Papillon ♂|♀</string>
